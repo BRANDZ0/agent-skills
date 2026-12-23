@@ -1,0 +1,4 @@
+interface:
+  display_name: "TokenFlow"
+  short_description: "Reduce redundant context during coding tasks"
+  default_prompt: "Use $tokenflow to complete this task with focused reads and full verification."
