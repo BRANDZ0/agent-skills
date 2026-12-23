@@ -1,5 +1,6 @@
 """Read a local text file in summary, literal search, or line-range mode."""
 import argparse
+import heapq
 import re
 import sys
 from collections import deque
@@ -23,10 +24,15 @@ def lines(path):
 
 def summary(rows, limit):
     groups = {}
+    small = []
+    size = 0
     ordinary = deque()
     tail = deque(maxlen=3)
     total = hits = overflow = 0
     for total, line in rows:
+        size += len(line) + 1
+        if size <= 240:
+            small.append(line)
         tail.append((total, line))
         key = ANSI.sub("", line)
         if not SIGNAL.search(key):
@@ -46,12 +52,36 @@ def summary(rows, limit):
         groups[key] = [total, 1, total]
         if not failure:
             ordinary.append(key)
+    if total and size <= 240 and total <= 3 and total <= limit:
+        print("\n".join(small))
+        return
     print(f"{total} lines | {hits} signal lines | {overflow} unlisted occurrences")
     for key, (first, count, last) in groups.items():
         print(f"L{first} x{count} last=L{last} | {key[:240]}{' [clipped]' if len(key)>240 else ''}")
-    print("Tail (may overlap signals)")
     for number, line in tail:
-        print(f"L{number} | {line[:240]}{' [clipped]' if len(line)>240 else ''}")
+        if ANSI.sub("", line) not in groups:
+            print(f"L{number} | {line[:240]}{' [clipped]' if len(line)>240 else ''}")
+
+
+def rank(rows, terms, limit):
+    """Keep a bounded set of lines matching the most distinct literal terms."""
+    terms = {term.casefold() for term in terms}
+    best = []
+    hits = 0
+    for number, line in rows:
+        folded = line.casefold()
+        score = sum(term in folded for term in terms)
+        if not score:
+            continue
+        hits += 1
+        candidate = (score, -number, line)
+        if len(best) < limit:
+            heapq.heappush(best, candidate)
+        else:
+            heapq.heappushpop(best, candidate)
+    for score, negative_number, line in sorted(best, reverse=True):
+        print(f"L{-negative_number} [{score}/{len(terms)}] {line[:240]}{' [clipped]' if len(line)>240 else ''}")
+    print(f"{len(best)} of {hits} matching lines")
 
 
 def search(rows, query, start, limit):
@@ -81,11 +111,12 @@ def main():
     parser.add_argument("path", type=Path)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--find", help="case-insensitive literal")
+    mode.add_argument("--rank", nargs="+", metavar="TERM", help="rank by distinct literal matches")
     mode.add_argument("--lines", nargs=2, type=int, metavar=("FIRST", "LAST"))
     parser.add_argument("--start", type=int, default=1, help="first search line")
     parser.add_argument("--limit", type=int, default=12, help="groups or matches per preview")
     args = parser.parse_args()
-    if min(args.limit, args.start) < 1 or args.find == "":
+    if min(args.limit, args.start) < 1 or args.find == "" or any(not t.strip() for t in args.rank or []):
         parser.error("use positive limits and a nonempty query")
     if args.start != 1 and args.find is None:
         parser.error("--start requires --find")
@@ -107,6 +138,8 @@ def main():
             parser.error(f"file ends at L{seen}")
     elif args.find:
         search(rows, args.find, args.start, args.limit)
+    elif args.rank:
+        rank(rows, args.rank, args.limit)
     else:
         summary(rows, args.limit)
 

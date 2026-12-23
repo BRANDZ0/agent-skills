@@ -26,6 +26,12 @@ git diff -- src/session.ts
 
 Git grep normally searches tracked files. Check untracked files, aliases, registration strings, and generated sources when relevant. For renamed symbols, validate references in tests, exported interfaces, docs, and dynamic lookups. A graph can miss reflection. Plain text can include unrelated symbols of the same name.
 
+## Avoid repeated discovery
+
+Reuse an existing trusted project map or index when current. For recurring work keep a compact session note with entry points, responsible symbols, configuration sources, test commands and the revision checked. Validate the working diff and generated inputs on resume. Refresh affected entries when dependencies or configuration change. Do not create a persistent cache by default.
+
+For changes, inspect path lists and statistics first, then affected hunks with enough surrounding context to verify contracts. Separate staged, unstaged, and untracked work. For reviews include each requested file, even when summaries look clean. For repeated test failures, compare changed failure groups and inspect new causes while retaining unresolved ones.
+
 ## Large data and documentation
 
 - For a table or API, first identify the relevant key, filter, ordering, and total if available. Request the fields needed to decide. For full coverage, traverse each page with stable ordering and reconcile counts or unique IDs. Avoid fetching a large record body twice.

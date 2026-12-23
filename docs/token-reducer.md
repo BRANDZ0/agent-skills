@@ -92,17 +92,26 @@ The agent should also report any blocker or unresolved failure if it cannot fini
 | Long-running tasks | Preserve decisions, source locations, verified results, and open questions in an authorized handoff. |
 | Final answers | Explain the result and remaining risks once. Provide full details when requested. |
 
+## Keep implementations small
+
+Token Reducer checks for existing behavior, project helpers, platform features and installed packages before adding code. It reviews the final diff for speculative options, wrappers, and dependencies. Required security, accessibility, compatibility, and tests take priority over reducing line count.
+
+For example, when adding a CSV download, check for a supported exporter that handles quotes and newlines before writing one. A shorter implementation that corrupts a field fails the task.
+
+[Engineering decisions and review](../skills/token-reducer/references/engineering.md) also covers technical debt, repository audits and PR handoffs. Ask for those explicitly when needed.
+
 ## Inspect a log locally
 
 The optional [focus helper](../skills/token-reducer/scripts/focus.py) reads an existing file without modifying it. From the Token Reducer folder, run these commands against a log you can safely inspect.
 
 ```sh
 python scripts/focus.py run.log
+python scripts/focus.py run.log --rank checkout timeout --limit 3
 python scripts/focus.py run.log --find "checkout" --limit 5
 python scripts/focus.py run.log --lines 40 65
 ```
 
-The preview groups repeated diagnostics and shows their first and last line numbers. Search returns matching lines and a continuation when more remain. Range mode recovers the original text around a match. The helper does not intercept commands or decide whether a test passed.
+Ranked search returns lines matching the most distinct terms first, with earlier lines winning ties. It scans the file once and keeps only the requested number of matches. Short summaries can pass through directly. The preview groups repeated diagnostics and shows their first and last line numbers. Search returns matching lines and a continuation when more remain. Range mode recovers the original text around a match. The helper does not intercept commands or decide whether a test passed.
 
 ## Before and after
 
@@ -159,21 +168,21 @@ The helper keeps the full file available locally. These synthetic examples show 
 
 | Input | Original | Preview | Change |
 | --- | ---: | ---: | ---: |
-| One-line failure | 3 | 37 | 34 extra tokens |
-| Mixed build log | 643 | 63 | 90.2% fewer |
-| 1,000 repeated warnings and a failure | 5,003 | 74 | 98.5% fewer |
+| One-line failure | 3 | 3 | No change |
+| Mixed build log | 643 | 37 | 94.2% fewer |
+| 1,000 repeated warnings and a failure | 5,003 | 44 | 99.1% fewer |
 
 <details>
 <summary>How much does loading the skill cost?</summary>
 
-Loading the full instructions once takes **799 tokens** with the `o200k_base` tokenizer. Each mixed build log above saves 580 tokens. In this example, the second log covers the cost of loading the skill.
+Loading the full instructions once takes **569 tokens** with the `o200k_base` tokenizer. Each mixed build log above saves 606 tokens. The first example saves 37 tokens after one instruction load, before other costs.
 
 | Mixed logs read | Raw logs | One skill load + previews | Change |
 | ---: | ---: | ---: | ---: |
-| 1 | 643 | 862 | 34.1% more |
-| 2 | 1,286 | 925 | 28.1% less |
-| 5 | 3,215 | 1,114 | 65.3% less |
-| 10 | 6,430 | 1,429 | 77.8% less |
+| 1 | 643 | 606 | 5.8% less |
+| 2 | 1,286 | 643 | 50.0% less |
+| 5 | 3,215 | 754 | 76.5% less |
+| 10 | 6,430 | 939 | 85.4% less |
 
 This projection counts only log text and one skill load. It assumes each preview answers the question without further reads. Tool calls, other messages, reasoning, and cache behavior can change the result.
 
@@ -187,7 +196,7 @@ Using fewer tokens per task may help a usage allowance last longer. The skill ca
 
 The log measurements use synthetic inputs. The short input is one failure. The mixed log contains 120 build messages, ten identical warnings, and a failure. The repeated log contains 1,000 identical warnings and a failure. Each preview retained the failure. Individual build messages remain in the original file.
 
-**Read small results directly.** The helper adds counts and locations. Loading the full skill also costs 799 tokens in this snapshot. Whether the agent loads it once or repeatedly depends on the host. Follow-up reads, tool calls, and reasoning are excluded from the chart.
+**Read small results directly.** Even a short preview takes a tool call. Loading the full skill also costs 569 tokens in this snapshot. Whether the agent loads it once or repeatedly depends on the host. Follow-up reads, tool calls, and reasoning are excluded from the chart.
 
 Reproduce from the repository root with Python and optional benchmark dependency `tiktoken==0.8.0`. Run `python -B tests/measure.py` using [this script](../tests/measure.py). The first run may download the tokenizer vocabulary.
 
@@ -197,10 +206,14 @@ These projects informed the design. Token Reducer uses its own instructions and 
 
 | Technique | Token Reducer implementation | References |
 | --- | --- | --- |
+| Rank local matches | [Single-pass retrieval by distinct search terms](../skills/token-reducer/scripts/focus.py) | [Token Reducer](https://github.com/Madhan230205/token-reducer), [Context Mode](https://github.com/mksglu/context-mode) |
+| Reuse current project facts | [Working maps and version-aware retrieval](../skills/token-reducer/references/navigation.md) | [TokenSaver](https://github.com/thinkofuture/TokenSaver), [Graphify](https://github.com/Graphify-Labs/graphify), [Codebase Memory](https://github.com/DeusData/codebase-memory-mcp), [Context7](https://github.com/upstash/context7) |
+| Adapt detail to the request | [Reply modes and verification](../skills/token-reducer/SKILL.md) | [Token Saver](https://github.com/SiruGao/token-saver), [Token Efficient](https://github.com/get-zeked/token-efficient) |
 | Filter and retrieve | [Local previews, literal search, full ranges](../skills/token-reducer/references/logs.md) | [RTK](https://github.com/rtk-ai/rtk), [Context Mode](https://github.com/mksglu/context-mode) |
 | Follow dependencies | [Trace definitions, callers, and runtime bindings](../skills/token-reducer/references/navigation.md) | [Serena](https://github.com/oraios/serena), [CodeGraph](https://github.com/colbymchenry/codegraph) |
 | Resume work | [Recover decisions, rejected approaches, and pending checks](../skills/token-reducer/references/handoff.md) | [Claude Mem](https://github.com/thedotmack/claude-mem), [Planning with Files](https://github.com/OthmanAdi/planning-with-files), [Context Engineering](https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering) |
-| Keep edits and replies focused | [Compare a working case, test a hypothesis, and preserve exact details](../skills/token-reducer/SKILL.md) | [Superpowers](https://github.com/obra/superpowers), [Karpathy Guidelines](https://github.com/multica-ai/andrej-karpathy-skills), [Ponytail](https://github.com/DietrichGebert/ponytail), [Caveman](https://github.com/JuliusBrussee/caveman) |
+| Select and review the smallest complete solution | [Reuse, dependency decisions, diff review and debt triage](../skills/token-reducer/references/engineering.md) | [Ponytail](https://github.com/DietrichGebert/ponytail), [Karpathy Guidelines](https://github.com/multica-ai/andrej-karpathy-skills) |
+| Keep edits and replies focused | [Compare a working case, test a hypothesis, and preserve exact details](../skills/token-reducer/SKILL.md) | [Superpowers](https://github.com/obra/superpowers), [Caveman](https://github.com/JuliusBrussee/caveman) |
 
 Token Reducer can use an existing symbol index or memory service. It does not build a graph or store conversations automatically.
 

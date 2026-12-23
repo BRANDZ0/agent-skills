@@ -2,6 +2,14 @@
 
 Use the actual project command. These examples assume an npm test script. Prefer an existing runner log if available. Avoid logging secrets. Use a private temporary location and remove only your own capture after review.
 
+## Select the cheapest useful read
+
+For a known small result, read directly. For a large capture run the optional helper relative to this skill. Summary mode passes through up to three short lines within 240 characters and the selected line limit. Larger inputs group repeated diagnostics, prioritize failures over ordinary warnings, and omit redundant tail lines.
+
+- Start with a failing symbol or an exact message using `--find`. Use `--start` for pagination.
+- For multiple clues use `--rank checkout timeout --limit 5`. Each distinct case-insensitive literal counts once per line. Earlier lines win ties. This is a preview, so inspect the reported match count. For exhaustive work use individual literal queries and follow every continuation.
+- Use `--lines FIRST LAST` for unfiltered context. A clipped line may hide a match, a stack frame, or an exception. Read neighboring ranges together. Avoid rerunning an expensive command just to recover output.
+
 ## PowerShell
 
 ```powershell

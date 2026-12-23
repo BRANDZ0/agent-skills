@@ -36,7 +36,7 @@ class FocusTests(unittest.TestCase):
 
     def test_empty_and_unknown(self):
         self.assertIn("0 lines", self.preview(""))
-        self.assertIn("L1 | unknown", self.preview("unknown"))
+        self.assertEqual(self.preview("unknown"), "unknown\n")
 
     def test_invalid_ranges(self):
         for pair in [("2", "1"), ("1", "2"), ("0", "1")]:
@@ -54,3 +54,23 @@ class FocusTests(unittest.TestCase):
         result = self.preview(text, "--limit", "1")
         self.assertIn("L4 x1 last=L4 | FAIL checkout", result)
         self.assertIn("3 unlisted occurrences", result)
+
+    def test_summary_omits_duplicate_tail(self):
+        result = self.preview("warning: retry\n" * 40 + "FAIL checkout\nfinished\n")
+        self.assertEqual(result.count("FAIL checkout"), 1)
+        self.assertEqual(result.count("warning: retry"), 1)
+        self.assertIn("L42 | finished", result)
+
+    def test_rank_distinct_terms_and_stable_ties(self):
+        result = self.preview("timeout timeout\nCHECKOUT timeout\ncheckout timeout\nother",
+                              "--rank", "timeout", "checkout", "TIMEOUT", "--limit", "1")
+        self.assertIn("L2 [2/2] CHECKOUT timeout", result)
+        self.assertIn("1 of 3 matching lines", result)
+        self.assertNotIn("L3", result)
+
+    def test_rank_miss_and_invalid_query(self):
+        self.assertIn("0 of 0", self.preview("ok", "--rank", "missing"))
+        self.preview("ok", "--rank", " ", status=2)
+
+    def test_short_passthrough(self):
+        self.assertEqual(self.preview("FAIL checkout\n"), "FAIL checkout\n")
