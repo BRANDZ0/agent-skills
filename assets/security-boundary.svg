@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 478" role="img" aria-labelledby="title">
+<title id="title">Two requests for the same invoice. Only the authorized owner receives it.</title>
+<rect width="1080" height="478" fill="white"/>
+<g fill="#0c0c0e" font-family="Arial, Helvetica, sans-serif">
+<text x="34" y="74" font-size="64" font-weight="900" letter-spacing="-3">One invoice. Two accounts.</text>
+<path d="M35 103H1045" stroke="black" stroke-width="3"/>
+<g font-size="20" font-family="monospace" font-weight="bold">
+<text x="36" y="145">REQUEST</text><text x="411" y="145">SERVER CHECK</text><text x="789" y="145">RESULT</text></g>
+<g fill="none" stroke="#102aff" stroke-width="3"><path d="M242 208C323 208 310 240 395 240M242 356C323 356 310 388 395 388"/><path d="M242 216C323 216 310 240 395 240M242 364C323 364 310 388 395 388"/><path d="M242 224C323 224 310 240 395 240M242 372C323 372 310 388 395 388"/><path d="M242 232C323 232 310 240 395 240M242 380C323 380 310 388 395 388"/><path d="M242 240C323 240 310 240 395 240M242 388C323 388 310 388 395 388"/><path d="M242 248C323 248 310 240 395 240M242 396C323 396 310 388 395 388"/><path d="M242 256C323 256 310 240 395 240M242 404C323 404 310 388 395 388"/><path d="M242 264C323 264 310 240 395 240M242 412C323 412 310 388 395 388"/><path d="M242 272C323 272 310 240 395 240M242 420C323 420 310 388 395 388"/></g>
+<path d="M403 175H703V452H403Z" fill="#f0f3ff"/>
+<path d="M403 175V452M703 175V452" stroke="#102aff" stroke-width="4"/>
+<path d="M704 240H768l-12 -12m12 12 -12 12" fill="none" stroke="#102aff" stroke-width="6"/>
+<path d="M704 388h55m0 -17v34" stroke="#101010" stroke-width="6"/>
+<path d="M35 314H1045" stroke="#949494" stroke-dasharray="6 6"/>
+<g font-size="30" font-weight="bold"><text x="35" y="234">Account A</text><text x="35" y="382">Account B</text>
+<text x="428" y="234">Owner matches</text><text x="428" y="382">Owner differs</text>
+<text x="789" y="234" fill="#102aff">Allow</text><text x="789" y="382">Deny</text></g>
+<g font-size="23"><text x="35" y="268">Read invoice 42</text><text x="35" y="416">Read invoice 42</text><text x="428" y="268">Session A · owner A</text><text x="428" y="416">Session B · owner A</text><text x="789" y="268">Invoice returned</text><text x="789" y="416">No private data</text></g>
+</g></svg>

@@ -4,5 +4,6 @@ A directory of skills for agents that support `SKILL.md`. Select a skill for its
 
 | Skill | What it helps with | Explore |
 | --- | --- | --- |
+| [Security](docs/security.md) | Protect accounts, private data, payments and AI usage. Review release evidence before deployment. | [Examples](docs/security.md#examples) · [Release checks](docs/security.md#release-checks) |
 | [Unslop UI](docs/unslop-ui.md) | Design websites, game interfaces, and 3D assets around how people use them. | [Visual examples](docs/unslop-ui.md#visual-examples) · [Research notes](docs/unslop-ui.md#research-notes) |
 | [Token Reducer](docs/token-reducer.md) | Use fewer tokens in everyday work while keeping requested detail and required checks. | [Reply examples](docs/token-reducer.md#before-and-after) · [Benchmarks](docs/token-reducer.md#token-counts) |

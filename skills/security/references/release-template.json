@@ -1,0 +1,55 @@
+{
+  "revision": "",
+  "environment": "",
+  "checks": {
+    "identity": {
+      "status": "unknown",
+      "evidence": ""
+    },
+    "data_isolation": {
+      "status": "unknown",
+      "evidence": ""
+    },
+    "inputs_clients": {
+      "status": "unknown",
+      "evidence": ""
+    },
+    "transactions_realtime": {
+      "status": "unknown",
+      "evidence": ""
+    },
+    "ai_cost": {
+      "status": "unknown",
+      "evidence": ""
+    },
+    "supply_chain": {
+      "status": "unknown",
+      "evidence": ""
+    },
+    "secrets": {
+      "status": "unknown",
+      "evidence": ""
+    },
+    "infrastructure": {
+      "status": "unknown",
+      "evidence": ""
+    },
+    "recovery": {
+      "status": "unknown",
+      "evidence": ""
+    },
+    "privacy": {
+      "status": "unknown",
+      "evidence": ""
+    },
+    "journeys": {
+      "status": "unknown",
+      "evidence": ""
+    },
+    "monitoring": {
+      "status": "unknown",
+      "evidence": ""
+    }
+  },
+  "findings": []
+}

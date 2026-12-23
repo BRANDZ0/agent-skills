@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 428" role="img" aria-labelledby="title">
+<title id="title">Repeated payment notifications for one purchase result in a single credit grant.</title>
+<rect width="1080" height="428" fill="white"/>
+<g fill="#0c0c0e" font-family="Arial, Helvetica, sans-serif">
+<text x="34" y="72" font-size="61" letter-spacing="-3" font-weight="900">Three deliveries. One grant.</text>
+<path d="M35 101H1045" stroke="#111" stroke-width="3"/>
+<g font-size="22" font-family="monospace"><text x="35" y="147">VERIFIED EVENTS</text><text x="436" y="147">PURCHASE LEDGER</text><text x="848" y="147">BALANCE</text></g>
+<g font-size="27" font-weight="bold"><text x="35" y="205">First delivery</text><text x="35" y="269">Retry</text><text x="35" y="333">Second event</text></g>
+<g fill="none" stroke="#102aff" stroke-width="5"><path d="M236 196C344 196 314 260 420 260M236 260H420M236 324C344 324 314 260 420 260M720 260H808l-16 -16m16 16 -16 16"/></g>
+<rect x="420" y="184" width="300" height="152" fill="#102aff"/>
+<g fill="#fff" text-anchor="middle"><text x="570" y="248" font-size="30" font-weight="bold">Order 817</text><text x="570" y="289" font-size="24">One unique entry</text></g>
+<text x="842" y="278" font-size="65" letter-spacing="-3" font-weight="bold">+100</text>
+<text x="35" y="397" font-size="24">Record the purchase and apply its credits in the same transaction.</text>
+</g></svg>

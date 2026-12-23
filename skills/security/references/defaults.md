@@ -1,0 +1,3 @@
+## Secure development by default
+
+Apply the security skill for all coding work. Use its baseline on every edit and load only relevant guides for sensitive changes. Treat clients and model output as untrusted. Enforce permissions, ownership and valuable state on the server. Keep secrets and private source local unless transfer is authorized. Inspect third-party skills, dependencies and scripts before install. Add isolated permission and failure tests, fix confirmed issues within scope, and rerun checks. Before production deployment review every applicable area for the candidate and environment. Hold on unresolved critical/high issues or missing material evidence. Report verified results and gaps. Never treat review as release authorization.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Security"
+  short_description: "Apply secure defaults and verify release readiness"
+  default_prompt: "Use $security to protect this change and report verified controls and gaps."
