@@ -7,7 +7,7 @@ from pathlib import Path
 import tiktoken
 
 encoding = tiktoken.get_encoding("o200k_base")
-skill = Path(__file__).resolve().parents[1] / "skills/tokenflow"
+skill = Path(__file__).resolve().parents[1] / "skills/token-reducer"
 
 
 def count(text):
@@ -15,7 +15,8 @@ def count(text):
 
 
 def compare(label, original, shorter):
-    print(label, count(original), count(shorter))
+    before, after = count(original), count(shorter)
+    print(f"{label}: {before} -> {after} | saved {before-after} ({1-after/before:.1%})")
 
 
 def preview(log):
@@ -29,7 +30,8 @@ def preview(log):
 
 
 if __name__ == "__main__":
-    print("Skill body including metadata", count((skill / "SKILL.md").read_text(encoding="utf-8")))
+    overhead = count((skill / "SKILL.md").read_text(encoding="utf-8"))
+    print("Skill body including metadata", overhead)
     compare("Written example",
             "I found that the checkout test was failing because the session fixture had expired. "
             "I refreshed the fixture and ran the checkout test again. It passed, but I have not "
@@ -44,3 +46,8 @@ if __name__ == "__main__":
         output = preview(log)
         assert "FAIL checkout" in output
         compare(label, log, output)
+        if label == "Mixed":
+            for runs in (1, 2, 5, 10):
+                before = count(log) * runs
+                after = overhead + count(output) * runs
+                print(f"{runs} mixed logs + one skill load: {before} -> {after} ({1-after/before:.1%} saved)")

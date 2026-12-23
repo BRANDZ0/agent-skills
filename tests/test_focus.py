@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-HELPER = Path(__file__).resolve().parents[1] / "skills/tokenflow/scripts/focus.py"
+HELPER = Path(__file__).resolve().parents[1] / "skills/token-reducer/scripts/focus.py"
 
 
 class FocusTests(unittest.TestCase):

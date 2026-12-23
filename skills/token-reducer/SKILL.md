@@ -1,9 +1,9 @@
 ---
-name: tokenflow
+name: token-reducer
 description: Use when asked to save tokens, stretch usage, keep replies concise, or reduce repeated reading during noisy debugging and large repository tasks. Supports terse answers, adaptive explanations, filtered logs, and compact handoffs.
 ---
 
-# TokenFlow
+# Token Reducer
 
 Minimize total work through a verified answer. Never cut requested scope, reasoning, evidence, or checks to hit a length target. Use only the relevant section. Resolve links relative to this skill.
 
@@ -15,7 +15,7 @@ Apply immediately in the user's language. Honor the requested format. Default to
 - **Terse** — Use short natural clauses. For a command request, return the command alone if safe. For debugging, give the cause, fix, and check. Example: “Expired fixture. Refreshed it. Checkout passed. Full suite pending.”
 - **Detailed** — Explain the mechanism, evidence, and alternatives at the requested depth. Continue filtering irrelevant tool output.
 
-A one-off request applies to that answer. Keep a requested session preference while available in the conversation. On “normal replies” restore the host's style. On “stop TokenFlow” stop applying the skill. Do not change global settings.
+A one-off request applies to that answer. Keep a requested session preference while available in the conversation. On “normal replies” restore the host's style. On “stop Token Reducer” stop applying the skill. Do not change global settings.
 
 Skip greetings, paraphrases of the task, routine tool narration, and repeated conclusions. For required progress updates, report only new findings, decisions, or blockers. On follow-ups, give the delta. Include prior context when a standalone deliverable needs it.
 

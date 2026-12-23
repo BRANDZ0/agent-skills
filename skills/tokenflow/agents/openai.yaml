@@ -1,4 +1,0 @@
-interface:
-  display_name: "TokenFlow"
-  short_description: "Keep answers concise and filter noisy tool output"
-  default_prompt: "Use $tokenflow in adaptive mode to complete this task and report verification."

@@ -1,5 +1,5 @@
 ﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" role="img" aria-labelledby="title desc">
-<title id="title">TokenFlow | From test output to a verified fix</title>
+<title id="title">Token Reducer | From test output to a verified fix</title>
 <desc id="desc">The full test log stays local. The agent reads relevant failures, follows the source, and checks the fix. It can return to the original log for more evidence.</desc>
 <defs>
  <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#283449"/></pattern>
@@ -8,7 +8,7 @@
 <rect width="960" height="300" rx="20" fill="#0b1220"/>
 <rect width="960" height="300" rx="20" fill="url(#grid)"/>
 <g font-family="Arial, sans-serif" fill="#f1f5ff">
-<text x="40" y="53" font-size="32" font-weight="bold">TokenFlow</text>
+<text x="40" y="53" font-size="32" font-weight="bold">Token Reducer</text>
 <text x="918" y="49" text-anchor="end" fill="#94adc9" font-size="15" letter-spacing="3">BRANDZ0 / AGENT SKILLS</text>
 <g fill="#142237" stroke="#344a65">
 <rect x="40" y="83" width="244" height="124" rx="12"/>
