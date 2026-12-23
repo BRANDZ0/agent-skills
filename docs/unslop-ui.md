@@ -1,6 +1,6 @@
 # Unslop UI
 
-[Read the skill](../skills/unslop-ui/SKILL.md) · [Copy the install prompt](#install) · [Research notes](#research-notes)
+[Visual examples](#visual-examples) ? [Read the skill](../skills/unslop-ui/SKILL.md) · [Copy the install prompt](#install) · [Research notes](#research-notes)
 
 A good test for generic design is to swap the product name. Would the page still work for a dozen unrelated businesses? Try the same with a game prop. Could you move it into another world without changing its shape, materials, or history?
 
@@ -31,19 +31,31 @@ Tell me whether it is active or needs a new session.
 
 ## Visual examples
 
-These original mockups illustrate design decisions with sample data.
+These three generated concept images illustrate the design brief. They show the intended look before implementation. The website, game, and 3D model have not been built or tested.
 
 ### Booking a press
 
-<img src="../assets/unslop-web.svg" width="720" alt="A generic Book now page becomes an A3 press schedule with 17:00 selected on Riso 01 and cleanup time included.">
+<img src="../assets/folio.png" width="680" alt="Folio workshop booking page with a two-color print coming off the press beside three time slots. The 13:00 slot is selected.">
 
-The booking page answers three questions before asking for a commitment. Which machine fits my paper? When can I use it? How much time do I have to print?
+The headline uses the scale of a printed poster. The registration marks and ink on the operator's fingers give the workshop an identity. The booking controls sit together on plain paper so visitors can choose a time without searching the navigation.
+
+**Test in a build:** On a narrow screen, keep the date, available times, and reservation button together. Check keyboard selection and recovery if someone else takes the slot.
 
 ### Approaching a turn
 
-<img src="../assets/unslop-hud.svg" width="720" alt="A centered turn notice hides the road. The revised HUD puts a yellow left chevron and 80 m in the top corner, matching the roadside signs.">
+<img src="../assets/coastal-rally.png" width="680" alt="A rally car approaches a coastal bend. A right turn in 80 meters appears above the cliff, clear of the road and matching the roadside chevrons.">
 
-Both views show the same speed, turn, and distance. Moving the cue frees the sightline. Matching its shape to the road signs connects the interface to the world. A playable version still needs testing at speed.
+The driver needs to judge where to brake. The arrow sits against the cliff, leaving the bend and wet road visible. Speed and stage time occupy separate corners.
+
+**Test in a build:** Replay the approach in glare, rain, and darkness. Check whether drivers can call the turn before braking with pace notes muted.
+
+### Inspecting a tide radio
+
+<img src="../assets/tide-radio.png" width="680" alt="A salt-crusted radio with a yellow guard and oversized tuning dial beside an inventory panel showing 84% battery, channel 16, and Equip.">
+
+The guard and ridged dial suggest a radio handled in wet gloves. Salt collects around the strap mount. A simplified drawing repeats the silhouette beside the battery and channel, tying the inventory to the object.
+
+**Test in a build:** Check that the guard clears the hand rig, that the radio remains recognizable at inventory size, and that the channel and battery update from game state.
 
 ## What changes in practice
 
