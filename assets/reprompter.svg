@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 470" role="img" aria-labelledby="title">
-<title id="title">Remprompter turns a 23-token rough prompt into a 420-token Mega brief</title>
+<title id="title">Reprompter turns a 23-token rough prompt into a 747-token prompt</title>
 <rect width="1080" height="470" fill="white"/>
 <g fill="#080808" font-family="Arial, Helvetica, sans-serif">
 
@@ -23,25 +23,25 @@
 <path d="M462 340H520C640 340 610 410 730 410H748"/>
 <path d="M462 349H520C640 349 610 415 730 415H748"/>
 </g>
-<text x="30" y="93" font-family="Arial Black, Arial, sans-serif" font-size="95" letter-spacing="-1" font-weight="900" textLength="560" lengthAdjust="spacingAndGlyphs" stroke="#080808" stroke-width="1">Rough to brief</text>
-<text x="36" y="165" font-size="30" font-weight="bold">Rough prompt</text>
+<text x="30" y="88" font-family="Arial Black, Arial, sans-serif" font-size="76" letter-spacing="-1" font-weight="900" textLength="700" lengthAdjust="spacingAndGlyphs" stroke="#080808" stroke-width="1">Your prompt, upgraded</text>
+<text x="36" y="165" font-size="30" font-weight="bold">What you typed</text>
 <text x="36" y="212" font-size="25" font-family="Courier New, monospace" font-weight="bold">swarm it, the racing hud</text>
 <text x="36" y="248" font-size="25" font-family="Courier New, monospace" font-weight="bold">is ugly and add drift</text>
 <text x="36" y="284" font-size="25" font-family="Courier New, monospace" font-weight="bold">scoring, make it feel</text>
 <text x="36" y="320" font-size="25" font-family="Courier New, monospace" font-weight="bold">like a real rally game</text>
 <text x="36" y="400" font-size="24" font-weight="bold">23 tokens in</text>
-<text x="36" y="436" font-size="24">420-token Mega brief out, for a fresh swarm</text>
+<text x="36" y="436" font-size="24">747-token prompt out, ready for a swarm</text>
 <text x="760" y="146" font-size="23" font-weight="bold">Mission</text>
-<text x="760" y="168" font-size="18" fill="#33333d">Read the turn at speed</text>
-<text x="760" y="200" font-size="23" font-weight="bold">Direction</text>
-<text x="760" y="222" font-size="18" fill="#33333d">Pace notes, not arcade</text>
-<text x="760" y="254" font-size="23" font-weight="bold">Scope lock</text>
-<text x="760" y="276" font-size="18" fill="#33333d">Physics stays read-only</text>
+<text x="760" y="168" font-size="18" fill="#33333d">Read every turn at full speed</text>
+<text x="760" y="200" font-size="23" font-weight="bold">Ambition</text>
+<text x="760" y="222" font-size="18" fill="#33333d">Testers never miss a hairpin</text>
+<text x="760" y="254" font-size="23" font-weight="bold">Terms</text>
+<text x="760" y="276" font-size="18" fill="#33333d">Pace notes, slip angle, explained</text>
 <text x="760" y="308" font-size="23" font-weight="bold">Workstreams</text>
 <text x="760" y="330" font-size="18" fill="#33333d">Scoring and HUD in parallel</text>
-<text x="760" y="362" font-size="23" font-weight="bold">Done</text>
-<text x="760" y="384" font-size="18" fill="#33333d">Resets on crash, centre clear</text>
-<text x="760" y="416" font-size="23" font-weight="bold">Verify</text>
-<text x="760" y="438" font-size="18" fill="#33333d">Clean lap and crash lap</text>
+<text x="760" y="362" font-size="23" font-weight="bold">Attack list</text>
+<text x="760" y="384" font-size="18" fill="#33333d">Spins, chicanes, 21:9 screens</text>
+<text x="760" y="416" font-size="23" font-weight="bold">Done and proof</text>
+<text x="760" y="438" font-size="18" fill="#33333d">Recorded clean and crash laps</text>
 
 </g></svg>

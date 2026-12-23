@@ -1,11 +1,43 @@
-Make the player's dodge roll feel responsive instead of stiff.
+Mission
+The player's dodge roll feels stiff. Make it responsive and fair, so players trust it in a fight and use it as a reflex, without changing what the roll is worth in combat balance.
 
-Diagnose first: capture the roll frame by frame and list startup, active, invulnerability and recovery frames, and whether a roll pressed during another action is buffered or dropped.
+Ambition
+The dodge should feel like it reads the player's mind: it comes out on the frame they meant, every time, even when they press it a little early at the end of an attack. Report how close you got, in frames.
 
-Then try, testing each change on its own: fewer startup frames, an input buffer so early presses still roll, a late cancel window into moving or attacking, and a smoother root motion blend on exit.
+Assumptions
+- Roll distance and invulnerability length are balance decisions. Keep them unless I approve a change.
+- Find the game's fixed simulation rate and measure everything in frames at that rate.
 
-Closer to a quick reposition, not an animation you are locked into. Keep roll distance and invulnerability length unless I approve a change, because they affect balance.
+Core loop first
+Measure before touching anything. Capture the current roll frame by frame and write the numbers down.
 
-Done when a roll pressed late in an attack still comes out, and side-by-side captures show faster startup at the same distance.
+Terms (one line each)
+- Startup frames: the delay between pressing dodge and the character starting to move.
+- Invulnerability frames (i-frames): the window where hits pass through.
+- Recovery frames: the time after the roll before the player can act again.
+- Input buffer: remembering a press made slightly too early and executing it as soon as it becomes legal.
+- Animation cancel: letting a new action interrupt the end of the current animation.
+- Root motion: movement driven by the animation itself; a bad blend causes sliding or snapping.
 
-Report frame data before and after.
+Diagnose
+List startup, active, invulnerable and recovery frames; whether early presses are buffered or dropped; which actions can cancel into a roll; and whether the roll direction locks at the press or at the first moving frame.
+
+Try one change at a time, measuring each
+Fewer startup frames. A short input buffer so early presses still roll. A late cancel window from the roll into movement or attack. Direction read at the first moving frame. A smoother root motion blend on exit. Small touches last: a slight camera nudge, a dust puff and a sharp sound on the first moving frame.
+
+Direction
+Closer to a quick reposition than an animation you are locked into. A snappy start, a readable middle, a soft landing. Avoid instant teleport-like rolls that look cheap.
+
+Attack list
+Roll into a wall, off a ledge and up a slope. Roll during hit stun. Mash dodge. Roll on the last frame of every attack. Roll at 30 fps and at 144 fps.
+
+Done when
+1. Startup is shorter, with the same distance and invulnerability length.
+2. A dodge pressed late in an attack's recovery still comes out.
+3. Walls, ledges and slopes neither clip nor stall the roll.
+4. Existing combat tests pass.
+
+Proof
+Frame data before and after in a table, and side-by-side captures covering the same distance.
+
+Report: what changed, the numbers, anything that touched balance, the gap to the ambition, and anything unverified.

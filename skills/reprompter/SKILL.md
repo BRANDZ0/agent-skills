@@ -9,15 +9,15 @@ Turn what the user meant into the prompt that works first time. Spend rewrite to
 
 ## Modes
 
-- **Run** (default): build the brief internally, state the interpretation and assumptions in one line (a swarm plan in up to three), then do the work. Take the conventional reading, such as a rename covering every reference; ask only when readings differ in risk.
+- **Run** (default): build the brief, then do the work. For a swarm, cook, giga cook or `show prompt`, show the full brief first, since its agents receive it anyway (for a swarm, map files first so owners are real); otherwise state the interpretation and assumptions in one line. Take the conventional reading, such as a rename covering every reference; ask only when readings differ in risk.
 - **Draft**: one copy-ready prompt in a code block, assumptions, if any, inside under `Assumptions:`. Up to three questions after it, each with a recommended default. Do not execute.
-- **Mega**: an expansive brief for a fresh context, swarm or generative model. Open [expansion](references/expand.md).
+- **Mega**: a large, detailed brief with a 10x ambition bar, terms explained, attack list and proof, for a fresh context, swarm or generative model. Open [expansion](references/expand.md), which also defines the sections of any shown brief.
 - **Review**: critique without rewriting. Open [review](references/review.md).
 - **Session**: after `Reprompter on`, Run each substantial request until `Reprompter off`.
 
 ## Shorthand
 
-**Swarm**: use more agents. Map the relevant files first, then run independent slices as parallel subagents, one owner per file, each given its slice, the shared contract and what to return; merge, run and own the result. Mega is optional for swarms. Swarm harder adds agents; swarm less cuts duplicates; without subagents, do it yourself and say so. **Cook**: build it. **Giga cook**: build, attack likely failures, fix, check in use. **I overcooked**: cancel only that part and its agents.
+**Swarm**: use more agents. Map the relevant files first, then run independent slices as parallel subagents, one owner per file, each given its slice, the shared contract and what to return; merge, run and own the result. Swarm harder adds agents; swarm less cuts duplicates; without subagents, do it yourself and say so. **Cook**: build it. **Giga cook**: build, attack likely failures, fix, check in use. **I overcooked**: cancel only that part and its agents.
 
 ## Rewrite
 

@@ -15,5 +15,8 @@ if __name__ == "__main__":
     skill = ROOT / "skills/reprompter"
     for path in [skill / "SKILL.md", *sorted((skill / "references").glob("*.md"))]:
         print(f"{path.relative_to(ROOT)}: {count(path)}")
-    for mode in ("rough", "run", "draft", "mega"):
-        print(f"{mode}: {count(ROOT / 'tests/fixtures/reprompter' / f'{mode}.txt')}")
+    fixtures = ROOT / "tests/fixtures/reprompter"
+    print(f"rally: {count(fixtures / 'rough.txt')} -> {count(fixtures / 'mega.txt')}")
+    for before in sorted((fixtures / "examples").glob("*.before.txt")):
+        after = before.with_name(before.name.replace(".before", ".after"))
+        print(f"{before.name.split('.')[0]}: {count(before)} -> {count(after)}")

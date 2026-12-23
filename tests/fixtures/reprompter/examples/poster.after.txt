@@ -1,9 +1,16 @@
-Portrait 2:3 poster for a bakery stall at a night market.
+Portrait 2:3 poster for a bakery stall at a night market. The feeling to land: the warmest, best-smelling spot on a cold evening, the stall people cross the street for.
 
-Subject: a wooden counter stacked with crusty sourdough loaves and cinnamon knots, steam rising, a baker's floured hands passing a paper bag across.
-Light: warm tungsten string bulbs overhead against deep blue dusk, rim light on the crust, soft shadow under the counter.
-Camera: eye level, 35mm lens, shallow depth of field, lantern bokeh and blurred crowd silhouettes behind.
-Materials: scorched crust, flour dust on dark wood, kraft paper, a chalkboard price sign.
-Palette: amber, burnt umber, flour white, dusk blue.
-Text: render none. Keep the top third clear sky for a title added later.
-Avoid: cartoon style, glossy plastic-looking food, pastel gradients, stock-photo smiles, invented logos.
+Moment: a baker's floured hands pass a paper bag of warm bread across the counter to someone just outside the frame. Steam curls from a loaf torn open.
+
+Foreground: a wooden counter stacked with crusty sourdough loaves and cinnamon knots, a chalkboard price sign, flour scattered on dark wood.
+Middle ground: the baker's apron and rolled sleeves, a basket of rolls catching the light.
+Background: blurred crowd silhouettes, lantern bokeh and the edges of neighboring stalls' awnings.
+
+Light: warm tungsten string bulbs overhead as the key light, against deep blue dusk. Rim light on the crust. Steam lit from behind. Soft shadow under the counter.
+Camera: eye level, 35mm lens, shallow depth of field, focus on the hands and the bag.
+Materials: scorched crust dusted with flour, rough kraft paper, worn wood grain, chalk smudges.
+Palette: amber, burnt umber, flour white, dusk blue. No other strong colors.
+Style: photographic with natural film grain, like editorial food photography rather than glossy advertising.
+Composition: subject in the lower two thirds; the top third is clean dusk sky for a title added later.
+Text: render none.
+Exclude: cartoon or 3D-render look, glossy plastic-looking food, pastel gradients, smiling faces looking at the camera, invented logos, extra hands or fingers.

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 602" role="img" aria-labelledby="title">
+<title id="title">Tokens you type versus tokens in the improved prompt Reprompter writes</title>
+<rect width="1080" height="602" fill="white"/>
+<g fill="#080808" font-family="Arial, Helvetica, sans-serif">
+<text x="30" y="68" font-family="Arial Black, Arial, sans-serif" font-size="61" letter-spacing="-1" font-weight="900" textLength="360" lengthAdjust="spacingAndGlyphs" stroke="#080808" stroke-width="1">Prompt size</text>
+<text x="35" y="128" font-size="24" font-weight="bold">Inventory bug, swarm</text>
+<path d="M380 119h520" stroke="#e9e9ee" stroke-width="24"/><path d="M380 119h520.0" stroke="#102aff" stroke-width="24"/>
+<text x="1044" y="128" font-size="26" text-anchor="end" font-weight="bold">24 → 813</text>
+<text x="35" y="194" font-size="24" font-weight="bold">Racing HUD, swarm</text>
+<path d="M380 185h520" stroke="#e9e9ee" stroke-width="24"/><path d="M380 185h477.8" stroke="#102aff" stroke-width="24"/>
+<text x="1044" y="194" font-size="26" text-anchor="end" font-weight="bold">23 → 747</text>
+<text x="35" y="260" font-size="24" font-weight="bold">Main menu, cook</text>
+<path d="M380 251h520" stroke="#e9e9ee" stroke-width="24"/><path d="M380 251h454.1" stroke="#102aff" stroke-width="24"/>
+<text x="1044" y="260" font-size="26" text-anchor="end" font-weight="bold">18 → 710</text>
+<text x="35" y="326" font-size="24" font-weight="bold">Login bug, giga cook</text>
+<path d="M380 317h520" stroke="#e9e9ee" stroke-width="24"/><path d="M380 317h435.6" stroke="#102aff" stroke-width="24"/>
+<text x="1044" y="326" font-size="26" text-anchor="end" font-weight="bold">13 → 681</text>
+<text x="35" y="392" font-size="24" font-weight="bold">Dodge roll feel</text>
+<path d="M380 383h520" stroke="#e9e9ee" stroke-width="24"/><path d="M380 383h362.0" stroke="#102aff" stroke-width="24"/>
+<text x="1044" y="392" font-size="26" text-anchor="end" font-weight="bold">11 → 566</text>
+<text x="35" y="458" font-size="24" font-weight="bold">Bakery image</text>
+<path d="M380 449h520" stroke="#e9e9ee" stroke-width="24"/><path d="M380 449h203.4" stroke="#102aff" stroke-width="24"/>
+<text x="1044" y="458" font-size="26" text-anchor="end" font-weight="bold">10 → 318</text>
+<text x="35" y="524" font-size="24" font-weight="bold">Cancel a task</text>
+<path d="M380 515h520" stroke="#e9e9ee" stroke-width="24"/><path d="M380 515h14.1" stroke="#102aff" stroke-width="24"/>
+<text x="1044" y="524" font-size="26" text-anchor="end" font-weight="bold">16 → 22</text>
+<text x="35" y="580" font-size="20" fill="#4a4a55">What you typed → the improved prompt, in o200k_base tokens. A cancel stays one line.</text>
+</g></svg>

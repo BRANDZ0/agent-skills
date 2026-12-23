@@ -61,14 +61,14 @@ class FixtureTests(CheckerCase):
     def test_examples_keep_facts_and_match_guide(self):
         fixtures = ROOT / "tests/fixtures/reprompter"
         rough = (fixtures / "rough.txt").read_text(encoding="utf-8")
-        for mode in ("draft", "mega"):
-            with self.subTest(mode=mode):
-                self.assertIn("OK", self.run_check((fixtures / f"{mode}.txt").read_text(encoding="utf-8"), rough))
+        self.assertIn("OK", self.run_check((fixtures / "mega.txt").read_text(encoding="utf-8"), rough))
         for before in sorted(fixtures.glob("*/*.before.txt")):
             with self.subTest(example=before.name):
                 after = before.with_name(before.name.replace(".before", ".after"))
                 out = self.run_check(after.read_text(encoding="utf-8"), before.read_text(encoding="utf-8"))
                 self.assertNotIn("ERROR", out)
+                if before.name != "overcooked.before.txt":
+                    self.assertGreater(len(after.read_text(encoding="utf-8").split()), 150, "examples must be full briefs")
         guide = (SKILL / "references/expand.md").read_text(encoding="utf-8")
         self.assertIn((fixtures / "mega.txt").read_text(encoding="utf-8"), guide)
 

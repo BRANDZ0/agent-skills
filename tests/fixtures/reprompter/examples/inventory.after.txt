@@ -1,0 +1,46 @@
+Mission
+Items duplicate when players drag them quickly between inventory slots. Make duplication impossible, not just rarer, without breaking a single existing save. One dupe that spreads can wreck a game's economy and players' trust, so treat this as a data-integrity bug, not a UI glitch.
+
+Ambition
+Zero duplicates under a hostile stress test: 10,000 scripted drags at frame-perfect timing, mixed with splits, swaps, drops and a save fired mid-drag (picked target). If that bar is out of reach, get as close as possible and report exactly which case still fails.
+
+Assumptions
+- Inventories are stored in local save files. If saves sync to a server, stop and tell me before changing anything about them.
+- "Fast" means a second drag event arrives in the same frame, or before the first move has finished applying.
+
+Core loop first
+Reproduce the dupe with an automated test before anyone touches the fix. No fix lands without a test that failed before it.
+
+Terms (one line each)
+- Atomic move: removing from the source and adding to the target succeed or fail together, never halfway.
+- Re-entrancy guard: a second drag is ignored or queued while the first is still being applied.
+- Invariant: a rule that must always hold; here, the total of every item type never changes during a move.
+- Optimistic UI: the screen shows a result before the game confirms it; if the two disagree, items can appear twice.
+- Save migration: code that upgrades older saves to a new format without losing data.
+
+Workstreams (swarm)
+Map the files that handle drag input, slot data, stacks and saving, then give each agent one owner per file.
+- Agent A, reproduce (tests only): a stress test that fires overlapping drag, split and swap events within one frame and asserts every item total stays the same. Return the failing test and the shortest event sequence that duplicates an item.
+- Agent B, fix (inventory logic only, starts from A's sequence): make every move atomic and guarded against re-entry, and check the item-total invariant after each move in debug builds. Return the diff with A's test passing.
+- Agent C, input (drag-and-drop UI only, in parallel with A): render the confirmed state after each move instead of a prediction, and cancel a drag cleanly if its item left the slot. Return the diff and a short capture of rapid dragging.
+- Agent D, saves (save tests only, in parallel with A): build fixtures from saves written before the fix, including one that already holds a duplicated stack, and confirm they load with identical counts. Do not repair existing dupes in player saves; report how many fixtures contain one.
+- Lead: owns shared types and the merge, runs everything together, and plays a fast-drag session by hand.
+
+Attack list (giga cook)
+Drag during autosave. Drop onto a full stack. Split a stack of one. Close the inventory mid-drag. Drop outside the window. Alt-tab mid-drag. Mouse and controller at once. A 500 ms frame hitch in the middle of a move.
+
+Done when
+1. The stress test passes 10,000 iterations with zero changes to any item total.
+2. Every attack-list case keeps totals exact.
+3. All pre-fix save fixtures load with identical counts.
+4. Existing tests pass with no new warnings.
+
+Proof
+Test output before and after, the stress-test run, and a capture of a rapid-drag session.
+
+Checkpoint and handover
+Commit a checkpoint before the fix lands. If the fix fails twice, stop patching, write a handover with what was tried and what failed, revert to the checkpoint and restart from A's failing test.
+
+Stop and ask before changing the save format, rewriting player saves or adding packages.
+
+Report: root cause, diffs, test output, captures, attack-list results, the gap to the ambition, and anything unverified.

@@ -1,25 +1,47 @@
-Mission: Rebuild the racing HUD and add drift scoring so a player at speed can read the next turn and their score without looking away from the road. This is for playtesting next week.
+Mission
+Rebuild the racing HUD and add drift scoring so a player at speed can read the next turn and their score without taking their eyes off the road. It is for a playtest, so it must feel like a real rally game on the first lap, not a prototype with numbers on top.
 
-Ground truth: Unity 6 project. HUD lives in Assets/UI/RaceHud/. Vehicle physics in Assets/Vehicles/CarController.cs exposes slip angle and speed. No scoring system exists.
+Ambition
+A player who has never seen the game should drive a full stage reading only the HUD's turn calls, never missing a hairpin, and know their drift score at a glance. Get as close as you can and report where testers still hesitate.
 
-Direction: Closer to a rally co-driver's pace notes, not an arcade score explosion. Turn direction and severity stay dominant. Score is secondary and peripheral. Readable at 1080p on a 24-inch monitor at arm's length. Avoid neon glow, chrome bevels and full-screen flashes.
+Ground truth (read from the project)
+Unity 6. The HUD lives in Assets/UI/RaceHud/. Assets/Vehicles/CarController.cs exposes slip angle and speed. No scoring system exists yet.
 
-Vocabulary: slip angle threshold, combo multiplier with decay timer, safe area, anchor presets, TextMeshPro, UI Toolkit.
+Core loop first
+Turn direction and severity must read correctly at full speed before any score styling.
 
-Scope lock: Anchor RaceHud.uxml. Delta: new layout plus drift score; must not cover the road's centre third. Scope: Assets/UI/RaceHud/** and a new Assets/Gameplay/DriftScore/**. CarController.cs is read-only; read values through its public properties.
+Direction
+Closer to a rally co-driver's pace notes, not an arcade score explosion. Turn calls are the loudest thing on screen; score sits at the edge and only grows while a drift is live. Readable at 1080p on a 24-inch monitor at arm's length. Calls appear about 2 seconds before the turn and fade after it. Kill list: neon glow, chrome bevels, full-screen flashes, score text over the road.
 
-Workstreams:
-- A owns Assets/Gameplay/DriftScore/: scoring from slip angle and speed, multiplier, decay and crash reset, with edit-mode tests. Returns the API and test results.
-- B owns Assets/UI/RaceHud/: pace-note style turn indicator, speed and score widget bound to A's API through an interface stub.
-- Lead: defines the interface first, merges, plays a lap, tunes thresholds.
+Terms (one line each)
+- Pace notes: short coded calls such as "4 left tightens" that tell the driver what the next turn does.
+- Slip angle: the angle between where the car points and where it travels; drifting means a large one held on purpose.
+- Combo multiplier with decay: chained drifts raise the score rate, which falls back if the player stops drifting.
+- Safe area: the inner region of the screen that stays visible on every display.
 
-Done:
-1. Drift scores only above the slip threshold and resets on collision.
-2. Turn indicator remains legible at 16:9 and 21:9 and never overlaps the road's centre third.
-3. Tests pass and a recorded lap shows scoring and reset.
+Scope lock
+Anchor RaceHud.uxml. Delta: new layout plus drift score; it must not cover the road's centre third. Scope: Assets/UI/RaceHud/** and a new Assets/Gameplay/DriftScore/**. CarController.cs is read-only; read values through its public properties.
 
-Verify: run tests, play one clean lap and one crash lap, capture both aspect ratios, and inspect cropped HUD regions at actual size.
+Workstreams (swarm)
+- Lead first: define the interface between scoring and HUD.
+- Agent A owns Assets/Gameplay/DriftScore/: score from slip angle and speed, multiplier, decay and crash reset, with edit-mode tests. Returns the API and test output.
+- Agent B owns Assets/UI/RaceHud/, in parallel with A: pace-note turn calls, speed and score widget bound to the interface through a stub. Returns captures at 16:9 and 21:9.
+- Lead: merges, plays laps, tunes thresholds.
 
-Stop: before adding packages or changing physics.
+Attack list
+Drift through a chicane, spin out mid-drift, crash into a wall at the end of a long combo, reverse, pause during a drift, 21:9 and 16:10 screens, a frame-rate drop to 30.
 
-Report: changes, test output, captures, tuning values, and anything unverified.
+Done when
+1. Drift scores only above the slip threshold, decays when the drift ends, and resets on collision.
+2. Turn calls stay legible at 16:9 and 21:9 and never overlap the road's centre third.
+3. Tests pass, and a recorded lap shows scoring, decay and reset.
+
+Proof
+Test output, one clean-lap and one crash-lap recording, and cropped HUD captures at actual size for both aspect ratios.
+
+Checkpoint and handover
+Commit before the merge. After two failed tuning loops, write a handover with the values tried and restart from the checkpoint.
+
+Stop before adding packages or changing physics.
+
+Report: changes, test output, recordings, tuning values, the gap to the ambition, and anything unverified.

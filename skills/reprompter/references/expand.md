@@ -10,19 +10,24 @@ Use when the user asks for a big, creative or xQc-style prompt, or when work mov
 
 ## Build the brief
 
-Use only the sections that apply, in this order. Stable sections go first so repeated runs share a cached prefix.
+Use only the sections that apply, in this order. A shown Run brief for a swarm or cook can skip Scope lock and Open questions when nothing is unclear. Stable sections go first so repeated runs share a cached prefix. Write each section in full sentences with real detail; a section of three vague words is worse than none.
 
-1. **Mission**: the outcome, who it serves and why now, in two to four sentences.
-2. **Ground truth**: given facts in the user's exact words, environment, tools, files, versions, and what has already been tried. Label assumptions.
-3. **Direction**: the project constraint, one or two references framed as closer to X, not Y, and the feel in observable terms such as timing, density, material, sound, tone or pacing. For open creative work, ask for two structurally different approaches first, then a choice with the deciding tradeoff.
-4. **Vocabulary**: domain terms that pin production patterns. Include only terms the stack supports. See [vocabulary](vocabulary.md).
-5. **Scope lock**: Anchor (an existing file, asset or reference), Delta (the change plus one thing it must not become), Scope (what may change; everything else is read-only).
-6. **Workstreams**: independent slices, each with owner, files, inputs, and what to return. Shared types, schemas and the final merge stay with the lead. After two failed fix loops, stop, return to the last good checkpoint, tighten the brief and restart fresh.
-7. **Done**: numbered observable conditions a reviewer without context could confirm.
-8. **Verify**: the checks a capable reviewer would run. Code: build, tests, exercise the path, read the diff. Visuals: render at actual size, crop and inspect details, check states. Writing: read against the brief and the facts. Research: open sources and check dates.
-9. **Stop**: pause before sending, publishing, deploying, deleting, spending or exceeding scope. Keep every stop the user set.
-10. **Report**: what changed, evidence, failures, and what remains unverified, in short lines.
-11. **Open questions**: only real gaps, each with `When executing:` and the safe default.
+1. **Mission**: the outcome, who it serves, and why it matters, in two to four sentences.
+2. **Ambition**: the 10x version of the ask. Name a bar that feels slightly impossible, such as zero duplicates under 10,000 frame-perfect drags, not "make it better". Say to get as close as possible and report the gap. Ambition raises the quality bar, never the scope, permissions or spend.
+3. **Ground truth and assumptions**: facts in the user's exact words, what the project shows (stack, files, versions, what was tried), and labeled assumptions, including any target you picked.
+4. **Core loop first**: the one thing that must work, be reproduced or be measured before any polish.
+5. **Direction**: the project constraint, closer to X, not Y, and the feel in observable terms: timing in ms or frames, density, material, light, sound, tone, pacing. Add a kill list. For open creative work, ask for two structurally different approaches first, then a choice with the deciding tradeoff.
+6. **Terms**: the professional terms the user's rough words were pointing at, each with a one-line meaning so the user learns them. Use [vocabulary](vocabulary.md) for common patterns. Include only terms the stack supports.
+7. **Likely causes** (bugs): candidates to confirm or rule out, never assumed.
+8. **Scope lock**: Anchor (an existing file, asset or reference), Delta (the change plus one thing it must not become), Scope (what may change; everything else is read-only).
+9. **Workstreams**: for a swarm, map files first, then one agent per independent slice with owner, files, inputs, what to return and who runs in parallel. Shared types, schemas and the final merge stay with the lead.
+10. **Attack list** (giga cook): the concrete cases most likely to break it: timing, concurrency, bad input, interruption, devices, network, restart.
+11. **Done**: numbered observable conditions a reviewer without context could confirm.
+12. **Proof**: what the executor shows, such as test output before and after, captures at named sizes, frame data, logs or a recorded session.
+13. **Checkpoint and handover**: commit a checkpoint before risky changes. After two failed fix loops, stop patching, write a handover with what was tried and failed, revert to the checkpoint and restart fresh.
+14. **Stop**: pause before sending, publishing, deploying, deleting, spending, changing data formats or security settings, or exceeding scope. Keep every stop the user set.
+15. **Report**: what changed, evidence, failures, the gap to the ambition, and what remains unverified.
+16. **Open questions**: only real gaps, each with `When executing:` and the safe default.
 
 ## Make it creative without slop
 
@@ -31,12 +36,13 @@ Use only the sections that apply, in this order. Stable sections go first so rep
 - **Contrast pairs.** Closer to a field notebook, not a dashboard. Heavy like a vault door, not sluggish.
 - **Inversion.** Ask what the obvious version is, then forbid it in one line.
 - **Sensory and mechanical detail.** Name timing in milliseconds or frames, materials, light direction, sound, weight and failure states.
+- **Ask 10x, land 70%.** A polite ask returns the average; a slightly impossible bar forces a redesign. Judge the result against the real need.
 - **Kill list.** For the target, name the clichés the result must avoid: gradient blobs, glassmorphism cards, "unlock your potential" copy, generic fantasy fonts and stock-like smiling teams.
 - **Voice.** Write the brief as plain instructions in the second person. No praise, role theater such as world-class expert, all-caps urgency or threats.
 
 ## Generative models
 
-Return only the model-ready prompt in one code block, with assumptions in one line above it. Skip Workstreams, Verify, Stop and Report, and the two-approach comparison. Put exclusions on an `Exclude:` line, or in a separate negative prompt field if the target model has one. If the model is unknown, use plain labeled lines.
+Return only the model-ready prompt in one code block, with assumptions in one line above it. Skip the agent sections: Core loop, Terms, Workstreams, Attack list, Proof, Checkpoint, Stop and Report, and the two-approach comparison. Describe the feeling to land, the moment, and foreground, middle ground and background. Put exclusions on an `Exclude:` line, or in a separate negative prompt field if the target model has one. If the model is unknown, use plain labeled lines.
 
 - **Image**: subject and action, setting, composition and camera with lens and height, light source and time of day, materials and wear, palette, era or medium, text to render exactly, and exclusions.
 - **Video**: the image fields plus shot length, camera move, subject motion over time, cut points and sound.
@@ -47,32 +53,56 @@ Return only the model-ready prompt in one code block, with assumptions in one li
 
 Rough: `swarm it, the racing hud is ugly and add drift scoring, make it feel like a real rally game`
 
+The ground truth was read from the project before writing the brief.
+
 ```text
-Mission: Rebuild the racing HUD and add drift scoring so a player at speed can read the next turn and their score without looking away from the road. This is for playtesting next week.
+Mission
+Rebuild the racing HUD and add drift scoring so a player at speed can read the next turn and their score without taking their eyes off the road. It is for a playtest, so it must feel like a real rally game on the first lap, not a prototype with numbers on top.
 
-Ground truth: Unity 6 project. HUD lives in Assets/UI/RaceHud/. Vehicle physics in Assets/Vehicles/CarController.cs exposes slip angle and speed. No scoring system exists.
+Ambition
+A player who has never seen the game should drive a full stage reading only the HUD's turn calls, never missing a hairpin, and know their drift score at a glance. Get as close as you can and report where testers still hesitate.
 
-Direction: Closer to a rally co-driver's pace notes, not an arcade score explosion. Turn direction and severity stay dominant. Score is secondary and peripheral. Readable at 1080p on a 24-inch monitor at arm's length. Avoid neon glow, chrome bevels and full-screen flashes.
+Ground truth (read from the project)
+Unity 6. The HUD lives in Assets/UI/RaceHud/. Assets/Vehicles/CarController.cs exposes slip angle and speed. No scoring system exists yet.
 
-Vocabulary: slip angle threshold, combo multiplier with decay timer, safe area, anchor presets, TextMeshPro, UI Toolkit.
+Core loop first
+Turn direction and severity must read correctly at full speed before any score styling.
 
-Scope lock: Anchor RaceHud.uxml. Delta: new layout plus drift score; must not cover the road's centre third. Scope: Assets/UI/RaceHud/** and a new Assets/Gameplay/DriftScore/**. CarController.cs is read-only; read values through its public properties.
+Direction
+Closer to a rally co-driver's pace notes, not an arcade score explosion. Turn calls are the loudest thing on screen; score sits at the edge and only grows while a drift is live. Readable at 1080p on a 24-inch monitor at arm's length. Calls appear about 2 seconds before the turn and fade after it. Kill list: neon glow, chrome bevels, full-screen flashes, score text over the road.
 
-Workstreams:
-- A owns Assets/Gameplay/DriftScore/: scoring from slip angle and speed, multiplier, decay and crash reset, with edit-mode tests. Returns the API and test results.
-- B owns Assets/UI/RaceHud/: pace-note style turn indicator, speed and score widget bound to A's API through an interface stub.
-- Lead: defines the interface first, merges, plays a lap, tunes thresholds.
+Terms (one line each)
+- Pace notes: short coded calls such as "4 left tightens" that tell the driver what the next turn does.
+- Slip angle: the angle between where the car points and where it travels; drifting means a large one held on purpose.
+- Combo multiplier with decay: chained drifts raise the score rate, which falls back if the player stops drifting.
+- Safe area: the inner region of the screen that stays visible on every display.
 
-Done:
-1. Drift scores only above the slip threshold and resets on collision.
-2. Turn indicator remains legible at 16:9 and 21:9 and never overlaps the road's centre third.
-3. Tests pass and a recorded lap shows scoring and reset.
+Scope lock
+Anchor RaceHud.uxml. Delta: new layout plus drift score; it must not cover the road's centre third. Scope: Assets/UI/RaceHud/** and a new Assets/Gameplay/DriftScore/**. CarController.cs is read-only; read values through its public properties.
 
-Verify: run tests, play one clean lap and one crash lap, capture both aspect ratios, and inspect cropped HUD regions at actual size.
+Workstreams (swarm)
+- Lead first: define the interface between scoring and HUD.
+- Agent A owns Assets/Gameplay/DriftScore/: score from slip angle and speed, multiplier, decay and crash reset, with edit-mode tests. Returns the API and test output.
+- Agent B owns Assets/UI/RaceHud/, in parallel with A: pace-note turn calls, speed and score widget bound to the interface through a stub. Returns captures at 16:9 and 21:9.
+- Lead: merges, plays laps, tunes thresholds.
 
-Stop: before adding packages or changing physics.
+Attack list
+Drift through a chicane, spin out mid-drift, crash into a wall at the end of a long combo, reverse, pause during a drift, 21:9 and 16:10 screens, a frame-rate drop to 30.
 
-Report: changes, test output, captures, tuning values, and anything unverified.
+Done when
+1. Drift scores only above the slip threshold, decays when the drift ends, and resets on collision.
+2. Turn calls stay legible at 16:9 and 21:9 and never overlap the road's centre third.
+3. Tests pass, and a recorded lap shows scoring, decay and reset.
+
+Proof
+Test output, one clean-lap and one crash-lap recording, and cropped HUD captures at actual size for both aspect ratios.
+
+Checkpoint and handover
+Commit before the merge. After two failed tuning loops, write a handover with the values tried and restart from the checkpoint.
+
+Stop before adding packages or changing physics.
+
+Report: changes, test output, recordings, tuning values, the gap to the ambition, and anything unverified.
 ```
 
-This brief is long because a fresh swarm lacks the project context. If you execute the same request yourself in a session that already knows the project, Run mode needs only the interpretation line.
+A fresh swarm needs this much because it starts without the project context. If you run the request yourself in a session that already knows the project, Run mode uses the same brief internally.

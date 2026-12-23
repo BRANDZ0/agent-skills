@@ -1,0 +1,49 @@
+Mission
+Rebuild the main menu so the first ten seconds feel like a finished commercial release, not a prototype. The menu is the first thing a player, a reviewer or a store-page clip sees, and it sets the quality bar for everything after it.
+
+Ambition
+It should survive a side-by-side screenshot with the title screens of the best-reviewed games in its genre. If it would look out of place there, it is not done. Expect to land short, and show where.
+
+Assumptions
+- Keep the current options, their order and what each one does.
+- Keyboard, mouse and controller must all work.
+- Use existing art if it holds up; otherwise lay out a placeholder that marks the size and focal point a final illustration needs.
+
+Core loop first
+Every option opens the right screen with every input device before any visual polish.
+
+Direction
+- One idea carries the screen: a single strong piece of key art or a slow in-engine shot from the game itself, with a short vertical menu beside it. Closer to a quiet title card than a dashboard of buttons.
+- Type: one family in two sizes. Generous letter spacing on the title only.
+- Motion: items ease in over 200 to 300 ms, staggered. Focus moves with an obvious marker and a soft tick. Background motion is slow enough that it never pulls the eye from the menu.
+- Sound: a quiet ambient bed and one distinct confirm sound. Silence beats a generic whoosh.
+- Kill list: glow on everything, beveled buttons, stock fantasy fonts, everything centered, gradient overlays that muddy the art, more than one accent color.
+
+Terms (one line each)
+- Visual hierarchy: the order the eye reads the screen; the game's name, then the focused option, then the rest.
+- Focus state: how the selected option looks; it must be obvious from a couch across the room.
+- Safe area: the inner part of the screen that TVs never crop; all text stays inside it.
+- Easing: acceleration and deceleration that make motion feel physical instead of robotic.
+- Parallax: background layers moving at different speeds to suggest depth.
+
+Scope
+The main menu scene and its UI assets. Gameplay code, save data and settings behavior are read-only.
+
+Workstreams (if swarming)
+One agent on layout and input, one on the background shot or art placement, one on motion and sound hooks. The lead merges and owns the final pass.
+
+Attack list
+Unplug the controller on the menu. Switch from mouse to controller mid-navigation. 4:3, 16:10 and 21:9 windows. A 720p TV at couch distance. Rapid button mashing. Returning to the menu from gameplay.
+
+Done when
+1. Every option works with keyboard, mouse and controller, and focus is never lost.
+2. Text is readable at 720p on a TV and stays inside the safe area at 16:9, 16:10 and 21:9.
+3. The menu loads no slower than it does now.
+4. A first-time viewer can say what kind of game this is from one screenshot.
+
+Proof
+Captures at 720p, 1440p and 21:9, a short clip navigating with a controller, and a before-and-after pair.
+
+Stop and ask before commissioning or generating final key art, adding packages or changing settings behavior.
+
+Report: what changed, captures, the gap to the ambition, and anything unverified.

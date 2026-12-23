@@ -35,7 +35,7 @@
 <text x="86" y="652" font-size="19" fill="#33333d">Exact terms, one reference, closer to X, not Y</text>
 <circle cx="52" cy="706" r="9" fill="#102aff"/>
 <text x="86" y="714" font-size="26" font-weight="bold"><tspan fill="#102aff" font-family="Arial Black, Arial, sans-serif">7</tspan>  Size and check</text>
-<text x="86" y="742" font-size="19" fill="#33333d">Compact if this agent runs it, full if a fresh one does</text>
+<text x="86" y="742" font-size="19" fill="#33333d">Compact if this agent runs it, detailed if a swarm or fresh agent does</text>
 <text x="86" y="766" font-size="19" fill="#33333d">Nothing invented, no slop, no new permissions</text>
 <circle cx="52" cy="806" r="9" fill="#102aff"/><text x="86" y="814" font-size="26" font-weight="bold"><tspan fill="#102aff" font-family="Arial Black, Arial, sans-serif">8</tspan>  Who runs it?</text>
 <g fill="none" stroke="#102aff" stroke-width="4">

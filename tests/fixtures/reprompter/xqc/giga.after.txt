@@ -1,1 +1,0 @@
-Giga cooking the random logouts: reproducing session expiry first, then fixing it and testing token refresh, several open tabs and sleep/wake. No auth provider or security setting changes without asking.

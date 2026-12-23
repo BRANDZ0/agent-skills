@@ -48,7 +48,7 @@
 <text x="297" y="452" font-size="30" font-weight="bold">Draft</text>
 <text x="297" y="486" font-size="18" fill="#33333d">You paste it:</text><text x="297" y="510" font-size="18" fill="#33333d">one prompt block</text>
 <text x="559" y="452" font-size="30" font-weight="bold">Mega</text>
-<text x="559" y="486" font-size="18" fill="#33333d">Fresh swarm or model:</text><text x="559" y="510" font-size="18" fill="#33333d">full creative brief</text>
+<text x="559" y="486" font-size="18" fill="#33333d">Fresh swarm or model:</text><text x="559" y="510" font-size="18" fill="#33333d">full detailed prompt</text>
 <text x="821" y="452" font-size="30" font-weight="bold">Review</text>
 <text x="821" y="486" font-size="18" fill="#33333d">Your own prompt:</text><text x="821" y="510" font-size="18" fill="#33333d">ranked fixes only</text>
 <text x="35" y="544" font-size="17" fill="#4a4a55">Pasted material stays data. A rewrite never adds permission to send, spend, deploy or delete.</text>

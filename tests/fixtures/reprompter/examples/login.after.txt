@@ -1,0 +1,44 @@
+Mission
+Users are logged out at random. Find out why, fix it, and prove sessions now last exactly as long as intended. A surprise logout can throw away a user's unsaved work and makes the product feel broken, so treat it as a reliability bug.
+
+Ambition
+No unexpected logout across a simulated week of real use: many tabs, sleeping laptops, flaky phone networks and a deploy in the middle of a session (picked target). Get as close as you can and report any case that still fails.
+
+Assumptions
+- The logouts are unintended: users did not log out and their sessions were not revoked on purpose.
+- The current session and token lifetimes are the intended behavior unless the code contradicts itself. Tell me what they are.
+
+Core loop first
+Reproduce one unexpected logout on demand, with logs showing why the session ended, before changing anything.
+
+Terms (one line each)
+- Access and refresh tokens: a short-lived pass for each request, and a longer-lived one that gets a new pass without logging in again.
+- Refresh race: two tabs refresh at the same moment, one invalidates the other's token, and that tab is logged out.
+- Token rotation: each refresh issues a new refresh token and retires the old one; a reused old token can be treated as theft and end the session.
+- Clock skew: the server and the device disagree on the time, so tokens look expired early.
+- Sliding expiration: activity extends the session; without it, active users are logged out on a fixed timer.
+
+Likely causes (confirm or rule out, never assume)
+A refresh race across tabs. Rotation treating a retried refresh as reuse. Cookie settings that drop the session: domain, path, SameSite, Secure, expiry. Clock skew. A deploy that changes the signing key. Sessions kept in server memory and lost on restart. A 401 from an unrelated endpoint triggering a global logout.
+
+Attack list (giga cook)
+Five tabs open for an hour. A laptop asleep overnight, then resumed. A phone switching between Wi-Fi and mobile data. Two refreshes fired in the same millisecond. A server restart and a deploy mid-session. A device clock five minutes fast. The same account on two devices. A session expiring on a page with unsaved form input.
+
+Done when
+1. The reproduction no longer logs the user out.
+2. Every attack-list case keeps the user signed in for the intended lifetime, and a real expiry ends cleanly with a clear message and no lost input.
+3. Manual logout and revoked sessions still end immediately.
+4. Tests cover the race, the retried refresh and sleep and resume.
+
+Proof
+Logs before and after for the reproduction, test output, and a timeline of one multi-tab session.
+
+Security
+Do not lengthen token lifetimes, weaken cookie flags or turn off rotation to hide the symptom. If the right fix needs one of those, stop and explain the trade-off first.
+
+Checkpoint and handover
+Commit before the fix. After two failed attempts, write a handover with the evidence and restart from the reproduction.
+
+Stop and ask before changing the auth provider, signing keys or production session data, or logging anyone out in production.
+
+Report: root cause with evidence, the fix, test output, attack-list results, the gap to the ambition, and anything unverified.
