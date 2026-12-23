@@ -1,4 +1,4 @@
-![Agent Skills by BRANDZ0](assets/catalog.svg)
+<img src="assets/catalog.svg" alt="Agent Skills by BRANDZ0" width="620">
 
 A collection of [SKILL.md](https://agentskills.io) folders you can install individually in any compatible agent.
 
@@ -27,7 +27,7 @@ Keep answers concise, avoid repeated reads, and run all required checks.
 
 These three hand-written examples use **53% fewer reply tokens** in total, from 98 to 46. Actual replies vary by agent.
 
-![Token Reducer removes the introduction and keeps the exact command, git diff --cached --name-only.](assets/reply-comparison.svg)
+<img src="assets/reply-comparison.svg" alt="Token Reducer removes the introduction and keeps the exact command, git diff --cached --name-only." width="580">
 
 <details>
 <summary>Read all three examples as text</summary>
@@ -62,7 +62,7 @@ These three hand-written examples use **53% fewer reply tokens** in total, from 
 
 ## Token counts
 
-![Reply tokens saved in the three examples. Git command 73.1%, checkout fix 60%, release decision 28.1%.](assets/measurements.svg)
+<img src="assets/measurements.svg" alt="Reply tokens saved in the three examples. Git command 73.1%, checkout fix 60%, release decision 28.1%." width="560">
 
 Reply text only, measured with `o200k_base`. The bars show the percentage removed.
 

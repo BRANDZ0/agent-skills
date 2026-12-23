@@ -1,6 +1,6 @@
 # Token Reducer
 
-![An expired session fixture was refreshed. Checkout passed. Full suite pending.](../assets/token-reducer.svg)
+<img src="../assets/token-reducer.svg" alt="An expired session fixture was refreshed. Checkout passed. Full suite pending." width="580">
 
 Choose a reply style in ordinary language. The default adapts to the task. Your agent decides how long instructions stay active.
 
