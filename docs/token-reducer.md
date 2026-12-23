@@ -10,8 +10,6 @@ Choose a reply style in ordinary language. The default adapts to the task. Your 
 
 Say `normal replies` to restore your usual style or `stop Token Reducer` to stop the workflow. These are conversational instructions, not registered commands.
 
-![From a full log to a verified fix](../assets/token-reducer.svg)
-
 A failing test can bury a useful error in pages of output. **Token Reducer helps your coding agent find the evidence it needs without repeatedly loading the entire log or repository.** It guides the agent to expand its search when the first excerpt leaves questions unanswered.
 
 [Read the skill](../skills/token-reducer/SKILL.md) · [Inspect the PowerShell and Bash examples](../skills/token-reducer/references/logs.md)
@@ -92,15 +90,9 @@ The preview groups repeated diagnostics and shows their first and last line numb
 
 ## What the measurements mean
 
-![Token counts for a written example and three synthetic log previews](../assets/measurements.svg)
+[See the reply comparisons and measured token counts](../README.md#before-and-after). The examples count the reply text without the diff markers or line wrapping.
 
-The first row compares two hand-written answers to the same fictional incident.
-
-> I found that the checkout test was failing because the session fixture had expired. I refreshed the fixture and ran the checkout test again. It passed, but I have not run the full test suite yet.
-
-> Expired session fixture. Refreshed it. Checkout passed. Full suite pending.
-
-The other rows measure helper output. The short input is one failure. The mixed log contains 120 build messages, ten identical warnings, and a failure. The repeated log contains 1,000 identical warnings and a failure. Each preview retained the failure. Individual build messages remain in the original file.
+The log measurements use synthetic inputs. The short input is one failure. The mixed log contains 120 build messages, ten identical warnings, and a failure. The repeated log contains 1,000 identical warnings and a failure. Each preview retained the failure. Individual build messages remain in the original file.
 
 **Read small results directly.** The helper adds counts and locations. Loading the full skill also costs 799 tokens in this snapshot. Whether the agent loads it once or repeatedly depends on the host. Follow-up reads, tool calls, and reasoning are excluded from the chart.
 
@@ -123,7 +115,7 @@ Run the [helper tests](../tests/test_focus.py) from the repository root with `py
 
 ## Measure token use
 
-**Full-session savings have not been measured.** See the [preview results and overhead calculations](../README.md#what-token-reducer-saves). Short tasks can cost more because the agent has to read the skill. Start with a task that involves noisy output or repeated searches.
+**Full-session savings have not been measured.** See the [preview results and overhead calculations](../README.md#token-counts). Short tasks can cost more because the agent has to read the skill. Start with a task that involves noisy output or repeated searches.
 
 1. Run the same prompt with and without Token Reducer in separate, fresh sessions. Use the same starting commit, model, tools, and test data.
 2. Check both solutions against the same requirements and tests. Record missing work or new regressions.
