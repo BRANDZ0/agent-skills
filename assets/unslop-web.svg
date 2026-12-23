@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 444" role="img" aria-labelledby="title desc">
+<title id="title">Print workshop booking</title>
+<desc id="desc">Replace a generic promotion with press size, available times and cleanup information.</desc>
+<rect width="1080" height="444" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#080808">
+<g font-weight="900" font-size="37" letter-spacing="-1.4"><text x="24" y="50">Before</text><text x="552" y="50">After</text></g>
+<g stroke="#102aff" stroke-width="3" fill="none"><path d="M832 18h54C955 18 965 34 1056 34"/><path d="M832 24h54C955 24 965 34 1056 34"/><path d="M832 30h54C955 30 965 34 1056 34"/><path d="M832 36h54C955 36 965 34 1056 34"/><path d="M832 42h54C955 42 965 34 1056 34"/><path d="M832 48h54C955 48 965 34 1056 34"/></g>
+<rect x="24" y="78" width="504" height="342" fill="#f2f1fb"/>
+<g transform="translate(276 78)" text-anchor="middle">
+<rect x="-78" y="44" width="156" height="28" rx="14" fill="#e3defa"/>
+<text y="64" font-size="15" fill="#664bb3" font-weight="bold">THE PRINT ROOM</text>
+<g font-weight="bold" font-size="42" letter-spacing="-1.8"><text y="130">Bring your ideas</text><text y="175" fill="#755ac6">to life.</text></g>
+<text y="217" font-size="19" fill="#646375">A creative space for every maker.</text>
+<rect x="-88" y="250" width="176" height="49" rx="25" fill="#7256c1"/>
+<text y="281" fill="white" font-size="20" font-weight="bold">Book now</text></g>
+<g transform="translate(552 78)">
+<rect width="504" height="342" fill="#faf9f3" stroke="#151515" stroke-width="2"/>
+<rect width="504" height="48" fill="#121212"/>
+<text x="18" y="32" font-weight="bold" font-size="21" fill="white">PRESS ROOM</text>
+<g fill="none" stroke="white" stroke-width="2"><circle cx="473" cy="24" r="11"/><path d="M456 24h34M473 7v34"/></g>
+<text x="18" y="97" font-size="36" letter-spacing="-1.5" font-weight="bold">Today, 18 June</text>
+<text x="484" y="95" text-anchor="end" font-size="20">A3 paper</text>
+<path d="M18 113H486M18 185H486M18 257H486" stroke="black"/>
+<g font-size="20" font-weight="bold"><text x="18" y="156">Riso 01</text><text x="18" y="228">Riso 02</text></g>
+<g fill="none" stroke="black"><path d="M124 128h360v42H124z"/><path d="M124 200h360v42H124zM244 128v42M364 128v42M244 200v42M364 200v42"/></g>
+<rect x="244" y="128" width="120" height="42" fill="#102aff"/>
+<rect x="245" y="201" width="118" height="40" fill="#dadad6"/><path d="M254 149l5 5 9-12" stroke="white" stroke-width="3" fill="none"/><g font-size="19" text-anchor="middle"><text x="184" y="156">16:00</text><text x="304" y="156" fill="white" font-weight="bold">17:00</text><text x="424" y="156">18:00</text><text x="184" y="228">16:00</text><text x="304" y="228" font-size="16" font-weight="bold">Cleaning</text><text x="424" y="228">18:00</text></g>
+<g font-size="17"><text x="18" y="292">45 min printing</text><text x="18" y="315">15 min cleanup</text></g>
+<rect x="242" y="275" width="242" height="49" fill="#102aff"/><text x="363" y="307" text-anchor="middle" fill="white" font-size="20" font-weight="bold">Reserve 17:00 →</text></g>
+</g></svg>

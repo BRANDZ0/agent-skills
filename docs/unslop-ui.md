@@ -1,10 +1,26 @@
 # Unslop UI
 
-[Read the skill](../skills/unslop-ui/SKILL.md) · [Install](../README.md#install) · [Research notes](#research-notes)
+[Read the skill](../skills/unslop-ui/SKILL.md) · [Copy the install prompt](../README.md#unslop-ui) · [Research notes](#research-notes)
 
 A good test for generic design is to swap the product name. Would the page still work for a dozen unrelated businesses? Try the same with a game prop. Could you move it into another world without changing its shape, materials, or history?
 
 Unslop UI turns those questions into an implementation and review process for agents that support SKILL.md. It works with the project's existing stack. It includes no engine, asset pack, hosted service, or required plugin.
+
+## Visual examples
+
+These original mockups illustrate design decisions with sample data.
+
+### Booking a press
+
+<img src="../assets/unslop-web.svg" width="720" alt="A generic Book now page becomes an A3 press schedule with 17:00 selected on Riso 01 and cleanup time included.">
+
+The booking page answers three questions before asking for a commitment. Which machine fits my paper? When can I use it? How much time do I have to print?
+
+### Approaching a turn
+
+<img src="../assets/unslop-hud.svg" width="720" alt="A centered turn notice hides the road. The revised HUD puts a yellow left chevron and 80 m in the top corner, matching the roadside signs.">
+
+Both views show the same speed, turn, and distance. Moving the cue frees the sightline. Matching its shape to the road signs connects the interface to the world. A playable version still needs testing at speed.
 
 ## What changes in practice
 
