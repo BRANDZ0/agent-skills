@@ -1,0 +1,11 @@
+Make the player's dodge roll feel responsive instead of stiff.
+
+Diagnose first: capture the roll frame by frame and list startup, active, invulnerability and recovery frames, and whether a roll pressed during another action is buffered or dropped.
+
+Then try, testing each change on its own: fewer startup frames, an input buffer so early presses still roll, a late cancel window into moving or attacking, and a smoother root motion blend on exit.
+
+Closer to a quick reposition, not an animation you are locked into. Keep roll distance and invulnerability length unless I approve a change, because they affect balance.
+
+Done when a roll pressed late in an attack still comes out, and side-by-side captures show faster startup at the same distance.
+
+Report frame data before and after.

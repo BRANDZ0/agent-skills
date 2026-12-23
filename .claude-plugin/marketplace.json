@@ -5,6 +5,15 @@
   },
   "plugins": [
     {
+      "name": "remprompter",
+      "description": "Rewrite rough prompts into precise or expansive creative briefs.",
+      "source": "./skills/remprompter",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
       "name": "security",
       "description": "Apply secure defaults and review release evidence.",
       "source": "./skills/security",

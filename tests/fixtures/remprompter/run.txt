@@ -1,0 +1,1 @@
+Rebuilding the race HUD as rally pace notes and adding slip-angle drift scoring in parallel; CarController stays read-only. Assuming 16:9 and 21:9 targets.

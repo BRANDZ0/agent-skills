@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 470" role="img" aria-labelledby="title">
+<title id="title">Remprompter turns a 23-token rough prompt into a 420-token Mega brief</title>
+<rect width="1080" height="470" fill="white"/>
+<g fill="#080808" font-family="Arial, Helvetica, sans-serif">
+
+<g fill="none" stroke="#102aff" stroke-width="4">
+<path d="M462 196H520C640 196 610 135 730 135H748"/>
+<path d="M462 205H520C640 205 610 140 730 140H748"/>
+<path d="M462 214H520C640 214 610 145 730 145H748"/>
+<path d="M462 223H520C640 223 610 189 730 189H748"/>
+<path d="M462 232H520C640 232 610 194 730 194H748"/>
+<path d="M462 241H520C640 241 610 199 730 199H748"/>
+<path d="M462 250H520C640 250 610 243 730 243H748"/>
+<path d="M462 259H520C640 259 610 248 730 248H748"/>
+<path d="M462 268H520C640 268 610 253 730 253H748"/>
+<path d="M462 277H520C640 277 610 297 730 297H748"/>
+<path d="M462 286H520C640 286 610 302 730 302H748"/>
+<path d="M462 295H520C640 295 610 307 730 307H748"/>
+<path d="M462 304H520C640 304 610 351 730 351H748"/>
+<path d="M462 313H520C640 313 610 356 730 356H748"/>
+<path d="M462 322H520C640 322 610 361 730 361H748"/>
+<path d="M462 331H520C640 331 610 405 730 405H748"/>
+<path d="M462 340H520C640 340 610 410 730 410H748"/>
+<path d="M462 349H520C640 349 610 415 730 415H748"/>
+</g>
+<text x="30" y="93" font-family="Arial Black, Arial, sans-serif" font-size="95" letter-spacing="-1" font-weight="900" textLength="560" lengthAdjust="spacingAndGlyphs" stroke="#080808" stroke-width="1">Rough to brief</text>
+<text x="36" y="165" font-size="30" font-weight="bold">Rough prompt</text>
+<text x="36" y="212" font-size="25" font-family="Courier New, monospace" font-weight="bold">swarm it, the racing hud</text>
+<text x="36" y="248" font-size="25" font-family="Courier New, monospace" font-weight="bold">is ugly and add drift</text>
+<text x="36" y="284" font-size="25" font-family="Courier New, monospace" font-weight="bold">scoring, make it feel</text>
+<text x="36" y="320" font-size="25" font-family="Courier New, monospace" font-weight="bold">like a real rally game</text>
+<text x="36" y="400" font-size="24" font-weight="bold">23 tokens in</text>
+<text x="36" y="436" font-size="24">420-token Mega brief out, for a fresh swarm</text>
+<text x="760" y="146" font-size="23" font-weight="bold">Mission</text>
+<text x="760" y="168" font-size="18" fill="#33333d">Read the turn at speed</text>
+<text x="760" y="200" font-size="23" font-weight="bold">Direction</text>
+<text x="760" y="222" font-size="18" fill="#33333d">Pace notes, not arcade</text>
+<text x="760" y="254" font-size="23" font-weight="bold">Scope lock</text>
+<text x="760" y="276" font-size="18" fill="#33333d">Physics stays read-only</text>
+<text x="760" y="308" font-size="23" font-weight="bold">Workstreams</text>
+<text x="760" y="330" font-size="18" fill="#33333d">Scoring and HUD in parallel</text>
+<text x="760" y="362" font-size="23" font-weight="bold">Done</text>
+<text x="760" y="384" font-size="18" fill="#33333d">Resets on crash, centre clear</text>
+<text x="760" y="416" font-size="23" font-weight="bold">Verify</text>
+<text x="760" y="438" font-size="18" fill="#33333d">Clean lap and crash lap</text>
+
+</g></svg>

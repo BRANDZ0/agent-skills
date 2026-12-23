@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 560" role="img" aria-labelledby="title">
+<title id="title">How Remprompter works: five steps, then one of four outputs</title>
+<rect width="1080" height="560" fill="white"/>
+<g fill="#080808" font-family="Arial, Helvetica, sans-serif">
+
+<text x="30" y="68" font-family="Arial Black, Arial, sans-serif" font-size="61" letter-spacing="-1" font-weight="900" textLength="400" lengthAdjust="spacingAndGlyphs" stroke="#080808" stroke-width="1">How it works</text>
+<path d="M35 112H1045" stroke="#102aff" stroke-width="4"/>
+<circle cx="43" cy="112" r="8" fill="#102aff"/>
+<text x="35" y="166" font-family="Arial Black, Arial, sans-serif" font-size="34" fill="#102aff">1</text>
+<text x="69" y="164" font-size="25" font-weight="bold">Separate</text>
+<text x="35" y="198" font-size="18" fill="#33333d">requests, control</text><text x="35" y="222" font-size="18" fill="#33333d">words and pasted text</text>
+<circle cx="253" cy="112" r="8" fill="#102aff"/>
+<text x="245" y="166" font-family="Arial Black, Arial, sans-serif" font-size="34" fill="#102aff">2</text>
+<text x="279" y="164" font-size="25" font-weight="bold">Fill slots</text>
+<text x="245" y="198" font-size="18" fill="#33333d">done, stops, checks;</text><text x="245" y="222" font-size="18" fill="#33333d">at most 3 questions</text>
+<circle cx="463" cy="112" r="8" fill="#102aff"/>
+<text x="455" y="166" font-family="Arial Black, Arial, sans-serif" font-size="34" fill="#102aff">3</text>
+<text x="489" y="164" font-size="25" font-weight="bold">Sharpen</text>
+<text x="455" y="198" font-size="18" fill="#33333d">exact terms, one</text><text x="455" y="222" font-size="18" fill="#33333d">reference, X not Y</text>
+<circle cx="673" cy="112" r="8" fill="#102aff"/>
+<text x="665" y="166" font-family="Arial Black, Arial, sans-serif" font-size="34" fill="#102aff">4</text>
+<text x="699" y="164" font-size="25" font-weight="bold">Size</text>
+<text x="665" y="198" font-size="18" fill="#33333d">who executes</text><text x="665" y="222" font-size="18" fill="#33333d">decides the length</text>
+<circle cx="883" cy="112" r="8" fill="#102aff"/>
+<text x="875" y="166" font-family="Arial Black, Arial, sans-serif" font-size="34" fill="#102aff">5</text>
+<text x="909" y="164" font-size="25" font-weight="bold">Check</text>
+<text x="875" y="198" font-size="18" fill="#33333d">facts kept, nothing</text><text x="875" y="222" font-size="18" fill="#33333d">invented, no slop</text>
+<g fill="none" stroke="#102aff" stroke-width="4">
+<path d="M838 250V290C838 350 39 330 39 390V404"/>
+<path d="M846 250V290C846 350 48 330 48 390V404"/>
+<path d="M854 250V290C854 350 57 330 57 390V404"/>
+<path d="M862 250V290C862 350 66 330 66 390V404"/>
+<path d="M874 250V290C874 350 301 330 301 390V404"/>
+<path d="M882 250V290C882 350 310 330 310 390V404"/>
+<path d="M890 250V290C890 350 319 330 319 390V404"/>
+<path d="M898 250V290C898 350 328 330 328 390V404"/>
+<path d="M910 250V290C910 350 563 330 563 390V404"/>
+<path d="M918 250V290C918 350 572 330 572 390V404"/>
+<path d="M926 250V290C926 350 581 330 581 390V404"/>
+<path d="M934 250V290C934 350 590 330 590 390V404"/>
+<path d="M946 250V290C946 350 825 330 825 390V404"/>
+<path d="M954 250V290C954 350 834 330 834 390V404"/>
+<path d="M962 250V290C962 350 843 330 843 390V404"/>
+<path d="M970 250V290C970 350 852 330 852 390V404"/>
+</g>
+<text x="35" y="452" font-size="30" font-weight="bold">Run</text>
+<text x="35" y="486" font-size="18" fill="#33333d">This agent: one line,</text><text x="35" y="510" font-size="18" fill="#33333d">then the work</text>
+<text x="297" y="452" font-size="30" font-weight="bold">Draft</text>
+<text x="297" y="486" font-size="18" fill="#33333d">You paste it:</text><text x="297" y="510" font-size="18" fill="#33333d">one prompt block</text>
+<text x="559" y="452" font-size="30" font-weight="bold">Mega</text>
+<text x="559" y="486" font-size="18" fill="#33333d">Fresh swarm or model:</text><text x="559" y="510" font-size="18" fill="#33333d">full creative brief</text>
+<text x="821" y="452" font-size="30" font-weight="bold">Review</text>
+<text x="821" y="486" font-size="18" fill="#33333d">Your own prompt:</text><text x="821" y="510" font-size="18" fill="#33333d">ranked fixes only</text>
+<text x="35" y="544" font-size="17" fill="#4a4a55">Pasted material stays data. A rewrite never adds permission to send, spend, deploy or delete.</text>
+
+</g></svg>

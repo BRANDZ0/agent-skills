@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 500" role="img" aria-labelledby="title">
+<title id="title">Before and after: a 10-token poster request becomes a 168-token image brief</title>
+<rect width="1080" height="500" fill="white"/>
+<g fill="#080808" font-family="Arial, Helvetica, sans-serif">
+
+<text x="30" y="93" font-family="Arial Black, Arial, sans-serif" font-size="95" letter-spacing="-1" font-weight="900" textLength="520" lengthAdjust="spacingAndGlyphs" stroke="#080808" stroke-width="1">Poster prompt</text>
+<text x="36" y="160" font-size="30" font-weight="bold">Before</text><text x="1044" y="160" font-size="22" text-anchor="end" fill="#4a4a55">10 tokens</text>
+<text x="36" y="200" font-size="24" font-family="Courier New, monospace">poster for my bakery night market stall, cozy</text>
+<path d="M36 228H1044" stroke="#e9e9ee" stroke-width="2"/>
+<text x="36" y="272" font-size="30" font-weight="bold">After, Mega for an image model</text><text x="1044" y="272" font-size="22" text-anchor="end" fill="#4a4a55">168 tokens, excerpt</text>
+<text x="36" y="312" font-size="22" font-family="Courier New, monospace" font-weight="bold"><tspan fill="#102aff">Subject:</tspan> crusty sourdough, steam, floured hands passing a bag</text>
+<text x="36" y="345" font-size="22" font-family="Courier New, monospace" font-weight="bold"><tspan fill="#102aff">Light:</tspan> tungsten string bulbs against deep blue dusk</text>
+<text x="36" y="378" font-size="22" font-family="Courier New, monospace" font-weight="bold"><tspan fill="#102aff">Camera:</tspan> eye level, 35mm lens, lantern bokeh behind</text>
+<text x="36" y="411" font-size="22" font-family="Courier New, monospace" font-weight="bold"><tspan fill="#102aff">Palette:</tspan> amber, burnt umber, flour white, dusk blue</text>
+<text x="36" y="444" font-size="22" font-family="Courier New, monospace" font-weight="bold"><tspan fill="#102aff">Text:</tspan> none; top third kept clear for the title</text>
+<text x="36" y="477" font-size="22" font-family="Courier New, monospace" font-weight="bold"><tspan fill="#102aff">Avoid:</tspan> cartoon style, plastic-looking food, stock smiles</text>
+
+</g></svg>

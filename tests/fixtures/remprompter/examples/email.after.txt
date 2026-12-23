@@ -1,0 +1,9 @@
+Write a short email from a tenant to their landlord.
+
+Facts, keep exactly: the heater is broken again, and it has been 3 days.
+
+Goal: get a repair date. Tone: firm and polite. No threats, deadlines or legal claims I haven't made.
+
+Subject line names the problem. Under 120 words. End by asking when a repair visit can happen.
+
+If my name or unit number would help, ask me for them instead of inventing them.

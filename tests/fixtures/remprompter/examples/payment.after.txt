@@ -1,0 +1,11 @@
+Customers are sometimes charged twice after pressing the checkout button. Payments go through Stripe.
+
+Reproduce before changing code: a double click, a request retried on a slow network, and a replayed webhook.
+
+Check which cause applies instead of assuming: no idempotency key when creating the payment, a webhook processed twice, or the button staying active while the request is pending.
+
+Done when each of those three cases produces one charge and one order, with a test for each.
+
+Stop before touching live Stripe data or refunding anyone. Use test mode.
+
+Report the cause, the fix, test output and anything unverified.

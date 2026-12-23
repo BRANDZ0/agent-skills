@@ -1,0 +1,25 @@
+Mission: Rebuild the racing HUD and add drift scoring so a player at speed can read the next turn and their score without looking away from the road. This is for playtesting next week.
+
+Ground truth: Unity 6 project. HUD lives in Assets/UI/RaceHud/. Vehicle physics in Assets/Vehicles/CarController.cs exposes slip angle and speed. No scoring system exists.
+
+Direction: Closer to a rally co-driver's pace notes, not an arcade score explosion. Turn direction and severity stay dominant. Score is secondary and peripheral. Readable at 1080p on a 24-inch monitor at arm's length. Avoid neon glow, chrome bevels and full-screen flashes.
+
+Vocabulary: slip angle threshold, combo multiplier with decay timer, safe area, anchor presets, TextMeshPro, UI Toolkit.
+
+Scope lock: Anchor RaceHud.uxml. Delta: new layout plus drift score; must not cover the road's centre third. Scope: Assets/UI/RaceHud/** and a new Assets/Gameplay/DriftScore/**. CarController.cs is read-only; read values through its public properties.
+
+Workstreams:
+- A owns Assets/Gameplay/DriftScore/: scoring from slip angle and speed, multiplier, decay and crash reset, with edit-mode tests. Returns the API and test results.
+- B owns Assets/UI/RaceHud/: pace-note style turn indicator, speed and score widget bound to A's API through an interface stub.
+- Lead: defines the interface first, merges, plays a lap, tunes thresholds.
+
+Done:
+1. Drift scores only above the slip threshold and resets on collision.
+2. Turn indicator remains legible at 16:9 and 21:9 and never overlaps the road's centre third.
+3. Tests pass and a recorded lap shows scoring and reset.
+
+Verify: run tests, play one clean lap and one crash lap, capture both aspect ratios, and inspect cropped HUD regions at actual size.
+
+Stop: before adding packages or changing physics.
+
+Report: changes, test output, captures, tuning values, and anything unverified.

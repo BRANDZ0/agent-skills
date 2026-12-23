@@ -1,0 +1,11 @@
+Rebuild the race HUD and add drift scoring. Players must read the next turn and their score without looking away from the road.
+
+Direction: closer to rally pace notes, not an arcade score explosion. Turn direction and severity dominate; score stays peripheral. No neon glow or full-screen flashes.
+
+Scope: the HUD folder and a new drift scoring module. Vehicle physics is read-only.
+
+Run scoring and HUD as parallel workstreams against a shared interface you define first.
+
+Done when drift scores only above a slip-angle threshold, resets on collision, the HUD never covers the road's centre third at 16:9 or 21:9, and tests pass.
+
+Verify with one clean lap and one crash lap. Report changes, test output and what remains unverified.

@@ -1,0 +1,1 @@
+the checkout button charges people twice sometimes fix it, stripe

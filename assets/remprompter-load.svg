@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 490" role="img" aria-labelledby="title">
+<title id="title">Tokens to load each prompt optimizer's core instructions</title>
+<rect width="1080" height="490" fill="white"/>
+<g fill="#080808" font-family="Arial, Helvetica, sans-serif">
+
+<text x="30" y="68" font-family="Arial Black, Arial, sans-serif" font-size="61" letter-spacing="-1" font-weight="900" textLength="430" lengthAdjust="spacingAndGlyphs" stroke="#080808" stroke-width="1">Tokens to load</text>
+<text x="35" y="130" font-size="25" font-weight="bold">Remprompter</text>
+<path d="M420 121h520" stroke="#e9e9ee" stroke-width="25"/><path d="M420 121h80.9" stroke="#102aff" stroke-width="25"/>
+<text x="1044" y="130" font-size="30" text-anchor="end" font-weight="bold">702</text>
+<text x="35" y="200" font-size="25" font-weight="bold">ndpvt-web improver</text>
+<path d="M420 191h520" stroke="#e9e9ee" stroke-width="25"/><path d="M420 191h78.9" stroke="#7d7f99" stroke-width="25"/>
+<text x="1044" y="200" font-size="30" text-anchor="end" font-weight="bold">685</text>
+<text x="35" y="270" font-size="25" font-weight="bold">severity1 improver</text>
+<path d="M420 261h520" stroke="#e9e9ee" stroke-width="25"/><path d="M420 261h160.9" stroke="#7d7f99" stroke-width="25"/>
+<text x="1044" y="270" font-size="30" text-anchor="end" font-weight="bold">1,397</text>
+<text x="35" y="340" font-size="25" font-weight="bold">benbsmith promptimizer</text>
+<path d="M420 331h520" stroke="#e9e9ee" stroke-width="25"/><path d="M420 331h299.6" stroke="#7d7f99" stroke-width="25"/>
+<text x="1044" y="340" font-size="30" text-anchor="end" font-weight="bold">2,601</text>
+<text x="35" y="410" font-size="25" font-weight="bold">Samuel-Shek optimizer</text>
+<path d="M420 401h520" stroke="#e9e9ee" stroke-width="25"/><path d="M420 401h520.0" stroke="#7d7f99" stroke-width="25"/>
+<text x="1044" y="410" font-size="30" text-anchor="end" font-weight="bold">4,515</text>
+<text x="35" y="468" font-size="20" fill="#4a4a55">Core SKILL.md only, o200k_base. References load separately and only when needed.</text>
+
+</g></svg>
