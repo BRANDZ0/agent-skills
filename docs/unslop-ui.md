@@ -86,6 +86,8 @@ These are example decisions. Each project gets its own direction.
 
 | Guide | Evidence to request |
 | --- | --- |
+| [Art direction](../skills/unslop-ui/references/direction.md) | Two layout alternatives, content-specific imagery, accurate comparisons and responsive checks |
+| [Voice and copy](../skills/unslop-ui/references/voice.md) | Verified claims, consistent labels, safe recovery text, and dialogue that fits the speaker |
 | [Web and apps](../skills/unslop-ui/references/web.md) | Actual content, responsive captures, keyboard path, error recovery |
 | [Game interfaces and feel](../skills/unslop-ui/references/play.md) | Gameplay at peak pressure, input trace, safe areas and focus transitions |
 | [Original asset production](../skills/unslop-ui/references/assets.md) | Blockout, source file, material checks and round-trip import |
@@ -93,6 +95,20 @@ These are example decisions. Each project gets its own direction.
 | [Review](../skills/unslop-ui/references/review.md) | Per-reviewer findings, reproduction steps and unresolved risks |
 
 A connected editor or MCP can help the agent manipulate a scene. The host must provide access. For a full game review the agent needs a playable build, target hardware, and profiling evidence. A host without delegation can perform a labeled self-review. A numerical rating is a review target, never a certification. A finite memory test can detect growth without proving that every path is leak-free.
+
+## Choosing a visual direction
+
+For a gear shop, a material close-up helps someone compare two finishes. For a repair desk, the same photograph takes space away from the job queue. Keep the brand, change the structure, and test the task that matters on each screen.
+
+The [direction guide](../skills/unslop-ui/references/direction.md) adapts ideas from [Taste Skill](https://github.com/Leonxlnx/taste-skill/tree/main/skills/taste-skill) and [Taste Copywriting](https://github.com/Leonxlnx/taste-skill/tree/main/skills/taste-copywriting) into project-specific choices for composition, microcopy, photography, illustration and data. It uses no external hooks or downloads.
+
+## Copy that matches the experience
+
+Before issuing a receipt, check whether the server has confirmed the payment. A timeout leaves the outcome uncertain. Telling someone to pay again could lead to a second charge.
+
+> Use Unslop UI to edit the checkout copy. Compare pending, declined, and settled payments with the backend states. Keep our terminology and give the customer a safe next step for each outcome.
+
+The [voice guide](../skills/unslop-ui/references/voice.md) adapts editing principles from [Humanizer](https://github.com/blader/humanizer). It covers generic phrasing, unsupported claims, repeated sentence patterns, product voice, and game dialogue.
 
 ## Research notes
 

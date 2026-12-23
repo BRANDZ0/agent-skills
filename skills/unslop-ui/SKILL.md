@@ -11,6 +11,8 @@ Treat a design as generic when its choices could survive swapping in an unrelate
 
 For a critique, return prioritized observations with evidence and concrete fixes. For a build or redesign, implement and verify the change. Preserve existing behavior, user content, brand rules, accessibility, and gameplay contracts. Use only relevant guides.
 
+- [Art direction](references/direction.md) for an open design brief, generic layout, imagery, typography, data displays or copy. Start with the user's decision and compare structures before styling.
+- [Voice and copy](references/voice.md) when writing or revising user-facing text, including actions, recovery messages and dialogue. Match claims to real behavior and keep the author's voice.
 - [Web and app design](references/web.md) for composition, copy, components, states, and responsive behavior.
 - [Game interfaces and feel](references/play.md) for menus, HUD, animation, controls, and feedback.
 - [Asset production](references/assets.md) for original art, Blender, MCP workflows, and engine import.
