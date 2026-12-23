@@ -1,0 +1,32 @@
+---
+name: unslop-ui
+description: Design, build, or critique distinctive websites, apps, game HUDs, menus, 3D assets, and real-time scenes. Use for generic or AI-looking visuals, art direction, interaction polish, Blender-to-engine work, and AAA rendering reviews. Skip unrelated backend work.
+---
+
+# Unslop UI
+
+Treat a design as generic when its choices could survive swapping in an unrelated product, world, or task. Find what the user needs to recognize, decide, or do. Make that visible before adding polish.
+
+## Choose the work
+
+For a critique, return prioritized observations with evidence and concrete fixes. For a build or redesign, implement and verify the change. Preserve existing behavior, user content, brand rules, accessibility, and gameplay contracts. Use only relevant guides.
+
+- [Web and app design](references/web.md) for composition, copy, components, states, and responsive behavior.
+- [Game interfaces and feel](references/play.md) for menus, HUD, animation, controls, and feedback.
+- [Asset production](references/assets.md) for original art, Blender, MCP workflows, and engine import.
+- [Rendering and runtime](references/render.md) for lighting, materials, effects, performance, and memory.
+- [Evidence and review](references/review.md) for acceptance checks and the adversarial panel on AAA work.
+
+## Develop a direction
+
+1. Inspect the current result, actual content, interaction path, available assets, and target hardware. Record the failure at a named viewport, state, or camera. For new work, define what the first working slice must prove. Ask only for missing decisions that materially change the result.
+2. Identify one constraint that belongs to this project. Examples include a dispatcher scanning lateness by stop, a diver reading air against moving water, and a tool repaired repeatedly by its owner. Derive layout, shape, copy, material, or timing from it.
+3. For open briefs, compare two structurally different approaches. Change the organizing idea, not just colors. Sketch cheaply using actual labels, silhouettes, or grayboxes. Pick the one that serves the task and explain the deciding tradeoff briefly. For bounded edits follow the established system.
+4. Use references for specific questions such as how a seam carries load or how a menu preserves focus. Draw from the subject itself as well as interfaces. Build original forms and compositions. Check rights before importing assets, fonts, or code. Keep provenance with the source files.
+5. Establish a repeatable rule and a deliberate exception. Example: muted route labels follow road geometry, but the next turn stays screen-aligned. Carry the rule across normal, dense, error, and transition states.
+
+## Build, inspect, revise
+
+Build a complete representative interaction or asset in its destination first. Compare it at actual size against the baseline and constraints. If the project name disappeared, what would still identify the work? If the answer is only a color, typeface, or logo, revisit content, proportions, and behavior. Preserve familiar controls where they help.
+
+Change the highest-impact defect first. Recheck the same input and capture, then adjacent states. Apply the proven direction across the requested scope. Never substitute an attractive mockup for working behavior. Report changes, evidence, remaining defects, and checks you could not perform. Never invent screenshots, profiling data, reviewer scores, or access to tools.

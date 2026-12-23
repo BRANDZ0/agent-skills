@@ -5,12 +5,19 @@ A collection of [SKILL.md](https://agentskills.io) folders you can install indiv
 | Skill | What it does | Links |
 | --- | --- | --- |
 | **[Token Reducer](skills/token-reducer/)** | Saves tokens throughout everyday work by trimming replies, reusing file reads, and filtering long logs. Keeps required checks and requested detail. | [Guide](docs/token-reducer.md) · [Benchmarks](#token-counts) |
+| **[Unslop UI](skills/unslop-ui/)** | Designs interfaces and game assets around the task, world, and hardware. Covers web layouts, HUDs, Blender, real-time rendering, and performance reviews. | [Guide](docs/unslop-ui.md) · [Examples](docs/unslop-ui.md#try-it) |
 
 ## Install
 
-[Download the ZIP](https://github.com/BRANDZ0/agent-skills/archive/refs/heads/main.zip) and extract it, or clone this repository. Import [`skills/token-reducer/`](skills/token-reducer/) into your agent. For manual setup, copy the whole folder to [your agent's skills directory](docs/token-reducer.md#install-token-reducer).
+[Download the ZIP](https://github.com/BRANDZ0/agent-skills/archive/refs/heads/main.zip) and extract it, or clone this repository. Import the individual folder you want from [`skills/`](skills/) into your agent. For manual setup, copy the whole folder to your agent's skills directory. For example, use `.agents/skills/unslop-ui/` in a Codex project or `.claude/skills/unslop-ui/` in a Claude Code project.
 
-The instructions work on their own. The optional [log helper](skills/token-reducer/scripts/focus.py) requires Python 3.8+.
+Keep the folder name and its contents together. Both skills work as instructions. Token Reducer's optional [log helper](skills/token-reducer/scripts/focus.py) requires Python 3.8+.
+
+## Use Unslop UI
+
+> Use Unslop UI to redesign the inventory around what players compare before equipping an item. Preserve controller navigation, test long item names, and show the result over a busy scene.
+
+[Website, game, and 3D examples](docs/unslop-ui.md#try-it) · [Review criteria](skills/unslop-ui/references/review.md) · [Research notes](docs/unslop-ui.md#research-notes)
 
 ## Use Token Reducer
 

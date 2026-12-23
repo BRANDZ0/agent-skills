@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unslop UI"
+  short_description: "Design distinctive interfaces and game assets"
+  default_prompt: "Use $unslop-ui to improve this design and verify the result in context."
