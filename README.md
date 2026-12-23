@@ -1,6 +1,6 @@
 <img src="assets/catalog.svg" alt="Agent Skills by BRANDZ0" width="620">
 
-A directory of skills for agents that support `SKILL.md`. Select a skill for its guide, examples, and setup instructions.
+A directory of skills for agents that support `SKILL.md`. Select a skill for examples and setup, or [manage updates](docs/updating.md).
 
 | Skill | What it helps with | Explore |
 | --- | --- | --- |

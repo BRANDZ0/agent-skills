@@ -1,6 +1,6 @@
 # Unslop UI
 
-[Visual examples](#visual-examples) ? [Read the skill](../skills/unslop-ui/SKILL.md) · [Copy the install prompt](#install) · [Research notes](#research-notes)
+[Visual examples](#visual-examples) · [Read the skill](../skills/unslop-ui/SKILL.md) · [Copy the install prompt](#install) · [Research notes](#research-notes)
 
 A good test for generic design is to swap the product name. Would the page still work for a dozen unrelated businesses? Try the same with a game prop. Could you move it into another world without changing its shape, materials, or history?
 
@@ -8,7 +8,25 @@ Unslop UI turns those questions into an implementation and review process for ag
 
 ## Install
 
-**Updating an existing copy?** [Review and refresh the installed folder](updating.md).
+[Update options](updating.md) | [Follow this skill in an Atom reader](https://github.com/BRANDZ0/agent-skills/commits/main/skills/unslop-ui.atom)
+
+**Claude Code** supports [opt-in automatic updates](updating.md#claude-code). Run these commands inside Claude Code, adding the marketplace only once.
+
+```text
+/plugin marketplace add BRANDZ0/agent-skills
+/plugin install unslop-ui@brandz0-skills
+```
+
+**Other compatible agents** can use the [Skills CLI](updating.md#skills-cli) for tracked project installs.
+
+```sh
+npx skills add BRANDZ0/agent-skills --skill unslop-ui
+```
+
+### Install by prompt
+
+Choose one install method to avoid duplicate copies. For managed updates, use the options above.
+
 
 Copy this prompt into your agent. For a single chat, replace the first line with `Use this skill for this chat only. Do not install it.`
 

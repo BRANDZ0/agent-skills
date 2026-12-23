@@ -8,7 +8,27 @@ A browser can ask for an invoice. The server decides whether this account may re
 
 ## Install
 
-**Updating an existing copy?** [Review and refresh the installed folder](updating.md).
+[Update options](updating.md) | [Follow this skill in an Atom reader](https://github.com/BRANDZ0/agent-skills/commits/main/skills/security.atom)
+
+**Claude Code** supports [opt-in automatic updates](updating.md#claude-code). Run these commands inside Claude Code, adding the marketplace only once.
+
+```text
+/plugin marketplace add BRANDZ0/agent-skills
+/plugin install security@brandz0-skills
+```
+
+**Other compatible agents** can use the [Skills CLI](updating.md#skills-cli) for tracked project installs.
+
+```sh
+npx skills add BRANDZ0/agent-skills --skill security
+```
+
+For always-on guidance, also merge the [baseline](../skills/security/references/defaults.md) into your persistent instructions. Review that copy separately after updates.
+
+### Install by prompt
+
+Choose one install method to avoid duplicate copies. For managed updates, use the options above.
+
 
 Copy this prompt into an agent that can access GitHub and your local skill settings.
 

@@ -20,7 +20,25 @@ A failing test can bury a useful error in pages of output. **Token Reducer helps
 
 ## Install
 
-**Updating an existing copy?** [Review and refresh the installed folder](updating.md).
+[Update options](updating.md) | [Follow this skill in an Atom reader](https://github.com/BRANDZ0/agent-skills/commits/main/skills/token-reducer.atom)
+
+**Claude Code** supports [opt-in automatic updates](updating.md#claude-code). Run these commands inside Claude Code, adding the marketplace only once.
+
+```text
+/plugin marketplace add BRANDZ0/agent-skills
+/plugin install token-reducer@brandz0-skills
+```
+
+**Other compatible agents** can use the [Skills CLI](updating.md#skills-cli) for tracked project installs.
+
+```sh
+npx skills add BRANDZ0/agent-skills --skill token-reducer
+```
+
+### Install by prompt
+
+Choose one install method to avoid duplicate copies. For managed updates, use the options above.
+
 
 Copy this prompt into your agent. For a single chat, replace the first line with `Use this skill for this chat only. Do not install it.`
 

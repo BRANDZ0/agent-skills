@@ -1,0 +1,38 @@
+{
+  "name": "brandz0-skills",
+  "owner": {
+    "name": "BRANDZ0"
+  },
+  "plugins": [
+    {
+      "name": "security",
+      "description": "Apply secure defaults and review release evidence.",
+      "source": "./skills/security",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "token-reducer",
+      "description": "Reduce redundant reads, tool output, and implementation complexity.",
+      "source": "./skills/token-reducer",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "unslop-ui",
+      "description": "Design distinctive interfaces, game HUDs, and 3D assets.",
+      "source": "./skills/unslop-ui",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    }
+  ],
+  "metadata": {
+    "description": "Portable development skills maintained by BRANDZ0."
+  }
+}
