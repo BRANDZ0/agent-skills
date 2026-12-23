@@ -32,6 +32,13 @@ def preview(log):
 if __name__ == "__main__":
     overhead = count((skill / "SKILL.md").read_text(encoding="utf-8"))
     print("Skill body including metadata", overhead)
+    compare("Command",
+            "To see which files you have staged for your next commit, you can run the following command: git diff --cached --name-only",
+            "git diff --cached --name-only")
+    compare("Release decision",
+            "I would hold off on deploying this release. Although all 42 unit tests passed, "
+            "the payment integration test timed out. I recommend rerunning it before deploying.",
+            "Hold deployment. 42 unit tests passed, but the payment integration test timed out. Rerun it first.")
     compare("Written example",
             "I found that the checkout test was failing because the session fixture had expired. "
             "I refreshed the fixture and ran the checkout test again. It passed, but I have not "

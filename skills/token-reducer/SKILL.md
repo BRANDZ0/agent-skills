@@ -1,6 +1,6 @@
 ---
 name: token-reducer
-description: Use when asked to save tokens, stretch usage, keep replies concise, or reduce repeated reading during noisy debugging and large repository tasks. Supports terse answers, adaptive explanations, filtered logs, and compact handoffs.
+description: Use throughout everyday agent sessions to reduce token use in replies, file reads, and tool output. Adapt detail to the task while preserving accuracy, requested depth, and verification. Supports concise answers and compact handoffs.
 ---
 
 # Token Reducer

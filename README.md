@@ -6,9 +6,19 @@ Portable skills for agents that support [SKILL.md](https://agentskills.io). Pick
 
 ## Skills
 
-| Skill | Use it when | Requirements |
+| Skill | What it does | Requirements |
 | --- | --- | --- |
-| **[Token Reducer](docs/token-reducer.md)** | Replies run long, the agent keeps reading the same files, or build logs crowd out the useful details. | Instructions work on their own. Optional Python 3.8+ log helper. |
+| **[Token Reducer](docs/token-reducer.md)** | Reduces unnecessary tokens throughout everyday work, from quick questions to complex changes. Keeps requested detail, evidence, and verification intact. | Instructions work on their own. Optional Python 3.8+ log helper. |
+
+Use **Adaptive** as your everyday default in any compatible agent. It trims repetitive answers, reuses current findings, and filters noisy output. Ask for a full explanation whenever you need one.
+
+[Compare example replies](#before-and-after) or [install the skill](#install).
+
+## Before and after
+
+![Three example replies. The Git command drops from 26 to 7 tokens, the test report from 40 to 16, and the deployment decision from 32 to 23.](assets/reply-comparison.svg)
+
+**53% fewer reply tokens across these three examples** (98 to 46). These are hand-written comparisons. Actual replies vary by agent and task. The deployment example keeps the reason to wait and the next check.
 
 **Token Reducer saved 90.2% of the tokens in a simulated build log and 98.5% in a log dominated by repeated warnings.** These figures compare raw logs with previews. Full-session savings depend on how much of your work involves noisy output.
 
@@ -20,11 +30,9 @@ Portable skills for agents that support [SKILL.md](https://agentskills.io). Pick
 
 ## Try Token Reducer
 
-> Use Token Reducer in terse mode for this session. Investigate the failing checkout test, fix the cause, and tell me what you verified.
+> Use Token Reducer in adaptive mode throughout this session. Keep answers concise, avoid repeated reads, and preserve all required checks.
 
-A concise result might read like this.
-
-> Expired session fixture. Refreshed it. Checkout passed. Full suite pending.
+If your agent supports persistent instructions, add that preference there to use it across sessions.
 
 **Adaptive** chooses the level of detail for each task. **Terse** keeps replies short. **Detailed** explains decisions while still filtering irrelevant tool output. Switch in plain language whenever you like.
 
@@ -45,14 +53,14 @@ The first pair compares two hand-written replies. The others measure the local h
 
 ### When does the skill pay for itself?
 
-Loading the full instructions once takes **798 tokens** with the `o200k_base` tokenizer. Each mixed build log above saves 580 tokens. In this example, the second log covers the cost of loading the skill.
+Loading the full instructions once takes **799 tokens** with the `o200k_base` tokenizer. Each mixed build log above saves 580 tokens. In this example, the second log covers the cost of loading the skill.
 
 | Mixed logs read | Raw logs | One skill load + previews | Change |
 | ---: | ---: | ---: | ---: |
-| 1 | 643 | 861 | 33.9% more |
-| 2 | 1,286 | 924 | 28.1% less |
-| 5 | 3,215 | 1,113 | 65.4% less |
-| 10 | 6,430 | 1,428 | 77.8% less |
+| 1 | 643 | 862 | 34.1% more |
+| 2 | 1,286 | 925 | 28.1% less |
+| 5 | 3,215 | 1,114 | 65.3% less |
+| 10 | 6,430 | 1,429 | 77.8% less |
 
 This projection counts only log text and one skill load. It assumes each preview answers the question without further reads. Tool calls, other messages, reasoning, and cache behavior can change the result.
 

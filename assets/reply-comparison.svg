@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 820" role="img" aria-labelledby="title desc">
+<title id="title">Three example replies with and without Token Reducer</title>
+<desc id="desc">A command, a test fix, and a deployment decision. These written examples use 98 tokens before editing and 46 after.</desc>
+<rect width="1080" height="820" rx="24" fill="#0b1220"/>
+<g font-family="Arial, sans-serif" fill="#f1f5ff">
+<text x="40" y="53" font-size="27" font-weight="bold" fill="#adc0da">Without the skill</text>
+<text x="568" y="53" font-size="27" font-weight="bold" fill="#65e6c4">With Token Reducer</text>
+<g transform="translate(0 76)">
+<rect x="20" width="1040" height="55" rx="10" fill="#19283e"/>
+<text x="40" y="36" font-weight="bold" font-size="23">How do I list staged files?</text>
+<text x="881" y="35" text-anchor="end" fill="#c1d1e7" font-size="20">26 → 7 tokens</text>
+<text x="1036" y="35" text-anchor="end" fill="#65e6c4" font-size="20" font-weight="bold">73% fewer</text>
+<path d="M540 75v127" stroke="#374963"/>
+<text x="40" y="98" font-size="22" fill="#c1d1e7">To see which files you have staged for</text>
+<text x="40" y="128" font-size="22" fill="#c1d1e7">your next commit, you can run the</text>
+<text x="40" y="158" font-size="22" fill="#c1d1e7">following command:</text>
+<text x="40" y="188" font-size="22" fill="#c1d1e7" font-family="monospace">git diff --cached --name-only</text>
+<text x="568" y="98" font-size="22" fill="#f1f5ff" font-family="monospace">git diff --cached --name-only</text>
+</g>
+<g transform="translate(0 304)">
+<rect x="20" width="1040" height="55" rx="10" fill="#19283e"/>
+<text x="40" y="36" font-weight="bold" font-size="23">Did you fix the checkout test?</text>
+<text x="881" y="35" text-anchor="end" fill="#c1d1e7" font-size="20">40 → 16 tokens</text>
+<text x="1036" y="35" text-anchor="end" fill="#65e6c4" font-size="20" font-weight="bold">60% fewer</text>
+<path d="M540 75v155" stroke="#374963"/>
+<text x="40" y="98" font-size="22" fill="#c1d1e7">I found that the checkout test was failing</text>
+<text x="40" y="128" font-size="22" fill="#c1d1e7">because the session fixture had expired.</text>
+<text x="40" y="158" font-size="22" fill="#c1d1e7">I refreshed the fixture and ran the checkout</text>
+<text x="40" y="188" font-size="22" fill="#c1d1e7">test again. It passed, but I have not run</text>
+<text x="40" y="218" font-size="22" fill="#c1d1e7">the full test suite yet.</text>
+<text x="568" y="98" font-size="22" fill="#f1f5ff">Expired session fixture. Refreshed it.</text>
+<text x="568" y="128" font-size="22" fill="#f1f5ff">Checkout passed. Full suite pending.</text>
+</g>
+<g transform="translate(0 562)">
+<rect x="20" width="1040" height="55" rx="10" fill="#19283e"/>
+<text x="40" y="36" font-weight="bold" font-size="23">Should we deploy?</text>
+<text x="881" y="35" text-anchor="end" fill="#c1d1e7" font-size="20">32 → 23 tokens</text>
+<text x="1036" y="35" text-anchor="end" fill="#65e6c4" font-size="20" font-weight="bold">28% fewer</text>
+<path d="M540 75v127" stroke="#374963"/>
+<text x="40" y="98" font-size="22" fill="#c1d1e7">I would hold off on deploying this release.</text>
+<text x="40" y="128" font-size="22" fill="#c1d1e7">Although all 42 unit tests passed, the</text>
+<text x="40" y="158" font-size="22" fill="#c1d1e7">payment integration test timed out.</text>
+<text x="40" y="188" font-size="22" fill="#c1d1e7">I recommend rerunning it before deploying.</text>
+<text x="568" y="98" font-size="22" fill="#f1f5ff">Hold deployment. 42 unit tests passed,</text>
+<text x="568" y="128" font-size="22" fill="#f1f5ff">but the payment integration test timed out.</text>
+<text x="568" y="158" font-size="22" fill="#f1f5ff">Rerun it first.</text>
+</g>
+<text x="40" y="795" fill="#93a9c3" font-size="17">Illustrative replies · o200k_base · reply text only</text>
+</g></svg>

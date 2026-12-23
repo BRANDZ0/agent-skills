@@ -102,7 +102,7 @@ The first row compares two hand-written answers to the same fictional incident.
 
 The other rows measure helper output. The short input is one failure. The mixed log contains 120 build messages, ten identical warnings, and a failure. The repeated log contains 1,000 identical warnings and a failure. Each preview retained the failure. Individual build messages remain in the original file.
 
-**Read small results directly.** The helper adds counts and locations. Loading the full skill also costs 798 tokens in this snapshot. Whether the agent loads it once or repeatedly depends on the host. Follow-up reads, tool calls, and reasoning are excluded from the chart.
+**Read small results directly.** The helper adds counts and locations. Loading the full skill also costs 799 tokens in this snapshot. Whether the agent loads it once or repeatedly depends on the host. Follow-up reads, tool calls, and reasoning are excluded from the chart.
 
 Reproduce from the repository root with Python and optional benchmark dependency `tiktoken==0.8.0`. Run `python -B tests/measure.py` using [this script](../tests/measure.py). The first run may download the tokenizer vocabulary.
 
