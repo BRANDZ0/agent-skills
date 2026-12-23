@@ -8,6 +8,8 @@ A browser can ask for an invoice. The server decides whether this account may re
 
 ## Install
 
+**Updating an existing copy?** [Review and refresh the installed folder](updating.md).
+
 Copy this prompt into an agent that can access GitHub and your local skill settings.
 
 ```text

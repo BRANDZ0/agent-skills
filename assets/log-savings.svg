@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 310" role="img" aria-labelledby="title">
+<title id="title">Token reduction for three synthetic log previews</title>
+<rect width="1080" height="310" fill="white"/>
+<g fill="#080808" font-family="Arial, Helvetica, sans-serif">
+<text x="30" y="68" font-family="Arial Black, Arial, sans-serif" font-size="61" letter-spacing="-1" font-weight="900" textLength="460" lengthAdjust="spacingAndGlyphs" stroke="#080808" stroke-width="1">Log tokens saved</text><text x="35" y="130" font-size="26" font-weight="bold">One-line error</text>
+<path d="M326 121h600" stroke="#e9e9ee" stroke-width="25"/><path d="M326 121h0" stroke="#102aff" stroke-width="25"/><text x="1044" y="130" font-size="30" text-anchor="end" font-weight="bold">0%</text>
+<text x="35" y="200" font-size="26" font-weight="bold">Mixed build log</text>
+<path d="M326 191h600" stroke="#e9e9ee" stroke-width="25"/><path d="M326 191h565.2" stroke="#102aff" stroke-width="25"/><text x="1044" y="200" font-size="30" text-anchor="end" font-weight="bold">94.2%</text>
+<text x="35" y="270" font-size="26" font-weight="bold">Repeated warnings</text>
+<path d="M326 261h600" stroke="#e9e9ee" stroke-width="25"/><path d="M326 261h594.6" stroke="#102aff" stroke-width="25"/><text x="1044" y="270" font-size="30" text-anchor="end" font-weight="bold">99.1%</text>
+
+</g></svg>

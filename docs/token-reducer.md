@@ -20,6 +20,8 @@ A failing test can bury a useful error in pages of output. **Token Reducer helps
 
 ## Install
 
+**Updating an existing copy?** [Review and refresh the installed folder](updating.md).
+
 Copy this prompt into your agent. For a single chat, replace the first line with `Use this skill for this chat only. Do not install it.`
 
 ```text
@@ -164,7 +166,9 @@ Reply text only, measured with `o200k_base`. The bars show the percentage remove
 
 ### Log previews
 
-The helper keeps the full file available locally. These synthetic examples show why it makes sense to preview a long build log and read a short error directly.
+<img src="../assets/log-savings.svg" width="560" alt="Synthetic log preview savings. One-line error 0%, mixed build log 94.2%, repeated warnings 99.1%.">
+
+The helper keeps the full log available locally. The bars measure only the text removed from these synthetic logs. For a one-line error, reading it directly saves a tool call.
 
 | Input | Original | Preview | Change |
 | --- | ---: | ---: | ---: |

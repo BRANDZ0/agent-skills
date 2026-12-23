@@ -8,6 +8,8 @@ Unslop UI turns those questions into an implementation and review process for ag
 
 ## Install
 
+**Updating an existing copy?** [Review and refresh the installed folder](updating.md).
+
 Copy this prompt into your agent. For a single chat, replace the first line with `Use this skill for this chat only. Do not install it.`
 
 ```text
