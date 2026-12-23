@@ -1,6 +1,6 @@
-﻿# Agent Skills
+# Agent Skills
 
-Reusable instructions for Claude Code and Codex. Each skill lives in its own folder, so you can read it, install it, or adapt it independently.
+A collection of portable [Agent Skills](https://agentskills.io) for **any agent that supports the SKILL.md format**. Start with TokenFlow when a coding task involves noisy logs, unfamiliar code, or a long investigation.
 
 [Install TokenFlow](#install-tokenflow) · [Try it](#try-it) · [How it works](#how-it-works) · [Measure token use](#measure-token-use)
 
@@ -14,7 +14,9 @@ A failing test can bury a useful error in pages of output. **TokenFlow helps you
 
 ## Install TokenFlow
 
-[Download the repository ZIP](https://github.com/BRANDZ0/agent-skills/archive/refs/heads/main.zip) and extract it. Copy the entire [tokenflow](skills/tokenflow) folder from inside `skills/` to **one** destination for your agent.
+[Download the repository ZIP](https://github.com/BRANDZ0/agent-skills/archive/refs/heads/main.zip) and extract it. Use your agent's skill importer or copy the entire [tokenflow](skills/tokenflow) folder from inside `skills/` to your agent's skill discovery directory. Keep the references and scripts alongside the skill. Follow your host's instructions for discovery and activation.
+
+These are two example layouts. Other agents may use different directories or import a folder directly.
 
 | Agent | Only this project | All your projects |
 | --- | --- | --- |
@@ -23,11 +25,15 @@ A failing test can bury a useful error in pages of output. **TokenFlow helps you
 
 Project paths start at your repository root. On Windows, `~` means your user folder, usually `C:\Users\YourName`. Check that `SKILL.md` sits directly inside the destination, then start a fresh session.
 
-No additional packages, API keys, or background services are required. To uninstall, remove the copied skill folder.
+The core instructions work without Python, an MCP server, or API keys. The optional log helper requires Python 3.8+ and permission to run local scripts. To uninstall, remove the copied skill folder.
 
 ## Try it
 
-Choose a failing test in your project and replace `checkout` with its name.
+Select TokenFlow in your agent and try this prompt. Replace `checkout` with the name of a failing test in your project.
+
+> Use TokenFlow to trace the first incorrect value in the checkout test. Compare it with a passing case, fix the cause, and verify the affected paths.
+
+If your agent supports explicit shortcuts, here are two examples.
 
 **Claude Code**
 
@@ -68,7 +74,43 @@ The agent should also report any blocker or unresolved failure if it cannot fini
 | Long-running tasks | Preserve decisions, source locations, verified results, and open questions in an authorized handoff. |
 | Final answers | Explain the result and remaining risks once. Provide full details when requested. |
 
-TokenFlow is a Markdown skill. It guides agent decisions and can use tools already available in your environment. It does not intercept terminal output, create a code index, or save conversations automatically.
+## Inspect a log locally
+
+The optional [focus helper](skills/tokenflow/scripts/focus.py) reads an existing file without modifying it. From the TokenFlow folder, run these commands against a log you can safely inspect.
+
+```sh
+python scripts/focus.py run.log
+python scripts/focus.py run.log --find "checkout" --limit 5
+python scripts/focus.py run.log --lines 40 65
+```
+
+The preview groups repeated diagnostics and shows their first and last line numbers. Search returns matching lines and a continuation when more remain. Range mode recovers the original text around a match. The helper does not intercept commands or decide whether a test passed.
+
+### Example preview size
+
+Measured with the repeated-output fixture in [the test suite](tests/test_focus.py). The input contains 1,000 identical warnings followed by one checkout failure. The preview retained the failure and the warning count.
+
+```text
+Full log  |########################################| 28,014 bytes
+Preview   |.                                       |    262 bytes
+```
+
+Sizes use UTF-8 with LF line endings. This deliberately repetitive example measures text size only. Unique diagnostics, follow-up reads, and agent overhead change the result.
+
+### Where the techniques come from
+
+These projects informed the design. TokenFlow uses its own instructions and implementation. No linked project is required.
+
+| Technique | TokenFlow implementation | References |
+| --- | --- | --- |
+| Filter and retrieve | [Local previews, literal search, full ranges](skills/tokenflow/references/logs.md) | [RTK](https://github.com/rtk-ai/rtk), [Context Mode](https://github.com/mksglu/context-mode) |
+| Follow dependencies | [Trace definitions, callers, and runtime bindings](skills/tokenflow/references/navigation.md) | [Serena](https://github.com/oraios/serena), [CodeGraph](https://github.com/colbymchenry/codegraph) |
+| Resume work | [Recover decisions, rejected approaches, and pending checks](skills/tokenflow/references/handoff.md) | [Claude Mem](https://github.com/thedotmack/claude-mem), [Planning with Files](https://github.com/OthmanAdi/planning-with-files), [Context Engineering](https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering) |
+| Keep edits and replies focused | [Compare a working case, test a hypothesis, and preserve exact details](skills/tokenflow/SKILL.md) | [Superpowers](https://github.com/obra/superpowers), [Karpathy Guidelines](https://github.com/multica-ai/andrej-karpathy-skills), [Ponytail](https://github.com/DietrichGebert/ponytail), [Caveman](https://github.com/JuliusBrussee/caveman) |
+
+TokenFlow can use an existing symbol index or memory service. It does not build a graph or store conversations automatically.
+
+Run the [helper tests](tests/test_focus.py) from the repository root with `python -B -m unittest discover -s tests`.
 
 ## Measure token use
 
