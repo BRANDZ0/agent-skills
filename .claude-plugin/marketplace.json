@@ -5,9 +5,9 @@
   },
   "plugins": [
     {
-      "name": "remprompter",
+      "name": "reprompter",
       "description": "Rewrite rough prompts into precise or expansive creative briefs.",
-      "source": "./skills/remprompter",
+      "source": "./skills/reprompter",
       "strict": false,
       "skills": [
         "./"

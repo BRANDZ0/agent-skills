@@ -1,4 +1,0 @@
-interface:
-  display_name: "Remprompter"
-  short_description: "Turn rough prompts into precise or Mega creative briefs"
-  default_prompt: "Use $remprompter in Run mode to sharpen my request, then complete it and report verification."

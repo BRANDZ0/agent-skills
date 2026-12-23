@@ -12,8 +12,8 @@ def count(path):
 
 
 if __name__ == "__main__":
-    skill = ROOT / "skills/remprompter"
+    skill = ROOT / "skills/reprompter"
     for path in [skill / "SKILL.md", *sorted((skill / "references").glob("*.md"))]:
         print(f"{path.relative_to(ROOT)}: {count(path)}")
     for mode in ("rough", "run", "draft", "mega"):
-        print(f"{mode}: {count(ROOT / 'tests/fixtures/remprompter' / f'{mode}.txt')}")
+        print(f"{mode}: {count(ROOT / 'tests/fixtures/reprompter' / f'{mode}.txt')}")

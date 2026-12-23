@@ -1,38 +1,38 @@
-# Remprompter
+# Reprompter
 
 [Copy the install prompt](#install) · [How it works](#how-it-works) · [Before and after](#before-and-after) · [Tested](#tested-with-a-fresh-agent) · [Modes compared](#one-prompt-four-modes) · [Token counts](#token-counts) · [Research](#research-notes)
 
-<img src="../assets/remprompter.svg" alt="A 23-token rough prompt about a racing HUD becomes a brief with Mission, Direction, Scope lock, Workstreams, Done and Verify sections." width="620">
+<img src="../assets/reprompter.svg" alt="A 23-token rough prompt about a racing HUD becomes a brief with Mission, Direction, Scope lock, Workstreams, Done and Verify sections." width="620">
 
-Type the prompt the way you'd say it. **Remprompter works out what you meant, fills in what the agent would otherwise guess, and either does the work or hands you a prompt to paste elsewhere.** When the brief goes to a fresh swarm, an image model or another agent, Mega mode turns a one-line rant into a large creative brief. Every line must change the result.
+Type the prompt the way you'd say it. **Reprompter works out what you meant, fills in what the agent would otherwise guess, and either does the work or hands you a prompt to paste elsewhere.** When the brief goes to a fresh swarm, an image model or another agent, Mega mode turns a one-line rant into a large creative brief. Every line must change the result.
 
 | Mode | Example request | What you get |
 | --- | --- | --- |
-| Run | `Remprompter: swarm it, the hud is ugly` | One line saying how it read your request, then the finished work |
-| Draft | `Remprompter draft: poster for my bakery's night market stall` | One copy-ready prompt, not executed |
-| Mega | `Remprompter mega: brief a swarm to rebuild the racing HUD` | A large creative brief for a context that knows nothing yet |
-| Review | `Remprompter review this system prompt` | Ranked problems with the smallest fix for each |
-| Session | `Remprompter on` / `Remprompter off` | Run applied to every substantial request; clear ones go straight through |
+| Run | `Reprompter: swarm it, the hud is ugly` | One line saying how it read your request, then the finished work |
+| Draft | `Reprompter draft: poster for my bakery's night market stall` | One copy-ready prompt, not executed |
+| Mega | `Reprompter mega: brief a swarm to rebuild the racing HUD` | A large creative brief for a context that knows nothing yet |
+| Review | `Reprompter review this system prompt` | Ranked problems with the smallest fix for each |
+| Session | `Reprompter on` / `Reprompter off` | Run applied to every substantial request; clear ones go straight through |
 
 ### Does it send the prompt automatically?
 
-In Run and Session modes the agent rewrites the request and carries it out in the same turn, with no copying and pasting. A skill can't change your message before the model receives it. Rewriting every message before submission needs a host hook, like [severity1's UserPromptSubmit hook](https://github.com/severity1/claude-code-prompt-improver). Remprompter doesn't include one because a hook runs code and spends tokens on every message, including ones that are already clear.
+In Run and Session modes the agent rewrites the request and carries it out in the same turn, with no copying and pasting. A skill can't change your message before the model receives it. Rewriting every message before submission needs a host hook, like [severity1's UserPromptSubmit hook](https://github.com/severity1/claude-code-prompt-improver). Reprompter doesn't include one because a hook runs code and spends tokens on every message, including ones that are already clear.
 
 ## Install
 
-[Update options](updating.md) | [Follow this skill in an Atom reader](https://github.com/BRANDZ0/agent-skills/commits/main/skills/remprompter.atom)
+[Update options](updating.md) | [Follow this skill in an Atom reader](https://github.com/BRANDZ0/agent-skills/commits/main/skills/reprompter.atom)
 
 **Claude Code** supports [opt-in automatic updates](updating.md#claude-code). Run these commands inside Claude Code, adding the marketplace only once.
 
 ```text
 /plugin marketplace add BRANDZ0/agent-skills
-/plugin install remprompter@brandz0-skills
+/plugin install reprompter@brandz0-skills
 ```
 
 **Other compatible agents** can use the [Skills CLI](updating.md#skills-cli) for tracked project installs.
 
 ```sh
-npx skills add BRANDZ0/agent-skills --skill remprompter
+npx skills add BRANDZ0/agent-skills --skill reprompter
 ```
 
 ### Install by prompt
@@ -43,7 +43,7 @@ Copy this prompt into your agent. For a single chat, replace the first line with
 
 ```text
 Install this skill for the current project.
-https://github.com/BRANDZ0/agent-skills/tree/main/skills/remprompter
+https://github.com/BRANDZ0/agent-skills/tree/main/skills/reprompter
 
 Read SKILL.md. If installing, include the references and scripts.
 Tell me whether it is active or needs a new session.
@@ -51,19 +51,19 @@ Tell me whether it is active or needs a new session.
 
 ### Manual setup
 
-[Download the repository ZIP](https://github.com/BRANDZ0/agent-skills/archive/refs/heads/main.zip) and copy the entire [remprompter](../skills/remprompter/) folder from `skills/` into your agent's skill directory, such as `.claude/skills/remprompter/` for Claude Code or `.agents/skills/remprompter/` for Codex. Check that `SKILL.md` sits directly inside the destination, then start a fresh session. The instructions need no API keys or MCP server. The optional checker needs Python 3.8+. To uninstall, remove the folder.
+[Download the repository ZIP](https://github.com/BRANDZ0/agent-skills/archive/refs/heads/main.zip) and copy the entire [reprompter](../skills/reprompter/) folder from `skills/` into your agent's skill directory, such as `.claude/skills/reprompter/` for Claude Code or `.agents/skills/reprompter/` for Codex. Check that `SKILL.md` sits directly inside the destination, then start a fresh session. The instructions need no API keys or MCP server. The optional checker needs Python 3.8+. To uninstall, remove the folder.
 
 ## How it works
 
-<img src="../assets/remprompter-flow.svg" alt="Five steps: Separate, Fill slots, Sharpen, Size, Check. Then one output: Run, Draft, Mega or Review." width="620">
+<img src="../assets/reprompter-flow.svg" alt="Five steps: Separate, Fill slots, Sharpen, Size, Check. Then one output: Run, Draft, Mega or Review." width="620">
 
-Slot filling decides how long the prompt is. Remprompter infers what it can from the conversation and project. It asks only when an answer would change the result, in one batch, with a recommended choice. The brief keeps your names, numbers, paths, quotes and "don't" instructions exactly as you wrote them.
+Slot filling decides how long the prompt is. Reprompter infers what it can from the conversation and project. It asks only when an answer would change the result, in one batch, with a recommended choice. The brief keeps your names, numbers, paths, quotes and "don't" instructions exactly as you wrote them.
 
 ## Before and after
 
-Each example shows a rough prompt and what Remprompter produced from it. All four pass the [local checker](#check-a-prompt-locally) with every fact from the original kept.
+Each example shows a rough prompt and what Reprompter produced from it. All four pass the [local checker](#check-a-prompt-locally) with every fact from the original kept.
 
-<img src="../assets/remprompter-example.svg" alt="Before: poster for my bakery night market stall, cozy. After: subject, light, camera, palette, text and exclusions for an image model." width="620">
+<img src="../assets/reprompter-example.svg" alt="Before: poster for my bakery night market stall, cozy. After: subject, light, camera, palette, text and exclusions for an image model." width="620">
 
 | Example | Before | After | Mode |
 | --- | ---: | ---: | --- |
@@ -190,13 +190,13 @@ Verify with one clean lap and one crash lap. Report changes, test output and wha
 <details>
 <summary><b>Mega</b>: a full creative brief for a fresh swarm (420 tokens)</summary>
 
-See the [complete example in the expansion guide](../skills/remprompter/references/expand.md#example). It adds ground truth, vocabulary, a scope lock with file ownership, per-agent workstreams, numbered done conditions, verification and stops.
+See the [complete example in the expansion guide](../skills/reprompter/references/expand.md#example). It adds ground truth, vocabulary, a scope lock with file ownership, per-agent workstreams, numbered done conditions, verification and stops.
 
 </details>
 
 ### What makes a Mega brief creative instead of long
 
-| Slop | Remprompter |
+| Slop | Reprompter |
 | --- | --- |
 | "Make it stunning and immersive" | "Rain beading on a cracked visor, HUD glass fogging at the edges below 20% oxygen" |
 | "You are a world-class game designer" | The project's own constraint: readable at speed on a 24-inch monitor at arm's length |
@@ -205,7 +205,7 @@ See the [complete example in the expansion guide](../skills/remprompter/referenc
 | "Double-check your work" | One clean lap and one crash lap, both aspect ratios, cropped HUD captures |
 | The first obvious version | A kill list: neon glow, chrome bevels, full-screen flashes |
 
-The [expansion guide](../skills/remprompter/references/expand.md) also covers image, video and writing prompts, xQc shorthand such as swarm, cook, giga cook and "I overcooked", and how to split a swarm so no two agents edit the same file.
+The [expansion guide](../skills/reprompter/references/expand.md) also covers image, video and writing prompts, xQc shorthand such as swarm, cook, giga cook and "I overcooked", and how to split a swarm so no two agents edit the same file.
 
 ## Tested with a fresh agent
 
@@ -216,34 +216,34 @@ An agent with no access to this conversation followed only the skill files on fi
 | Draft didn't say where assumptions go, so targets like 500 ms looked like facts | Assumptions sit inside the block and picked targets are labeled as picked |
 | Pasted text was ignored but not quoted or flagged | Kept verbatim inside delimiters, flagged in the prompt, and reported to you in one line |
 | Mega assumed a coding agent even for an image model | Generative briefs return only the model-ready prompt with an `Exclude:` line |
-| Domain vocabulary lived in the Mega guide, so Draft never saw it | Moved to a 237-token [vocabulary](../skills/remprompter/references/vocabulary.md) file that opens only when needed |
+| Domain vocabulary lived in the Mega guide, so Draft never saw it | Moved to a 237-token [vocabulary](../skills/reprompter/references/vocabulary.md) file that opens only when needed |
 
 A rerun of the dashboard and email prompts confirmed both fixes. Five prompts show behavior, not consistent quality, so compare results on your own tasks.
 
 ## Token counts
 
-Prompt optimizers can spend more tokens than they save. Remprompter's always-loaded instructions are about the size of the smallest optimizer measured, and half to under a sixth the size of the larger ones. The other guides load only when a mode or a vague phrase needs them.
+Prompt optimizers can spend more tokens than they save. Reprompter's always-loaded instructions are about the size of the smallest optimizer measured, and half to under a sixth the size of the larger ones. The other guides load only when a mode or a vague phrase needs them.
 
-<img src="../assets/remprompter-load.svg" alt="Tokens to load core instructions: Remprompter 702, ndpvt-web improver 685, severity1 improver 1,397, benbsmith promptimizer 2,601, Samuel-Shek optimizer 4,515." width="560">
+<img src="../assets/reprompter-load.svg" alt="Tokens to load core instructions: Reprompter 702, ndpvt-web improver 685, severity1 improver 1,397, benbsmith promptimizer 2,601, Samuel-Shek optimizer 4,515." width="560">
 
 | File | Loaded when | Tokens |
 | --- | --- | ---: |
-| [SKILL.md](../skills/remprompter/SKILL.md) | The skill is used | 702 |
-| [vocabulary.md](../skills/remprompter/references/vocabulary.md) | A vague phrase needs domain terms | 237 |
-| [expand.md](../skills/remprompter/references/expand.md) | Mega mode | 1,590 |
-| [review.md](../skills/remprompter/references/review.md) | Review mode | 431 |
+| [SKILL.md](../skills/reprompter/SKILL.md) | The skill is used | 702 |
+| [vocabulary.md](../skills/reprompter/references/vocabulary.md) | A vague phrase needs domain terms | 237 |
+| [expand.md](../skills/reprompter/references/expand.md) | Mega mode | 1,590 |
+| [review.md](../skills/reprompter/references/review.md) | Review mode | 431 |
 
 Other skills were measured from their main `SKILL.md` at these commits on 2026-12-22: [ndpvt-web/prompt-improver@9ad11d7](https://github.com/ndpvt-web/prompt-improver/tree/9ad11d7), [severity1/claude-code-prompt-improver@50aae18](https://github.com/severity1/claude-code-prompt-improver/tree/50aae18), [benbsmith/promptimizer@82c6253](https://github.com/benbsmith/promptimizer/tree/82c6253), [Samuel-Shek/prompt-optimizer-skill@6693d9f](https://github.com/Samuel-Shek/prompt-optimizer-skill/tree/6693d9f). Each can load more files. severity1's hook also evaluates every prompt. A smaller file doesn't mean better rewrites.
 
-<img src="../assets/remprompter-modes.svg" alt="Visible tokens per mode for the rally prompt: rough 23, Run 36, Draft 152, Mega 420." width="560">
+<img src="../assets/reprompter-modes.svg" alt="Visible tokens per mode for the rally prompt: rough 23, Run 36, Draft 152, Mega 420." width="560">
 
 **Choose the mode by who will execute the prompt.** If the agent that already knows your project runs the task, a 420-token brief repeats what it knows, and Run shows you 36 tokens. A fresh swarm has none of that context, so the Mega brief spares each agent from rediscovering it. These counts cover visible text only. Reasoning, tool calls and retries are excluded, and full-session savings haven't been measured.
 
-Reproduce with `python -B tests/measure_remprompter.py` (requires `tiktoken==0.8.0`).
+Reproduce with `python -B tests/measure_reprompter.py` (requires `tiktoken==0.8.0`).
 
 ## Check a prompt locally
 
-The optional [checker](../skills/remprompter/scripts/check_prompt.py) reads files and sends nothing anywhere.
+The optional [checker](../skills/reprompter/scripts/check_prompt.py) reads files and sends nothing anywhere.
 
 ```sh
 python scripts/check_prompt.py rewrite.txt --original rough.txt
@@ -260,9 +260,9 @@ It fails when a placeholder is left or when a path, number, quote, URL or identi
 
 ## Research notes
 
-These projects informed the design. Remprompter uses its own instructions and code. None of them is required, and no third-party scripts or hooks were imported.
+These projects informed the design. Reprompter uses its own instructions and code. None of them is required, and no third-party scripts or hooks were imported.
 
-| Project | What Remprompter took | Left out |
+| Project | What Reprompter took | Left out |
 | --- | --- | --- |
 | [malonehedges/XQC-SWARM](https://github.com/malonehedges/XQC-SWARM) | Swarm, cook and giga cook shorthand; the lead owns integration; proof in short updates | Model-specific Astra routing |
 | [TimothyVang/xqc-prompting](https://github.com/TimothyVang/xqc-prompting) | Vocabulary translation, Anchor + Delta + Scope, restart after two failed loops | Bundled scripts and unlimited concurrency |

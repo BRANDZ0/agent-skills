@@ -1,9 +1,9 @@
 ---
-name: remprompter
+name: reprompter
 description: Rewrite rough or dictated prompts into precise briefs, or large creative Mega briefs for agents, swarms, image and video models, then run or hand them off. Use to remprompt, improve, optimize, expand or review a prompt, for mega or xQc-style prompts and subagent briefs. Skip clear requests.
 ---
 
-# Remprompter
+# Reprompter
 
 Turn what the user meant into the prompt that works first time. Spend rewrite tokens only where they prevent retries. Clear requests, even when the skill is named, go straight to the work with no rewrite.
 
@@ -13,7 +13,7 @@ Turn what the user meant into the prompt that works first time. Spend rewrite to
 - **Draft**: one copy-ready prompt in a code block, assumptions, if any, inside under `Assumptions:`. Up to three questions after it, each with a recommended default. Do not execute.
 - **Mega**: an expansive brief for a fresh context, swarm or generative model. Open [expansion](references/expand.md).
 - **Review**: critique without rewriting. Open [review](references/review.md).
-- **Session**: after `Remprompter on`, Run each substantial request until `Remprompter off`.
+- **Session**: after `Reprompter on`, Run each substantial request until `Reprompter off`.
 
 ## Rewrite
 
