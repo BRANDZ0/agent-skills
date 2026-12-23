@@ -1,0 +1,33 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" role="img" aria-labelledby="title desc">
+<title id="title">TokenFlow | From test output to a verified fix</title>
+<desc id="desc">The full test log stays local. The agent reads relevant failures, follows the source, and checks the fix. It can return to the original log for more evidence.</desc>
+<defs>
+ <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#283449"/></pattern>
+ <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path fill="#58e2bb" d="M0 0L10 5L0 10Z"/></marker>
+</defs>
+<rect width="960" height="300" rx="20" fill="#0b1220"/>
+<rect width="960" height="300" rx="20" fill="url(#grid)"/>
+<g font-family="Arial, sans-serif" fill="#f1f5ff">
+<text x="40" y="53" font-size="32" font-weight="bold">TokenFlow</text>
+<text x="918" y="49" text-anchor="end" fill="#94adc9" font-size="15" letter-spacing="3">BRANDZ0 / AGENT SKILLS</text>
+<g fill="#142237" stroke="#344a65">
+<rect x="40" y="83" width="244" height="124" rx="12"/>
+<rect x="358" y="83" width="244" height="124" rx="12"/>
+<rect x="676" y="83" width="244" height="124" rx="12"/>
+</g>
+<g stroke="#58e2bb" stroke-width="2" fill="none" marker-end="url(#tip)">
+<path d="M284 145H350"/><path d="M602 145H668"/>
+<path d="M480 207V242Q480 254 468 254H174Q162 254 162 242V215" stroke-dasharray="5 4"/>
+</g>
+<g font-size="20" font-weight="bold"><text x="60" y="116">Full test log</text><text x="378" y="116">Failure excerpt</text><text x="696" y="116">Verified fix</text></g>
+<g stroke-width="5" stroke-linecap="round" stroke="#546b87">
+<path d="M62 136h177M62 147h122M62 169h166M62 180h104M62 191h142"/>
+<path stroke="#ffb781" d="M62 158h192"/>
+</g>
+<g font-family="monospace" font-size="16">
+<text x="378" y="151" fill="#ffb781">FAIL checkout.test</text>
+<text x="378" y="178" fill="#c1d1e7">Expected 200, got 401</text>
+<g fill="#58e2bb"><text x="696" y="151">✓ Checkout test</text><text x="696" y="178">✓ Related checks</text></g>
+</g>
+<text x="505" y="260" font-size="17" fill="#a6c5df">Need more context? Reopen the original log.</text>
+</g></svg>
