@@ -1,4 +1,4 @@
-# Agent Skills
+![Agent Skills by BRANDZ0](assets/catalog.svg)
 
 A collection of [SKILL.md](https://agentskills.io) folders you can install individually in any compatible agent.
 
@@ -27,6 +27,11 @@ Keep answers concise, avoid repeated reads, and run all required checks.
 
 These three hand-written examples use **53% fewer reply tokens** in total, from 98 to 46. Actual replies vary by agent.
 
+![Token Reducer removes the introduction and keeps the exact command, git diff --cached --name-only.](assets/reply-comparison.svg)
+
+<details>
+<summary>Read all three examples as text</summary>
+
 ### How do I list staged files?
 
 ```diff
@@ -53,15 +58,19 @@ These three hand-written examples use **53% fewer reply tokens** in total, from 
 + Rerun it first.
 ```
 
+</details>
+
 ## Token counts
+
+![Reply tokens saved in the three examples. Git command 73.1%, checkout fix 60%, release decision 28.1%.](assets/measurements.svg)
 
 Reply text only, measured with `o200k_base`. The bars show the percentage removed.
 
 | Reply | Before | After | Tokens saved |
 | --- | ---: | ---: | --- |
-| Git command | 26 | 7 | `███████▎  ` 73.1% |
-| Checkout fix | 40 | 16 | `██████    ` 60.0% |
-| Release decision | 32 | 23 | `██▊       ` 28.1% |
+| Git command | 26 | 7 | 73.1% |
+| Checkout fix | 40 | 16 | 60.0% |
+| Release decision | 32 | 23 | 28.1% |
 
 ### Log previews
 

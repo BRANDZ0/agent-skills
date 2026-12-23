@@ -1,49 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 820" role="img" aria-labelledby="title desc">
-<title id="title">Three example replies with and without Token Reducer</title>
-<desc id="desc">A command, a test fix, and a deployment decision. These written examples use 98 tokens before editing and 46 after.</desc>
-<rect width="1080" height="820" rx="24" fill="#0b1220"/>
-<g font-family="Arial, sans-serif" fill="#f1f5ff">
-<text x="40" y="53" font-size="27" font-weight="bold" fill="#adc0da">Without the skill</text>
-<text x="568" y="53" font-size="27" font-weight="bold" fill="#65e6c4">With Token Reducer</text>
-<g transform="translate(0 76)">
-<rect x="20" width="1040" height="55" rx="10" fill="#19283e"/>
-<text x="40" y="36" font-weight="bold" font-size="23">How do I list staged files?</text>
-<text x="881" y="35" text-anchor="end" fill="#c1d1e7" font-size="20">26 → 7 tokens</text>
-<text x="1036" y="35" text-anchor="end" fill="#65e6c4" font-size="20" font-weight="bold">73% fewer</text>
-<path d="M540 75v127" stroke="#374963"/>
-<text x="40" y="98" font-size="22" fill="#c1d1e7">To see which files you have staged for</text>
-<text x="40" y="128" font-size="22" fill="#c1d1e7">your next commit, you can run the</text>
-<text x="40" y="158" font-size="22" fill="#c1d1e7">following command:</text>
-<text x="40" y="188" font-size="22" fill="#c1d1e7" font-family="monospace">git diff --cached --name-only</text>
-<text x="568" y="98" font-size="22" fill="#f1f5ff" font-family="monospace">git diff --cached --name-only</text>
-</g>
-<g transform="translate(0 304)">
-<rect x="20" width="1040" height="55" rx="10" fill="#19283e"/>
-<text x="40" y="36" font-weight="bold" font-size="23">Did you fix the checkout test?</text>
-<text x="881" y="35" text-anchor="end" fill="#c1d1e7" font-size="20">40 → 16 tokens</text>
-<text x="1036" y="35" text-anchor="end" fill="#65e6c4" font-size="20" font-weight="bold">60% fewer</text>
-<path d="M540 75v155" stroke="#374963"/>
-<text x="40" y="98" font-size="22" fill="#c1d1e7">I found that the checkout test was failing</text>
-<text x="40" y="128" font-size="22" fill="#c1d1e7">because the session fixture had expired.</text>
-<text x="40" y="158" font-size="22" fill="#c1d1e7">I refreshed the fixture and ran the checkout</text>
-<text x="40" y="188" font-size="22" fill="#c1d1e7">test again. It passed, but I have not run</text>
-<text x="40" y="218" font-size="22" fill="#c1d1e7">the full test suite yet.</text>
-<text x="568" y="98" font-size="22" fill="#f1f5ff">Expired session fixture. Refreshed it.</text>
-<text x="568" y="128" font-size="22" fill="#f1f5ff">Checkout passed. Full suite pending.</text>
-</g>
-<g transform="translate(0 562)">
-<rect x="20" width="1040" height="55" rx="10" fill="#19283e"/>
-<text x="40" y="36" font-weight="bold" font-size="23">Should we deploy?</text>
-<text x="881" y="35" text-anchor="end" fill="#c1d1e7" font-size="20">32 → 23 tokens</text>
-<text x="1036" y="35" text-anchor="end" fill="#65e6c4" font-size="20" font-weight="bold">28% fewer</text>
-<path d="M540 75v127" stroke="#374963"/>
-<text x="40" y="98" font-size="22" fill="#c1d1e7">I would hold off on deploying this release.</text>
-<text x="40" y="128" font-size="22" fill="#c1d1e7">Although all 42 unit tests passed, the</text>
-<text x="40" y="158" font-size="22" fill="#c1d1e7">payment integration test timed out.</text>
-<text x="40" y="188" font-size="22" fill="#c1d1e7">I recommend rerunning it before deploying.</text>
-<text x="568" y="98" font-size="22" fill="#f1f5ff">Hold deployment. 42 unit tests passed,</text>
-<text x="568" y="128" font-size="22" fill="#f1f5ff">but the payment integration test timed out.</text>
-<text x="568" y="158" font-size="22" fill="#f1f5ff">Rerun it first.</text>
-</g>
-<text x="40" y="795" fill="#93a9c3" font-size="17">Illustrative replies · o200k_base · reply text only</text>
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 472" role="img" aria-labelledby="title">
+<title id="title">Token Reducer: listing staged files</title>
+<rect width="1080" height="472" fill="white"/>
+<g fill="#080808" font-family="Arial, Helvetica, sans-serif">
+<g fill="none" stroke="#102aff" stroke-width="4">
+<path d="M655 24H770C885 24 940 230.3 1060 230.3H1080"/>
+<path d="M655 40H770C885 40 940 230.8 1060 230.8H1080"/>
+<path d="M655 55H770C885 55 940 231.2 1060 231.2H1080"/>
+<path d="M655 71H770C885 71 940 231.6 1060 231.6H1080"/>
+<path d="M655 87H770C885 87 940 232.0 1060 232.0H1080"/>
+<path d="M655 103H770C885 103 940 232.4 1060 232.4H1080"/>
+<path d="M655 118H770C885 118 940 232.8 1060 232.8H1080"/>
+<path d="M655 134H770C885 134 940 233.3 1060 233.3H1080"/>
+<path d="M655 150H770C885 150 940 233.7 1060 233.7H1080"/>
+<path d="M655 165H770C885 165 940 234.1 1060 234.1H1080"/>
+<path d="M655 181H770C885 181 940 234.5 1060 234.5H1080"/>
+<path d="M655 197H770C885 197 940 234.9 1060 234.9H1080"/>
+<path d="M655 212H770C885 212 940 235.4 1060 235.4H1080"/>
+<path d="M655 228H770C885 228 940 235.8 1060 235.8H1080"/>
+<path d="M655 244H770C885 244 940 236.2 1060 236.2H1080"/>
+<path d="M655 260H770C885 260 940 236.6 1060 236.6H1080"/>
+<path d="M655 275H770C885 275 940 237.1 1060 237.1H1080"/>
+<path d="M655 291H770C885 291 940 237.5 1060 237.5H1080"/>
+<path d="M655 307H770C885 307 940 237.9 1060 237.9H1080"/>
+<path d="M655 322H770C885 322 940 238.3 1060 238.3H1080"/>
+<path d="M655 338H770C885 338 940 238.7 1060 238.7H1080"/>
+<path d="M655 354H770C885 354 940 239.2 1060 239.2H1080"/>
+<path d="M655 369H770C885 369 940 239.6 1060 239.6H1080"/>
+<path d="M655 385H770C885 385 940 240.0 1060 240.0H1080"/>
+<path d="M655 401H770C885 401 940 240.4 1060 240.4H1080"/>
+<path d="M655 417H770C885 417 940 240.8 1060 240.8H1080"/>
+<path d="M655 432H770C885 432 940 241.3 1060 241.3H1080"/>
+<path d="M655 448H770C885 448 940 241.7 1060 241.7H1080"/>
+</g><text x="30" y="123" font-family="Arial Black, Arial, sans-serif" font-size="116" letter-spacing="-4" font-weight="900" textLength="598" lengthAdjust="spacingAndGlyphs" stroke="#080808" stroke-width="2">Token Reducer</text><text x="36" y="213" font-size="36" font-weight="bold">Before</text>
+<text x="36" y="257" font-size="26" >To see which files you have staged for your</text>
+<text x="36" y="291" font-size="26" >next commit, you can run the following command:</text>
+<text x="36" y="331" font-size="32" font-family="Courier New, monospace" font-weight="bold">git diff --cached --name-only</text>
+<text x="36" y="400" font-size="36" font-weight="bold">After</text>
+<text x="36" y="445" font-size="32" font-family="Courier New, monospace" font-weight="bold">git diff --cached --name-only</text>
+
 </g></svg>

@@ -1,22 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 366" role="img" aria-labelledby="title">
-<title id="title">Token counts before and after, scaled separately for each example</title>
-<rect width="960" height="366" rx="20" fill="#0b1220"/>
-<g font-family="Arial, sans-serif" fill="#f1f5ff"><text x="36" y="48" font-size="26" font-weight="bold">How much text reaches the agent?</text>
-<g font-size="16" fill="#adc0da"><text x="36" y="78">Tokens · o200k_base · each pair scaled independently</text>
-<text x="728" y="78" fill="#a4b8e8">■ Before</text><text x="836" y="78" fill="#65e6c4">■ After</text></g>
-<g transform="translate(36 120)" font-size="19"><text y="12">Written reply</text>
-<rect x="214" y="-12" width="590" height="13" rx="3" fill="#a4b8e8"/>
-<rect x="214" y="10" width="236" height="13" rx="3" fill="#65e6c4"/>
-<g text-anchor="end" font-family="monospace"><text x="874" y="1" fill="#a4b8e8">40</text><text x="874" y="24" fill="#65e6c4">16</text></g></g>
-<g transform="translate(36 184)" font-size="19"><text y="12">One-line failure</text>
-<rect x="214" y="-12" width="47.83783783783784" height="13" rx="3" fill="#a4b8e8"/>
-<rect x="214" y="10" width="590" height="13" rx="3" fill="#65e6c4"/>
-<g text-anchor="end" font-family="monospace"><text x="874" y="1" fill="#a4b8e8">3</text><text x="874" y="24" fill="#65e6c4">37</text></g></g>
-<g transform="translate(36 248)" font-size="19"><text y="12">Mixed build log</text>
-<rect x="214" y="-12" width="590" height="13" rx="3" fill="#a4b8e8"/>
-<rect x="214" y="10" width="57.80715396578538" height="13" rx="3" fill="#65e6c4"/>
-<g text-anchor="end" font-family="monospace"><text x="874" y="1" fill="#a4b8e8">643</text><text x="874" y="24" fill="#65e6c4">63</text></g></g>
-<g transform="translate(36 312)" font-size="19"><text y="12">Repeated warning</text>
-<rect x="214" y="-12" width="590" height="13" rx="3" fill="#a4b8e8"/>
-<rect x="214" y="10" width="8.726763941635019" height="13" rx="3" fill="#65e6c4"/>
-<g text-anchor="end" font-family="monospace"><text x="874" y="1" fill="#a4b8e8">5003</text><text x="874" y="24" fill="#65e6c4">74</text></g></g></g></svg>
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 310" role="img" aria-labelledby="title">
+<title id="title">Share of reply tokens removed in three written examples</title>
+<rect width="1080" height="310" fill="white"/>
+<g fill="#080808" font-family="Arial, Helvetica, sans-serif">
+<text x="30" y="68" font-family="Arial Black, Arial, sans-serif" font-size="61" letter-spacing="-1" font-weight="900" textLength="460" lengthAdjust="spacingAndGlyphs" stroke="#080808" stroke-width="1">Reply tokens saved</text><text x="35" y="130" font-size="26" font-weight="bold">Git command</text>
+<path d="M300 121h600" stroke="#e9e9ee" stroke-width="25"/><path d="M300 121h438.59999999999997" stroke="#102aff" stroke-width="25"/><text x="1044" y="130" font-size="30" text-anchor="end" font-weight="bold">73.1%</text>
+<text x="35" y="200" font-size="26" font-weight="bold">Checkout fix</text>
+<path d="M300 191h600" stroke="#e9e9ee" stroke-width="25"/><path d="M300 191h360" stroke="#102aff" stroke-width="25"/><text x="1044" y="200" font-size="30" text-anchor="end" font-weight="bold">60%</text>
+<text x="35" y="270" font-size="26" font-weight="bold">Release decision</text>
+<path d="M300 261h600" stroke="#e9e9ee" stroke-width="25"/><path d="M300 261h168.60000000000002" stroke="#102aff" stroke-width="25"/><text x="1044" y="270" font-size="30" text-anchor="end" font-weight="bold">28.1%</text>
+
+</g></svg>

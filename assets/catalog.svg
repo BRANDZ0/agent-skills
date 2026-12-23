@@ -1,11 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 190" role="img" aria-labelledby="title">
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 228" role="img" aria-labelledby="title">
 <title id="title">Agent Skills by BRANDZ0</title>
-<rect width="960" height="190" rx="20" fill="#0b1220"/>
-<g font-family="Arial, sans-serif" fill="#f1f5ff"><text x="46" y="52" fill="#65e6c4" font-family="monospace" font-size="18" letter-spacing="4">BRANDZ0 /</text>
-<text x="42" y="135" font-size="78" font-weight="bold" letter-spacing="-3">Agent Skills</text>
-<path transform="translate(642 95)" d="M-38 -30 L22 -54 L64 -24 V30 L4 54 L-38 24Z" fill="#13273a" stroke="#65e6c4" stroke-width="2"/>
-<path transform="translate(685 89)" d="M-38 -30 L22 -54 L64 -24 V30 L4 54 L-38 24Z" fill="#13273a" stroke="#65e6c4" stroke-width="2"/>
-<path transform="translate(728 83)" d="M-38 -30 L22 -54 L64 -24 V30 L4 54 L-38 24Z" fill="#13273a" stroke="#65e6c4" stroke-width="2"/>
-<path transform="translate(771 77)" d="M-38 -30 L22 -54 L64 -24 V30 L4 54 L-38 24Z" fill="#13273a" stroke="#65e6c4" stroke-width="2"/>
-<path transform="translate(814 71)" d="M-38 -30 L22 -54 L64 -24 V30 L4 54 L-38 24Z" fill="#65e6c4" stroke="#65e6c4" stroke-width="2"/>
-<path d="M794 69l20 14-20 9m27 0l18-7" stroke="#0b1220" stroke-width="5" fill="none"/></g></svg>
+<rect width="1080" height="228" fill="white"/>
+<g fill="#080808" font-family="Arial, Helvetica, sans-serif">
+<g fill="none" stroke="#102aff" stroke-width="4">
+<path d="M608 24H723C838 24 940 111.1 1060 111.1H1080"/>
+<path d="M608 37H723C838 37 940 111.5 1060 111.5H1080"/>
+<path d="M608 50H723C838 50 940 111.9 1060 111.9H1080"/>
+<path d="M608 63H723C838 63 940 112.3 1060 112.3H1080"/>
+<path d="M608 75H723C838 75 940 112.7 1060 112.7H1080"/>
+<path d="M608 88H723C838 88 940 113.2 1060 113.2H1080"/>
+<path d="M608 101H723C838 101 940 113.6 1060 113.6H1080"/>
+<path d="M608 114H723C838 114 940 114.0 1060 114.0H1080"/>
+<path d="M608 127H723C838 127 940 114.4 1060 114.4H1080"/>
+<path d="M608 140H723C838 140 940 114.8 1060 114.8H1080"/>
+<path d="M608 153H723C838 153 940 115.3 1060 115.3H1080"/>
+<path d="M608 165H723C838 165 940 115.7 1060 115.7H1080"/>
+<path d="M608 178H723C838 178 940 116.1 1060 116.1H1080"/>
+<path d="M608 191H723C838 191 940 116.5 1060 116.5H1080"/>
+<path d="M608 204H723C838 204 940 116.9 1060 116.9H1080"/>
+</g><text x="36" y="57" font-size="23" font-family="Courier New, monospace" font-weight="bold">BRANDZ0</text>
+<text x="30" y="176" font-family="Arial Black, Arial, sans-serif" font-size="130" letter-spacing="-4" font-weight="900" textLength="539" lengthAdjust="spacingAndGlyphs" stroke="#080808" stroke-width="2">Agent Skills</text>
+</g></svg>

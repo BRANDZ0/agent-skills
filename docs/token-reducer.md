@@ -1,5 +1,7 @@
 # Token Reducer
 
+![An expired session fixture was refreshed. Checkout passed. Full suite pending.](../assets/token-reducer.svg)
+
 Choose a reply style in ordinary language. The default adapts to the task. Your agent decides how long instructions stay active.
 
 | Mode | Example request | Expected behavior |

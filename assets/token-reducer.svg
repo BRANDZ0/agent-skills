@@ -1,33 +1,40 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" role="img" aria-labelledby="title desc">
-<title id="title">Token Reducer | From test output to a verified fix</title>
-<desc id="desc">The full test log stays local. The agent reads relevant failures, follows the source, and checks the fix. It can return to the original log for more evidence.</desc>
-<defs>
- <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#283449"/></pattern>
- <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path fill="#58e2bb" d="M0 0L10 5L0 10Z"/></marker>
-</defs>
-<rect width="960" height="300" rx="20" fill="#0b1220"/>
-<rect width="960" height="300" rx="20" fill="url(#grid)"/>
-<g font-family="Arial, sans-serif" fill="#f1f5ff">
-<text x="40" y="53" font-size="32" font-weight="bold">Token Reducer</text>
-<text x="918" y="49" text-anchor="end" fill="#94adc9" font-size="15" letter-spacing="3">BRANDZ0 / AGENT SKILLS</text>
-<g fill="#142237" stroke="#344a65">
-<rect x="40" y="83" width="244" height="124" rx="12"/>
-<rect x="358" y="83" width="244" height="124" rx="12"/>
-<rect x="676" y="83" width="244" height="124" rx="12"/>
-</g>
-<g stroke="#58e2bb" stroke-width="2" fill="none" marker-end="url(#tip)">
-<path d="M284 145H350"/><path d="M602 145H668"/>
-<path d="M480 207V242Q480 254 468 254H174Q162 254 162 242V215" stroke-dasharray="5 4"/>
-</g>
-<g font-size="20" font-weight="bold"><text x="60" y="116">Full test log</text><text x="378" y="116">Failure excerpt</text><text x="696" y="116">Verified fix</text></g>
-<g stroke-width="5" stroke-linecap="round" stroke="#546b87">
-<path d="M62 136h177M62 147h122M62 169h166M62 180h104M62 191h142"/>
-<path stroke="#ffb781" d="M62 158h192"/>
-</g>
-<g font-family="monospace" font-size="16">
-<text x="378" y="151" fill="#ffb781">FAIL checkout.test</text>
-<text x="378" y="178" fill="#c1d1e7">Expected 200, got 401</text>
-<g fill="#58e2bb"><text x="696" y="151">✓ Checkout test</text><text x="696" y="178">✓ Related checks</text></g>
-</g>
-<text x="505" y="260" font-size="17" fill="#a6c5df">Need more context? Reopen the original log.</text>
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 460" role="img" aria-labelledby="title">
+<title id="title">Checkout test report before and after Token Reducer</title>
+<rect width="1080" height="460" fill="white"/>
+<g fill="#080808" font-family="Arial, Helvetica, sans-serif">
+<g fill="none" stroke="#102aff" stroke-width="4">
+<path d="M752 24H867C982 24 940 225.0 1060 225.0H1080"/>
+<path d="M752 41H867C982 41 940 225.4 1060 225.4H1080"/>
+<path d="M752 58H867C982 58 940 225.8 1060 225.8H1080"/>
+<path d="M752 76H867C982 76 940 226.2 1060 226.2H1080"/>
+<path d="M752 93H867C982 93 940 226.6 1060 226.6H1080"/>
+<path d="M752 110H867C982 110 940 227.1 1060 227.1H1080"/>
+<path d="M752 127H867C982 127 940 227.5 1060 227.5H1080"/>
+<path d="M752 144H867C982 144 940 227.9 1060 227.9H1080"/>
+<path d="M752 161H867C982 161 940 228.3 1060 228.3H1080"/>
+<path d="M752 179H867C982 179 940 228.7 1060 228.7H1080"/>
+<path d="M752 196H867C982 196 940 229.2 1060 229.2H1080"/>
+<path d="M752 213H867C982 213 940 229.6 1060 229.6H1080"/>
+<path d="M752 230H867C982 230 940 230.0 1060 230.0H1080"/>
+<path d="M752 247H867C982 247 940 230.4 1060 230.4H1080"/>
+<path d="M752 264H867C982 264 940 230.8 1060 230.8H1080"/>
+<path d="M752 282H867C982 282 940 231.3 1060 231.3H1080"/>
+<path d="M752 299H867C982 299 940 231.7 1060 231.7H1080"/>
+<path d="M752 316H867C982 316 940 232.1 1060 232.1H1080"/>
+<path d="M752 333H867C982 333 940 232.5 1060 232.5H1080"/>
+<path d="M752 350H867C982 350 940 232.9 1060 232.9H1080"/>
+<path d="M752 367H867C982 367 940 233.4 1060 233.4H1080"/>
+<path d="M752 385H867C982 385 940 233.8 1060 233.8H1080"/>
+<path d="M752 402H867C982 402 940 234.2 1060 234.2H1080"/>
+<path d="M752 419H867C982 419 940 234.6 1060 234.6H1080"/>
+<path d="M752 436H867C982 436 940 235.0 1060 235.0H1080"/>
+</g><text x="30" y="93" font-family="Arial Black, Arial, sans-serif" font-size="95" letter-spacing="-1" font-weight="900" textLength="510" lengthAdjust="spacingAndGlyphs" stroke="#080808" stroke-width="1">Checkout test</text><text x="36" y="165" font-size="34" font-weight="bold">Before</text>
+<text x="36" y="204" font-size="26" >I found that the checkout test was failing because the</text>
+<text x="36" y="236" font-size="26" >session fixture had expired. I refreshed the fixture and</text>
+<text x="36" y="268" font-size="26" >ran the checkout test again. It passed, but I have not</text>
+<text x="36" y="300" font-size="26" >run the full test suite yet.</text>
+<text x="36" y="360" font-size="34" font-weight="bold">After</text>
+<text x="36" y="401" font-size="28" font-family="Courier New, monospace" font-weight="bold">Expired session fixture. Refreshed it.</text>
+<text x="36" y="437" font-size="28" font-family="Courier New, monospace" font-weight="bold">Checkout passed. Full suite pending.</text>
+
 </g></svg>
