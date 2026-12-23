@@ -9,6 +9,7 @@ SIGNAL = re.compile(
     r"\b(errors?|fatal|fail(?:ed|ure|ures)?|warn(?:ing)?s?|skipped|skip|"
     r"passed|panic|traceback|exception|timeout|assertionerror)\b", re.I
 )
+FAILURE = re.compile(r"\b(errors?|fatal|fail(?:ed|ure|ures)?|panic|traceback|exception|timeout|assertionerror)\b", re.I)
 ANSI = re.compile(r"\x1b\[[0-9;]*m")
 
 
@@ -22,6 +23,7 @@ def lines(path):
 
 def summary(rows, limit):
     groups = {}
+    ordinary = deque()
     tail = deque(maxlen=3)
     total = hits = overflow = 0
     for total, line in rows:
@@ -33,10 +35,17 @@ def summary(rows, limit):
         if key in groups:
             groups[key][1] += 1
             groups[key][2] = total
-        elif len(groups) < limit:
-            groups[key] = [total, 1, total]
-        else:
-            overflow += 1
+            continue
+        failure = FAILURE.search(key)
+        if len(groups) == limit:
+            if not failure or not ordinary:
+                overflow += 1
+                continue
+            # Keep late failures visible even after many distinct warnings.
+            overflow += groups.pop(ordinary.pop())[1]
+        groups[key] = [total, 1, total]
+        if not failure:
+            ordinary.append(key)
     print(f"{total} lines | {hits} signal lines | {overflow} unlisted occurrences")
     for key, (first, count, last) in groups.items():
         print(f"L{first} x{count} last=L{last} | {key[:240]}{' [clipped]' if len(key)>240 else ''}")

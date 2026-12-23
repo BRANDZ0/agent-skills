@@ -48,3 +48,9 @@ class FocusTests(unittest.TestCase):
         self.assertIn("x1000", result)
         self.assertIn("FAIL checkout", result)
         self.assertLess(len(result), len(text) // 10)
+
+    def test_late_failure_displaces_repeated_warning(self):
+        text = "warning: retry\n" * 3 + "FAIL checkout\n" + "done\n" * 5
+        result = self.preview(text, "--limit", "1")
+        self.assertIn("L4 x1 last=L4 | FAIL checkout", result)
+        self.assertIn("3 unlisted occurrences", result)
