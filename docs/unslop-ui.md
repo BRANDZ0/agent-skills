@@ -1,10 +1,33 @@
 # Unslop UI
 
-[Read the skill](../skills/unslop-ui/SKILL.md) · [Copy the install prompt](../README.md#unslop-ui) · [Research notes](#research-notes)
+[Read the skill](../skills/unslop-ui/SKILL.md) · [Copy the install prompt](#install) · [Research notes](#research-notes)
 
 A good test for generic design is to swap the product name. Would the page still work for a dozen unrelated businesses? Try the same with a game prop. Could you move it into another world without changing its shape, materials, or history?
 
 Unslop UI turns those questions into an implementation and review process for agents that support SKILL.md. It works with the project's existing stack. It includes no engine, asset pack, hosted service, or required plugin.
+
+## Install
+
+Copy this prompt into your agent. For a single chat, replace the first line with `Use this skill for this chat only. Do not install it.`
+
+```text
+Install this skill for the current project and use it for design work.
+https://github.com/BRANDZ0/agent-skills/tree/main/skills/unslop-ui
+
+Read SKILL.md. If installing, include the references.
+Tell me whether it is active or needs a new session.
+```
+
+### Manual setup
+
+1. [Download the ZIP](https://github.com/BRANDZ0/agent-skills/archive/refs/heads/main.zip) and extract it.
+2. Open [skills/unslop-ui/](../skills/unslop-ui/). Import that folder into your agent or copy it into the project's skills directory.
+3. Check that the folder contains `SKILL.md` directly. Start a fresh session and ask your agent to use the skill by name.
+
+| Project | Example destination |
+| --- | --- |
+| Codex | `.agents/skills/unslop-ui/SKILL.md` |
+| Claude Code | `.claude/skills/unslop-ui/SKILL.md` |
 
 ## Visual examples
 

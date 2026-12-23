@@ -1,6 +1,6 @@
 # Token Reducer
 
-[Copy the install prompt](../README.md#token-reducer) · [Examples](#before-and-after) · [Token counts](#token-counts)
+[Copy the install prompt](#install) · [Examples](#before-and-after) · [Token counts](#token-counts)
 
 <img src="../assets/token-reducer.svg" alt="An expired session fixture was refreshed. Checkout passed. Full suite pending." width="580">
 
@@ -18,7 +18,19 @@ A failing test can bury a useful error in pages of output. **Token Reducer helps
 
 [Read the skill](../skills/token-reducer/SKILL.md) · [Inspect the PowerShell and Bash examples](../skills/token-reducer/references/logs.md)
 
-## Install Token Reducer
+## Install
+
+Copy this prompt into your agent. For a single chat, replace the first line with `Use this skill for this chat only. Do not install it.`
+
+```text
+Install this skill for the current project and use adaptive mode.
+https://github.com/BRANDZ0/agent-skills/tree/main/skills/token-reducer
+
+Read SKILL.md. If installing, include the references and scripts.
+Tell me whether it is active or needs a new session.
+```
+
+### Manual setup
 
 [Download the repository ZIP](https://github.com/BRANDZ0/agent-skills/archive/refs/heads/main.zip) and extract it. Use your agent's skill importer or copy the entire [token-reducer](../skills/token-reducer/) folder from inside `skills/` to your agent's skill discovery directory. Keep the references and scripts alongside the skill. Follow your host's instructions for discovery and activation.
 
@@ -26,8 +38,8 @@ These are two example layouts. Other agents may use different directories or imp
 
 | Agent | Only this project | All your projects |
 | --- | --- | --- |
-| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/` | `~/.claude/` |
-| [Codex](https://developers.openai.com/codex/skills/) | `.agents/` | `~/.agents/` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/token-reducer/` | `~/.claude/skills/token-reducer/` |
+| [Codex](https://developers.openai.com/codex/skills/) | `.agents/skills/token-reducer/` | `~/.agents/skills/token-reducer/` |
 
 Project paths start at your repository root. On Windows, `~` means your user folder, usually `C:\Users\YourName`. Check that `SKILL.md` sits directly inside the destination, then start a fresh session.
 
