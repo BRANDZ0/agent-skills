@@ -1,6 +1,6 @@
 # Reprompter
 
-[Copy the install prompt](#install) · [How it works](#how-it-works) · [Before and after](#before-and-after) · [Tested](#tested-with-a-fresh-agent) · [Modes compared](#one-prompt-four-modes) · [Token counts](#token-counts) · [Research](#research-notes)
+[Copy the install prompt](#install) · [Workflow](#full-workflow) · [xQc-style prompts](#xqc-style-prompts) · [How it works](#how-it-works) · [Before and after](#before-and-after) · [Tested](#tested-with-a-fresh-agent) · [Modes compared](#one-prompt-four-modes) · [Token counts](#token-counts) · [Research](#research-notes)
 
 <img src="../assets/reprompter.svg" alt="A 23-token rough prompt about a racing HUD becomes a brief with Mission, Direction, Scope lock, Workstreams, Done and Verify sections." width="620">
 
@@ -13,6 +13,10 @@ Type the prompt the way you'd say it. **Reprompter works out what you meant, fil
 | Mega | `Reprompter mega: brief a swarm to rebuild the racing HUD` | A large creative brief for a context that knows nothing yet |
 | Review | `Reprompter review this system prompt` | Ranked problems with the smallest fix for each |
 | Session | `Reprompter on` / `Reprompter off` | Run applied to every substantial request; clear ones go straight through |
+
+## Full workflow
+
+<img src="../assets/reprompter-workflow.svg" alt="Full workflow: type a prompt; clear requests run directly; decode shorthand such as swarm meaning more agents; separate; fill gaps, asking only questions that change the result; sharpen; size and check; then Run, Draft, Mega or Review. Swarms split into parallel agents and the lead merges, tests and reports." width="620">
 
 ### Does it send the prompt automatically?
 
@@ -58,6 +62,85 @@ Tell me whether it is active or needs a new session.
 <img src="../assets/reprompter-flow.svg" alt="Five steps: Separate, Fill slots, Sharpen, Size, Check. Then one output: Run, Draft, Mega or Review." width="620">
 
 Slot filling decides how long the prompt is. Reprompter infers what it can from the conversation and project. It asks only when an answer would change the result, in one batch, with a recommended choice. The brief keeps your names, numbers, paths, quotes and "don't" instructions exactly as you wrote them.
+
+## xQc-style prompts
+
+Reprompter understands the shorthand from xQc's coding streams. **Swarm** means use more agents: split independent work across parallel subagents, with one owner per file, and have the lead merge and verify. **Cook** means build it. **Giga cook** means build it, try to break it and fix what breaks. **I overcooked** cancels only the part you walked back. Say **swarm harder** for more agents or **swarm less** to cut duplicates.
+
+These prompts are written in that style. They are not quotes from xQc.
+
+| You type | Mode | Tokens in | Tokens out |
+| --- | --- | ---: | ---: |
+| `yo swarm it, items are duping in the inventory when you drag them fast, giga cook it dont break saves` | Run | 24 | 195 |
+| `make the main menu not look like dogshit, like a real AAA game, cook` | Draft | 18 | 162 |
+| `giga cook the login, people keep getting logged out randomly` | Run | 13 | 40 |
+| `I overcooked, forget the leaderboard just make the lobby join codes work` | Run | 16 | 22 |
+
+<details open>
+<summary><b>Swarm it</b>: <code>yo swarm it, items are duping in the inventory when you drag them fast, giga cook it dont break saves</code></summary>
+
+Run mode with a swarm. You see one line; each agent gets only its slice, the files it owns and what to return. Reproducing the bug and checking saves run in parallel, and the fix starts from the failing test.
+
+```text
+You see:
+Swarming 3 agents on the inventory dupe: reproduce, fix, and check old saves. Saves stay compatible.
+
+Agent A, reproduce (owns tests only):
+Write a failing test that drags one item between slots twice within a single frame and asserts the total item count is unchanged. Return the test and the exact sequence that duplicates the item.
+
+Agent B, fix (owns the inventory module; starts from A's test):
+Make each move atomic so removing and adding happen as one operation, and ignore a second drag while one is pending. Return the diff with A's test passing.
+
+Agent C, saves (owns save tests only, runs alongside A):
+Load saves made before the fix and confirm every item count matches. Return the results.
+
+Lead: merge and run all tests. Done when A's test passes, old saves load with the same counts, and a fast-drag session shows no duplicates. Report changes, test output and anything unverified.
+```
+
+</details>
+
+<details>
+<summary><b>Cook</b>: <code>make the main menu not look like dogshit, like a real AAA game, cook</code></summary>
+
+Draft mode. "Like a real AAA game" becomes a direction a designer could check, and the insult becomes a done condition.
+
+```text
+Redesign the main menu so it reads as a finished commercial game, not a prototype.
+
+Assumptions: keep the current menu options and their order; keyboard, mouse and controller all work.
+
+Direction: closer to a quiet title screen with one strong piece of key art and a short vertical menu, not a grid of buttons. One type family in two sizes. Controller focus is obvious. No glow, bevels or stock fantasy fonts.
+
+Scope: the main menu scene and its UI assets. Gameplay code is read-only.
+
+Done when every option still works, focus moves correctly with controller and keyboard, text is readable at 720p, and the menu loads no slower than now.
+
+Verify with captures at 720p and 1440p and a controller pass. Report what changed and anything unverified.
+```
+
+</details>
+
+<details>
+<summary><b>Giga cook</b>: <code>giga cook the login, people keep getting logged out randomly</code></summary>
+
+Run mode. Giga cook means build, attack the likeliest failures and fix them, so the edge cases are named before work starts.
+
+```text
+Giga cooking the random logouts: reproducing session expiry first, then fixing it and testing token refresh, several open tabs and sleep/wake. No auth provider or security setting changes without asking.
+```
+
+</details>
+
+<details>
+<summary><b>I overcooked</b>: <code>I overcooked, forget the leaderboard just make the lobby join codes work</code></summary>
+
+Run mode. Only the walked-back part is cancelled, along with the agent working on it.
+
+```text
+Dropping the leaderboard and stopping the agent working on it. Keeping lobby join codes and all other finished work.
+```
+
+</details>
 
 ## Before and after
 
@@ -218,19 +301,19 @@ An agent with no access to this conversation followed only the skill files on fi
 | Mega assumed a coding agent even for an image model | Generative briefs return only the model-ready prompt with an `Exclude:` line |
 | Domain vocabulary lived in the Mega guide, so Draft never saw it | Moved to a 237-token [vocabulary](../skills/reprompter/references/vocabulary.md) file that opens only when needed |
 
-A rerun of the dashboard and email prompts confirmed both fixes. Five prompts show behavior, not consistent quality, so compare results on your own tasks.
+A rerun of the dashboard and email prompts confirmed both fixes. A later swarm trial split a slow checkout and an expired-coupon bug between two parallel agents with separate files. It showed the lead needed to map files before assigning them, which is now part of the swarm rule. Five prompts show behavior, not consistent quality, so compare results on your own tasks.
 
 ## Token counts
 
-Prompt optimizers can spend more tokens than they save. Reprompter's always-loaded instructions are about the size of the smallest optimizer measured, and half to under a sixth the size of the larger ones. The other guides load only when a mode or a vague phrase needs them.
+Prompt optimizers can spend more tokens than they save. Reprompter's always-loaded instructions are a little larger than the smallest optimizer measured, which has no swarm shorthand. They are roughly half to a sixth the size of the other three. The other guides load only when a mode or a vague phrase needs them.
 
-<img src="../assets/reprompter-load.svg" alt="Tokens to load core instructions: Reprompter 702, ndpvt-web improver 685, severity1 improver 1,397, benbsmith promptimizer 2,601, Samuel-Shek optimizer 4,515." width="560">
+<img src="../assets/reprompter-load.svg" alt="Tokens to load core instructions: Reprompter 819, ndpvt-web improver 685, severity1 improver 1,397, benbsmith promptimizer 2,601, Samuel-Shek optimizer 4,515." width="560">
 
 | File | Loaded when | Tokens |
 | --- | --- | ---: |
-| [SKILL.md](../skills/reprompter/SKILL.md) | The skill is used | 702 |
+| [SKILL.md](../skills/reprompter/SKILL.md) | The skill is used | 819 |
 | [vocabulary.md](../skills/reprompter/references/vocabulary.md) | A vague phrase needs domain terms | 237 |
-| [expand.md](../skills/reprompter/references/expand.md) | Mega mode | 1,590 |
+| [expand.md](../skills/reprompter/references/expand.md) | Mega mode | 1,541 |
 | [review.md](../skills/reprompter/references/review.md) | Review mode | 431 |
 
 Other skills were measured from their main `SKILL.md` at these commits on 2026-12-22: [ndpvt-web/prompt-improver@9ad11d7](https://github.com/ndpvt-web/prompt-improver/tree/9ad11d7), [severity1/claude-code-prompt-improver@50aae18](https://github.com/severity1/claude-code-prompt-improver/tree/50aae18), [benbsmith/promptimizer@82c6253](https://github.com/benbsmith/promptimizer/tree/82c6253), [Samuel-Shek/prompt-optimizer-skill@6693d9f](https://github.com/Samuel-Shek/prompt-optimizer-skill/tree/6693d9f). Each can load more files. severity1's hook also evaluates every prompt. A smaller file doesn't mean better rewrites.

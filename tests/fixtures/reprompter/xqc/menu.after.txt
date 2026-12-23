@@ -1,0 +1,11 @@
+Redesign the main menu so it reads as a finished commercial game, not a prototype.
+
+Assumptions: keep the current menu options and their order; keyboard, mouse and controller all work.
+
+Direction: closer to a quiet title screen with one strong piece of key art and a short vertical menu, not a grid of buttons. One type family in two sizes. Controller focus is obvious. No glow, bevels or stock fantasy fonts.
+
+Scope: the main menu scene and its UI assets. Gameplay code is read-only.
+
+Done when every option still works, focus moves correctly with controller and keyboard, text is readable at 720p, and the menu loads no slower than now.
+
+Verify with captures at 720p and 1440p and a controller pass. Report what changed and anything unverified.

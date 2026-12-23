@@ -5,8 +5,8 @@
 
 <text x="30" y="68" font-family="Arial Black, Arial, sans-serif" font-size="61" letter-spacing="-1" font-weight="900" textLength="430" lengthAdjust="spacingAndGlyphs" stroke="#080808" stroke-width="1">Tokens to load</text>
 <text x="35" y="130" font-size="25" font-weight="bold">Reprompter</text>
-<path d="M420 121h520" stroke="#e9e9ee" stroke-width="25"/><path d="M420 121h80.9" stroke="#102aff" stroke-width="25"/>
-<text x="1044" y="130" font-size="30" text-anchor="end" font-weight="bold">702</text>
+<path d="M420 121h520" stroke="#e9e9ee" stroke-width="25"/><path d="M420 121h94.3" stroke="#102aff" stroke-width="25"/>
+<text x="1044" y="130" font-size="30" text-anchor="end" font-weight="bold">819</text>
 <text x="35" y="200" font-size="25" font-weight="bold">ndpvt-web improver</text>
 <path d="M420 191h520" stroke="#e9e9ee" stroke-width="25"/><path d="M420 191h78.9" stroke="#7d7f99" stroke-width="25"/>
 <text x="1044" y="200" font-size="30" text-anchor="end" font-weight="bold">685</text>

@@ -5,7 +5,7 @@ Use when the user asks for a big, creative or xQc-style prompt, or when work mov
 ## Read the rough prompt
 
 - Dictation and rants: drop retracted ideas, fix misheard words (Astrid can mean Astra, get can mean git), and keep the energy only where it signals priority.
-- Shorthand: **swarm** means split independent slices across agents with one owner per file, with the lead integrating and verifying. **Cook** means implement. **Giga cook** means implement, attack the likely failures, fix them and check the result in use. **I overcooked** cancels only the part walked back.
+- Apply the shorthand in SKILL.md. For a swarm, write one workstream per agent.
 - Find the one constraint that belongs to this project: who acts, under what pressure, on what device, with what material. Everything creative grows from it.
 
 ## Build the brief

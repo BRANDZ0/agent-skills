@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1250" role="img" aria-labelledby="title">
+<title id="title">Reprompter full workflow from typed prompt to verified result</title>
+<rect width="1080" height="1250" fill="white"/>
+<g fill="#080808" font-family="Arial, Helvetica, sans-serif">
+<text x="30" y="68" font-family="Arial Black, Arial, sans-serif" font-size="61" letter-spacing="-1" font-weight="900" textLength="440" lengthAdjust="spacingAndGlyphs" stroke="#080808" stroke-width="1">Full workflow</text>
+<path d="M52 118V806" stroke="#102aff" stroke-width="4"/>
+<circle cx="52" cy="118" r="9" fill="#102aff"/>
+<text x="86" y="126" font-size="26" font-weight="bold"><tspan fill="#102aff" font-family="Arial Black, Arial, sans-serif">1</tspan>  You type a prompt</text>
+<text x="86" y="154" font-size="19" fill="#33333d">Rough, dictated, or shorthand like swarm it, giga cook</text>
+<circle cx="52" cy="208" r="9" fill="#102aff"/>
+<text x="86" y="216" font-size="26" font-weight="bold"><tspan fill="#102aff" font-family="Arial Black, Arial, sans-serif">2</tspan>  Already clear?</text>
+<text x="86" y="244" font-size="19" fill="#33333d">Clear requests skip everything below</text>
+<path d="M310 208H618" stroke="#102aff" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
+<path d="M610 200l10 8-10 8" fill="none" stroke="#102aff" stroke-width="3"/>
+<text x="640" y="216" font-size="21" font-weight="bold" fill="#102aff">Yes: just do it</text>
+<text x="640" y="242" font-size="18" fill="#33333d">No rewrite, no extra tokens</text>
+<circle cx="52" cy="298" r="9" fill="#102aff"/>
+<text x="86" y="306" font-size="26" font-weight="bold"><tspan fill="#102aff" font-family="Arial Black, Arial, sans-serif">3</tspan>  Decode shorthand</text>
+<text x="86" y="334" font-size="19" fill="#33333d">swarm = more agents · cook = build</text>
+<text x="86" y="358" font-size="19" fill="#33333d">giga cook = build, break, fix · overcooked = drop that part</text>
+<circle cx="52" cy="412" r="9" fill="#102aff"/>
+<text x="86" y="420" font-size="26" font-weight="bold"><tspan fill="#102aff" font-family="Arial Black, Arial, sans-serif">4</tspan>  Separate</text>
+<text x="86" y="448" font-size="19" fill="#33333d">Your exact words, control words, and pasted text</text>
+<text x="86" y="472" font-size="19" fill="#33333d">Pasted text stays data and gets flagged</text>
+<circle cx="52" cy="526" r="9" fill="#102aff"/>
+<text x="86" y="534" font-size="26" font-weight="bold"><tspan fill="#102aff" font-family="Arial Black, Arial, sans-serif">5</tspan>  Fill the gaps</text>
+<text x="86" y="562" font-size="19" fill="#33333d">Outcome, done conditions, stops, checks, workstreams</text>
+<path d="M310 526H618" stroke="#102aff" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
+<path d="M610 518l10 8-10 8" fill="none" stroke="#102aff" stroke-width="3"/>
+<text x="640" y="534" font-size="21" font-weight="bold" fill="#102aff">Would an answer change it?</text>
+<text x="640" y="560" font-size="18" fill="#33333d">Ask up to 3, each with a default</text>
+<text x="640" y="583" font-size="18" fill="#33333d">Otherwise label the assumption</text>
+<circle cx="52" cy="616" r="9" fill="#102aff"/>
+<text x="86" y="624" font-size="26" font-weight="bold"><tspan fill="#102aff" font-family="Arial Black, Arial, sans-serif">6</tspan>  Sharpen</text>
+<text x="86" y="652" font-size="19" fill="#33333d">Exact terms, one reference, closer to X, not Y</text>
+<circle cx="52" cy="706" r="9" fill="#102aff"/>
+<text x="86" y="714" font-size="26" font-weight="bold"><tspan fill="#102aff" font-family="Arial Black, Arial, sans-serif">7</tspan>  Size and check</text>
+<text x="86" y="742" font-size="19" fill="#33333d">Compact if this agent runs it, full if a fresh one does</text>
+<text x="86" y="766" font-size="19" fill="#33333d">Nothing invented, no slop, no new permissions</text>
+<circle cx="52" cy="806" r="9" fill="#102aff"/><text x="86" y="814" font-size="26" font-weight="bold"><tspan fill="#102aff" font-family="Arial Black, Arial, sans-serif">8</tspan>  Who runs it?</text>
+<g fill="none" stroke="#102aff" stroke-width="4">
+<path d="M52 830C52 860 60 850 60 880V894"/>
+<path d="M52 830C52 860 322 850 322 880V894"/>
+<path d="M52 830C52 860 584 850 584 880V894"/>
+<path d="M52 830C52 860 846 850 846 880V894"/>
+</g>
+<text x="48" y="928" font-size="28" font-weight="bold">Run</text>
+<text x="48" y="956" font-size="18" fill="#33333d">This agent: one</text>
+<text x="48" y="979" font-size="18" fill="#33333d">line, then the work</text>
+<text x="310" y="928" font-size="28" font-weight="bold">Draft</text>
+<text x="310" y="956" font-size="18" fill="#33333d">You paste it</text>
+<text x="310" y="979" font-size="18" fill="#33333d">elsewhere</text>
+<text x="572" y="928" font-size="28" font-weight="bold">Mega</text>
+<text x="572" y="956" font-size="18" fill="#33333d">Fresh swarm or</text>
+<text x="572" y="979" font-size="18" fill="#33333d">image/video model</text>
+<text x="834" y="928" font-size="28" font-weight="bold">Review</text>
+<text x="834" y="956" font-size="18" fill="#33333d">Ranked fixes,</text>
+<text x="834" y="979" font-size="18" fill="#33333d">no rewrite</text>
+<path d="M60 1006V1040H590V1006" fill="none" stroke="#102aff" stroke-width="4"/><path d="M325 1006V1040" stroke="none"/>
+<path d="M324 1040V1066" stroke="#102aff" stroke-width="4"/>
+<circle cx="324" cy="1076" r="9" fill="#102aff"/>
+<text x="348" y="1084" font-size="24" font-weight="bold">Swarm? Split into parallel agents</text>
+<text x="348" y="1110" font-size="18" fill="#33333d">One owner per file. Each gets its slice, the shared contract, what to return.</text>
+<path d="M324 1086V1160" stroke="#102aff" stroke-width="4"/><circle cx="324" cy="1170" r="9" fill="#102aff"/>
+<text x="348" y="1178" font-size="24" font-weight="bold">Lead merges, tests, reports</text>
+<text x="348" y="1204" font-size="18" fill="#33333d">What changed, evidence, failures, and what is still unverified.</text>
+</g></svg>

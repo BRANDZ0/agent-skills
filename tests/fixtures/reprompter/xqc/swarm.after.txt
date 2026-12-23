@@ -1,0 +1,13 @@
+You see:
+Swarming 3 agents on the inventory dupe: reproduce, fix, and check old saves. Saves stay compatible.
+
+Agent A, reproduce (owns tests only):
+Write a failing test that drags one item between slots twice within a single frame and asserts the total item count is unchanged. Return the test and the exact sequence that duplicates the item.
+
+Agent B, fix (owns the inventory module; starts from A's test):
+Make each move atomic so removing and adding happen as one operation, and ignore a second drag while one is pending. Return the diff with A's test passing.
+
+Agent C, saves (owns save tests only, runs alongside A):
+Load saves made before the fix and confirm every item count matches. Return the results.
+
+Lead: merge and run all tests. Done when A's test passes, old saves load with the same counts, and a fast-drag session shows no duplicates. Report changes, test output and anything unverified.
