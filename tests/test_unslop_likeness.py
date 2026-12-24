@@ -27,7 +27,7 @@ class LikenessTests(unittest.TestCase):
         names = scope.requirements(plan)
         for action in ("face_front", "face_left", "face_right", "body_front", "body_left",
                        "body_right", "body_back", "record_height_and_age", "generate_sheet",
-                       "review_sheet_likeness"):
+                       "review_sheet_likeness", "verify_face_across_poses"):
             self.assertIn(action, names)
         for action in ("verify_meshy_connection", "blender_import", "verify_bind"):
             self.assertNotIn(action, names)

@@ -29,6 +29,15 @@ Use the available reference-image generation or editing tool to produce the actu
 3. **Review.** Compare every panel directly with the original photos. Mark synthesized or uncertain views in the review notes. Correct drift before modeling. Show the sheet to the user and honor requested revisions. Do not invent approval or force a second confirmation if the entire workflow is already authorized. For sheet-only work deliver the sheet and stop.
 4. **Handoff.** Keep separate clean full-body views for modeling and close-up references for Blender. Never submit the whole collage as a single body. Preserve a link between each view and its source. Follow the selected provider's input limits. After import verify sole-to-crown height in scene units, accounting for footwear and hair, and repeat the matching camera comparisons after rigging.
 
+## Same face in every pose
+
+Treat a consistent identity as a requirement for the whole sheet. Use the clearest supplied portrait as the primary reference, together with original angle-specific photos. Reuse these originals for every generation and edit. Never use a chain of generated faces as the only reference. If the original has no visible face, request one before claiming a verified likeness.
+
+- Check every visible face, including profiles, three-quarter views, tilted heads, expressions, action poses, reclining poses and small faces in full-body panels. Enlarge crops from the finished sheet and compare them side by side with the originals and each other. Preserve a genuine rear view without turning the head just to show a face.
+- Preserve eye shape and spacing, brow placement, nose bridge and tip, lip contour, cheekbones, jaw, chin, ears, hairline, apparent age and distinctive marks on the correct anatomical side. Allow natural perspective, expression and lighting changes. Never paste a frontal face onto a turned head.
+- For review_sheet_likeness record the overall sheet comparison. For verify_face_across_poses list each panel and the reference used. Add a distinct test in extra for each visible face with its comparison crop and result. Record hidden faces as such. If detail is too small or obscured to judge, request or generate a clearer view and keep the uncertain check pending.
+- One visibly different face fails the sheet. Preserve correct panels, repair the affected view using the original references and recheck the final assembled sheet. Do not mark it ready for 3D or send it for modeling while any visible face fails or remains unverified.
+
 ## Offer Meshy and help connect it
 
 If the recommendation was already given, proceed directly to setup. Otherwise explain the Meshy and Blender workflow above. Respect the user's chosen tool, privacy, budget and local-only constraints. Never promise an exact reconstruction from incomplete views.
