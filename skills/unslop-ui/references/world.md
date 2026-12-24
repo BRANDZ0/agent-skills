@@ -24,3 +24,5 @@ For storms share event IDs across flash, delayed thunder, optional captions and 
 Construct species-specific trunk taper, root flare, branch hierarchy, leaf clusters, age and damage. Vary silhouettes, scale and placement by slope, moisture and light. Anchor roots, keep paths clear and distribute understory in patches. Match leaf translucency, bark direction and seasonal response.
 
 Use shared wind with anchored roots, smaller trunk motion and increasing branch and tip response. Keep attachments coherent across detail levels. Distinguish solid trunk collision from passable foliage. Check canopy shadows, distant leaf coverage, billboard rotation and wind continuity. If trees can fall, resolve a single fall event, swap standing collision, sweep the moving trunk, settle debris and persist the stump. Test wildlife paths and cover after the change.
+
+Use [lighting](lighting.md) for time-of-day and local emitters, [surface state](surfaces.md) for glass and dirt, and [tools](tools.md) for lasting terrain edits. Recheck support and navigation after changes.

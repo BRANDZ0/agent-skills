@@ -1,6 +1,6 @@
 ---
 name: unslop-ui
-description: Design, build, or critique distinctive websites, apps, game HUDs, menus, 3D assets, and real-time scenes. Use for generic or AI-looking visuals, art direction, interaction polish, Blender-to-engine work, character rigs, physical reactions, movement, hand poses, vehicles, clothing, gear, game options, captions, facial animation, interactive props, power, weather, terrain, damage, wildlife, motion testing and AAA rendering reviews. Skip unrelated backend work.
+description: Design, build, or critique distinctive websites, apps, game HUDs, menus, 3D assets, and real-time scenes. Use for generic or AI-looking visuals, art direction, interaction polish, Blender-to-engine work, character rigs, physical reactions, movement, hand poses, vehicles, clothing, gear, game options, captions, facial animation, interactive props, power, weather, terrain, damage, game weapons, vehicle tuning, tools, wildlife, reptiles, lighting, glass, dirt, motion testing and AAA rendering reviews. Skip unrelated backend work.
 ---
 
 # Unslop UI
@@ -19,7 +19,7 @@ For a critique, return prioritized observations with evidence and concrete fixes
 - [Gameplay readiness](references/gameplay.md) for planning actions, binding events, and checking coverage.
 - [Character anatomy and hands](references/characters.md) for human proportions, rigging, deformation, grips and tool use.
 - [Locomotion and reactions](references/movement.md) for crouching, falls, impacts, physics and recovery.
-- [Vehicles and drivers](references/vehicles.md) for vehicle dynamics, seat transitions, steering and pedal contact.
+- [Vehicles and drivers](references/vehicles.md) for ground, marine, rail and flight dynamics, seat transitions, steering and pedal contact.
 - [Clothing and gear](references/wardrobe.md) for garment construction, materials, fit, equipment and cloth simulation.
 - [Scene realism and camera](references/realism.md) for first-person presence, physically plausible surfaces and render review.
 - [Settings and captions](references/settings.md) for graphics, audio, controls, accessibility, subtitles and saved preferences.
@@ -27,7 +27,12 @@ For a critique, return prioritized observations with evidence and concrete fixes
 - [Props and power](references/devices.md) for phone use, hand occupancy, charging, switches and outages.
 - [Weather, surfaces and trees](references/world.md) for water, traction, snow, heat, cold, vegetation and weather transitions.
 - [Damage and blood effects](references/damage.md) for fall impacts, health, injuries, visible hit feedback and cleanup.
-- [Wildlife and hunting simulation](references/wildlife.md) for animal anatomy, perception, tracking, habitat and persistent behavior.
+- [Wildlife and hunting simulation](references/wildlife.md) for species-specific anatomy, reptile motion, perception, tracking, habitat and persistent behavior.
+- [Game weapons](references/weapons.md) for equipment, attack timing, ammunition, attachments and interruption.
+- [Vehicle modifications](references/garage.md) for turbo response, ECU presets, vehicle upgrades and garage testing.
+- [Hand tools and terrain](references/tools.md) for shovels, gathering, construction, repair, wear and persistent terrain edits.
+- [Lighting and visibility](references/lighting.md) for sun, moon, flashlights, campfires, powered lights and exposure.
+- [Glass, soil and grime](references/surfaces.md) for transparent materials, fracture, dirt accumulation, mud and cleaning.
 - [Motion and system tests](references/verification.md) for automated checks for deformation, contact drift, gameplay regressions and missing evidence.
 - [Rendering and runtime](references/render.md) for lighting, materials, effects, performance, and memory.
 - [Evidence and review](references/review.md) for acceptance checks and the adversarial panel on AAA work.

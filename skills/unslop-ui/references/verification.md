@@ -33,3 +33,15 @@ Run `python3 path/to/check_trace.py trace.json` using [check_trace.py](../script
 | Change display mode, lose focus, timeout, restart with controller | Safe rollback, readable menus, no stuck focus or gameplay input leakage |
 
 For relevant features compare low and high display rates at fixed simulation step, low and high quality, different supported bodies, near and far cameras and server versus client. Repeat spawn, interaction and unload cycles. Inspect frame-time spikes, memory growth, duplicate events and orphaned constraints. Report untested combinations explicitly.
+
+## Equipment and world regressions
+
+Select only relevant groups from the action checker and use extra for individual variants. Capture baseline, interrupted action, completed action and reload with stable object IDs. For numeric traces log per-frame residuals against expected values, including explicit zero bounds for discrete invariants. Verify event order with the project test runner.
+
+| Replay | Failure to catch |
+| --- | --- |
+| Swap during reload, replay the same event and pick up the dropped item | Duplicated resource, detached hand or a late callback firing on the new item |
+| Install turbo, change ECU map, lift throttle, restore stock and reload | Stacked modifier, gauge ahead of simulation, mismatched payment or changed stock output |
+| Dig at a terrain seam and tip a partial load | Soil imbalance, stale collision or floating wildlife |
+| Aim a flashlight through a dirty window, break it and extinguish a nearby campfire | Invisible barrier, duplicated shards, stale light or lost grime on the surviving frame |
+| Track a reptile across a shaded rock into a newly dug hollow | Tail penetration, missing support or an impossible route after the edit |

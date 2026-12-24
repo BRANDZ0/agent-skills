@@ -114,6 +114,10 @@ For interactive assets use the [coverage format](../skills/unslop-ui/references/
 
 Use [motion and system tests](../skills/unslop-ui/references/verification.md) for the trace format and replay examples. Keep both Python scripts together. They inspect supplied evidence records and numeric measurements. The project provides the captures, test harness and measurements.
 
+**Garage and environment**
+
+> Compare a stock truck against a turbo and ECU upgrade on the same muddy route at dusk. Show the driver's hands and gauges, switch on the headlights, clear the windshield with the wipers and restore stock. Check actual simulation traces, visibility and saved state.
+
 ## What the agent loads
 
 | Guide | Evidence to request |
@@ -135,6 +139,11 @@ Use [motion and system tests](../skills/unslop-ui/references/verification.md) fo
 | [Weather, surfaces and trees](../skills/unslop-ui/references/world.md) | Water, traction, snow, heat, cold, vegetation and weather transitions |
 | [Damage and blood effects](../skills/unslop-ui/references/damage.md) | Fall impacts, health, injuries, visible hit feedback and cleanup |
 | [Wildlife and hunting simulation](../skills/unslop-ui/references/wildlife.md) | Animal anatomy, perception, tracking, habitat and persistent behavior |
+| [Game weapons](../skills/unslop-ui/references/weapons.md) | Equipment, attack timing, ammunition, attachments and interruption |
+| [Vehicle modifications](../skills/unslop-ui/references/garage.md) | Turbo response, ECU presets, vehicle upgrades and garage testing |
+| [Hand tools and terrain](../skills/unslop-ui/references/tools.md) | Shovels, gathering, construction, repair, wear and persistent terrain edits |
+| [Lighting and visibility](../skills/unslop-ui/references/lighting.md) | Sun, moon, flashlights, campfires, powered lights and exposure |
+| [Glass, soil and grime](../skills/unslop-ui/references/surfaces.md) | Transparent materials, fracture, dirt accumulation, mud and cleaning |
 | [Motion and system tests](../skills/unslop-ui/references/verification.md) | Automated checks for deformation, contact drift, gameplay regressions and missing evidence |
 | [Rendering and runtime](../skills/unslop-ui/references/render.md) | Matched captures, frame times, memory trends, quality tiers |
 | [Review](../skills/unslop-ui/references/review.md) | Per-reviewer findings, reproduction steps and unresolved risks |
@@ -201,3 +210,14 @@ These projects informed the original guidance. They are examples to study, witho
 - [Velocity-based fall damage](https://github.com/dotCSHARP/Fall-Damage-Based-on-Velocity) and [BloodFX](https://github.com/knowercoder/BloodFX) illustrate separate impact and presentation concerns.
 - [Unity Ecosystem Simulation](https://github.com/Callum-A/Unity-Ecosystem-Simulation) and [Deer Hunter](https://github.com/ValiQcode/deerhunter) illustrate needs, grazing and alert behavior.
 - [GUT](https://github.com/bitwes/Gut) is an example of engine-level automated testing. Use the project’s existing test runner.
+
+### Equipment, vehicle and material references
+
+The guides adapt design ideas into engine-independent checks. These examples have different scopes and licenses. No third-party source or assets are included.
+
+- [Godot FPS Weapon System](https://github.com/Jeh3no/Godot-simple-FPS-weapon-system) and [Godot Melee Weapons](https://github.com/GarbajYT/godot-melee-weapons) illustrate game action separation and contact mechanics.
+- [Vehicle Sim Core](https://github.com/zchalmers/vehicle-sim-core), [BeamNG Map Switch](https://github.com/MaximBaum07/BeamNGMapSwitchMod) and [Rigs of Rods](https://github.com/RigsOfRods/rigs-of-rods) informed drivetrain response, selectable ECU maps and vehicle families.
+- [Surface Nets Terrain](https://github.com/Gorsokk/godot-surface-nets-terrain) and [Voxel Tools](https://github.com/Zylann/godot_voxel) illustrate editable terrain.
+- [Animal Procedural Animation](https://github.com/argonautcode/animal-proc-anim) uses 2D chains for fish, snakes and lizards. [BirdFlock](https://github.com/black-square/BirdFlock) illustrates 3D flocking. Verify the destination rig independently.
+- [Sky3D](https://github.com/TokisanGames/Sky3D), [FlashLightUnity](https://github.com/GameDevBox/FlashLightUnity) and [Godot Campfire](https://github.com/jetpackgone/godot-campfire) illustrate day cycles, battery state and fire visuals.
+- [Breakable Glass Custom](https://github.com/Stand43/godot_breakable_glass_custom), [Window Fracture](https://github.com/florian-noirbent/WindowFracture) and [Car Wash](https://github.com/ayelfce/car-wash) illustrate fracture and localized cleaning.

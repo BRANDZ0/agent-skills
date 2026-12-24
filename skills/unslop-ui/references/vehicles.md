@@ -20,3 +20,22 @@ Provide approach, door handle, entry, seat, eye, left/right rim, shifter, pedal 
 Run vehicle physics at the project simulation step. Tune spring and damping from supported mass, desired sag and travel. Check tire grip under simultaneous braking and turning. Drive wheel visuals from simulated angular velocity including slip. Use distance divided by radius only for rolling without slip. Map steering input to road wheels and steering column using the vehicle’s ratio.
 
 Record straight acceleration, hard stop, tight turn, reverse, curb strike, uneven terrain and landing. Inspect suspension bottoming, tire penetration, chassis pitch, roll, steering return and wheel spin. Compare driver and exterior views frame by frame. Check hands against rim space, shoes against pedals and hips against seat during the same replay.
+
+## Select the actual vehicle model
+
+Use shared occupant, ownership, input, damage, camera and save logic. Select propulsion, contact, control and failure rules per vehicle. Transition explicitly between models for amphibious craft. See [garage upgrades](garage.md) and [lighting](lighting.md).
+
+| Vehicle | Prepare and test |
+| --- | --- |
+| Cars, vans, trucks, buses and off-road vehicles | Driven axles, steering geometry, load distribution, clearance, tire response and braking. Check empty versus loaded, doors, passengers and reverse. |
+| Bikes, motorcycles and ATVs | Use balance and lean for two wheels, individual support for four. Bind hands, saddle, pegs or pedals. Check low speed, cornering, stop and dismount. |
+| Tracked and construction vehicles | Model left and right drive, track-ground contact, pivot turns, hydraulic reach and changing center of mass. Verify a bucket transfers [material](tools.md) once. |
+| Trailers and articulated vehicles | Set coupling pivots, travel limits and connected brakes. Test reversing, tight turns, uncoupling, reconnect and saved attachment identity. |
+| Boats and submersibles | Sample hull support, flow, drag, thrust and rudder or jet response. Test docking, grounding, disabled propulsion and depth control where supported. |
+| Fixed-wing aircraft | Tie lift and drag to relative airflow and orientation. Check taxi, takeoff, stall response, bank, flare, landing gear contact and crosswind. |
+| Helicopters and drones | Couple thrust direction, spin response, stabilization and available power. Check hover drift, changing payload, rotor clearance and loss of power. |
+| Rail vehicles | Follow continuous track distance with bogie orientation, coupling slack and brake propagation. Test switches, curves, platform alignment and reversing. |
+| Sleds, snowmobiles and hover vehicles | Match runner, track or lift forces to support samples. Check changes in slope, missing support, lateral drift and recovery. |
+| Fictional and space vehicles | Declare gravity, inertia, drag, attitude controls, energy and docking constraints. Verify coasting, reference-frame changes and control handoff. |
+
+Test idle, occupied, moving, disabled, abandoned and restored states where applicable. Never assume a wheeled suspension or ground plane for another vehicle family.
