@@ -9,6 +9,7 @@ from check_actions import GROUPS, check, filled, unique_keys
 
 ROOT = Path(__file__).resolve().parents[1]
 OWNERS = {
+    "likeness": "reference_match meshy",
     "cutscenes": "cutscene scene_skip scene_choices scene_checkpoint scene_network",
     "weapons": "weapon melee ranged charged throwable mounted",
     "garage": "garage turbo ecu electric_drive",
@@ -23,19 +24,21 @@ OWNERS = {
     "world": "weather temperature water ice snow trees",
     "damage": "damage blood",
     "verification": "motion_review",
-    "movement": "movement impact",
-    "characters": "hands",
+    "movement": "movement impact jump ragdoll",
+    "characters": "hands skeleton",
     "wardrobe": "gear clothing",
 }
 # Guide names and suggested action groups. Combine profiles for hybrid projects.
 PROFILES = {
+    "sheet": ("likeness characters movement performance wardrobe assets gameplay verification realism lighting render",
+              "reference_match meshy skeleton hands face clothing movement impact jump ragdoll motion_review"),
     "cinematic": ("cutscenes gameplay play voice realism lighting render settings",
                   "cutscene scene_skip"),
     "game": ("play voice assets gameplay settings render verification", "settings"),
     "asset": ("assets realism lighting render verification", "lighting"),
     "ui": ("play voice verification", ""),
     "character": ("characters movement performance wardrobe assets gameplay verification",
-                  "movement hands clothing motion_review"),
+                  "movement hands skeleton clothing impact jump ragdoll motion_review"),
     "racing": ("vehicles surfaces lighting world gameplay", "driving lighting"),
     "survival": ("world tools wardrobe damage wildlife devices lighting gameplay",
                  "weather trees tool gear damage lighting"),

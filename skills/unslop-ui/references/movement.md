@@ -25,3 +25,17 @@ For a frontal blast test backward displacement and a back landing. For a rear hi
 On takeover cancel conflicting root motion, unlock feet, resolve held gear and switch collision authority without a frame of double movement. Avoid self-collision explosions between adjacent bodies. Suppress duplicate event IDs, handle a second distinct hit during recovery and prevent dead or incapacitated actors from standing automatically. In multiplayer let the authoritative simulation resolve outcomes and item drops. Reconcile proxies without replaying impulses.
 
 Replay each severity from four sides while standing, crouched and carrying. Include a wall, stairs, low ceiling and interrupted recovery. Compare fixed-step traces at different display rates. Check for tunneling, jitter, sliding, stuck inputs, repeated drops and teleports.
+
+## Feet, running and jumping
+
+Test heel strike, foot roll, toe-off, swing and recovery on each side where appropriate to gait. During a sprint include flight intervals without false ground locks. Match contact timing to actual travel speed. Verify shoe soles against stairs, slopes and moving supports.
+
+Prepare anticipation, push-off, airborne rise, apex, descent, landing compression and recovery. Drive airborne state from the controller’s actual support and velocity. Release foot IK at takeoff. Blend toward reachable support on descent and plant only at contact. Test a low ceiling, ledge fall without a jump, uneven landing, sprint jump, interrupted jump and a moving platform. Route landing severity through [damage](damage.md) once.
+
+## Ragdoll setup and recovery
+
+For articulated characters with physical falls, fit collision bodies to pelvis, torso, head and limb segments on the final scaled skeleton. Use simple shapes, align joint frames to anatomical pivots, limit swing and twist and check shoulder, elbow, hip and knee directions. Set mass distribution, damping and solver settings in the target engine. Filter adjacent overlaps while retaining world contacts. Keep fine finger and facial motion under pose control unless the project specifically simulates them.
+
+Capture animated pose and velocities at takeover. Disable competing root motion, capsule response and limb IK before dynamic simulation controls the same body. Test an impulse during sprint, jump and crouch, glancing contact at a wall, stairs and a second hit before settling. Check for explosive separation, tunneling, stretched limbs, neck flips, clothing failure and dropped props appearing twice.
+
+Require stable support and a settling window before selecting a face-up or face-down recovery. Sweep for capsule clearance, align root to pelvis, blend back through a matched pose and restore collision, input and camera once. Test blocked recovery and a permanently incapacitated state. Record target-engine evidence. A Blender preview or baked fall alone cannot verify runtime ragdolls.

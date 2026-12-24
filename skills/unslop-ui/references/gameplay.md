@@ -6,7 +6,7 @@ Start with the project’s controls, event definitions, animation graph, skeleto
 
 The agent interprets the prompt and project. The helper inventories every linked guide and action group, suggests a starting set and checks the completed record. Do this internally. Never ask the user to populate forms.
 
-1. For a complete game start with game. Add any combination of character, cinematic, racing, survival, combat, hunting, sim, adventure, strategy or puzzle. For narrower work start with asset, character, ui or custom. These are suggestions. Use custom for unfamiliar mechanics. Inspect the catalog even if a profile fits.
+1. For a complete game start with game. Add any combination of character, sheet, cinematic, racing, survival, combat, hunting, sim, adventure, strategy or puzzle. For narrower work start with asset, character, ui or custom. These are suggestions. Use custom for unfamiliar mechanics. Inspect the catalog even if a profile fits.
 2. With Python 3.9+, run the following from a writable project evidence location, substituting actual script paths. Use fresh file names to avoid overwriting prior results. The second command follows the plan review. The last follows implementation and evidence collection.
 
 ```sh
@@ -20,6 +20,8 @@ python3 path/to/scripts/game_scope.py check scope.json actions.json
 4. Add concrete acceptance cases to extra, including at least one unique project-specific name. Cover guide details, cross-system failures, assets and variants beyond generic groups. For a racing brief consider wet_corner_braking, night_gauge_contrast and restore_saved_setup where appropriate. For a static icon use silhouette_at_target_size. Record distinct cases when one test cannot demonstrate all variants.
 5. Scaffold only after the plan is resolved. Fill generated rows according to Coverage record below. For guide rows use event for the scenario, driver for what implements it, contact for the observable result, exit for recovery or final state and test for reproducible steps. Link implementation and real evidence under the record directory. Record pending items honestly. Recheck after changes by generating a separate scaffold, merging retained evidence and rerunning affected tests. Do not reduce scope to obtain a pass.
 6. Exit 0 checks reported coverage and file presence, 1 flags incomplete evidence and 2 indicates an invalid plan, record or installation. Inspect the actual work separately. If Python, writes or the full package are unavailable, apply the same inventory and evidence review manually to the extent possible and name any gaps. For critique, use the inventory to guide observations without generating project files.
+
+For a playable human from a supplied sheet, run `game_scope.py init sheet` with any relevant game profiles. Review the [likeness workflow](likeness.md). The meshy group proposes a setup and handoff path. A selected profile never authorizes external transfers or charges. If the user chooses local work, explicitly exclude the provider group and retain applicable likeness, rig and motion tests.
 
 ## Deliver the connection
 

@@ -130,6 +130,12 @@ Use [motion and system tests](../skills/unslop-ui/references/verification.md) fo
 
 The cinematic profile adds sequence and skip checks. Review choices, checkpoints and multiplayer separately. The [outcome checker](../skills/unslop-ui/scripts/check_cutscene.py) compares recorded runs against expected state and events.
 
+**Character from a sheet**
+
+> Use this turnaround for a playable character. Preserve the face and proportions. Help connect Meshy, refine the result in Blender and show the same character talking, gripping, running, jumping, falling and recovering.
+
+The sheet profile covers [setup and likeness checks](../skills/unslop-ui/references/likeness.md). The [Blender audit](../skills/unslop-ui/scripts/blender_rig_audit.py) tests mapped skeleton structure and skin binding. Meshy is optional. Installing this skill does not connect an account, upload images or spend credits.
+
 ## What the agent loads
 
 | Guide | Evidence to request |
@@ -141,6 +147,7 @@ The cinematic profile adds sequence and skip checks. Review choices, checkpoints
 | [Game interfaces and feel](../skills/unslop-ui/references/play.md) | Gameplay at peak pressure, input trace, safe areas and focus transitions |
 | [Original asset production](../skills/unslop-ui/references/assets.md) | Blockout, source file, material checks and round-trip import |
 | [Gameplay readiness](../skills/unslop-ui/references/gameplay.md) | Planning actions, binding events, and checking coverage |
+| [Character sheet and likeness](../skills/unslop-ui/references/likeness.md) | Reference views, Meshy MCP, Blender source, skeleton and runtime checks |
 | [Character anatomy and hands](../skills/unslop-ui/references/characters.md) | Human proportions, rigging, deformation, grips and tool use |
 | [Locomotion and reactions](../skills/unslop-ui/references/movement.md) | Crouching, falls, impacts, physics and recovery |
 | [Vehicles and drivers](../skills/unslop-ui/references/vehicles.md) | Vehicle dynamics, seat transitions, steering and pedal contact |
@@ -240,3 +247,8 @@ The guides adapt design ideas into engine-independent checks. These examples hav
 - [Godot Cutscenes](https://github.com/winston-yallow/godot-cutscenes) illustrates separate scene and gameplay pause behavior. [Dialogic](https://github.com/dialogic-godot/dialogic) and [ink](https://github.com/inkle/ink) informed dialogue and branch planning.
 - [Cinemachine](https://github.com/Unity-Technologies/com.unity.cinemachine), [CutsceneManager](https://github.com/RolandKaechele/CutsceneManager) and [CameraManager](https://github.com/RolandKaechele/CameraManager) illustrate shot control, skip events and camera restoration.
 - [Unreal Sequencer cinematics](https://github.com/quodsoler/unreal-engine-skills/tree/main/skills/ue-sequencer-cinematics) informed the actor binding and sequence playback guidance. Use project-compatible tools. No external packages are required by the skill.
+
+### Character sheet references
+
+- [Meshy remote MCP](https://docs.meshy.ai/en/api/remote-mcp) and [Codex MCP](https://developers.openai.com/codex/mcp/) cover connection, authentication and available tools.
+- [Image to 3D](https://docs.meshy.ai/en/webapp/image-to-3d), [auto rigging](https://docs.meshy.ai/en/webapp/guides/3d-model/rigging) and [Meshy to Blender cleanup](https://help.meshy.ai/en/articles/16100257-meshy-to-blender-cleanup-workflow) inform the import and refinement steps.

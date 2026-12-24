@@ -5,6 +5,11 @@ from pathlib import Path
 import sys
 
 GROUPS = {
+    "reference_match": "inspect_sheet compare_silhouette compare_face refine_geometry verify_export_likeness",
+    "meshy": "verify_meshy_connection confirm_transfer_scope track_model_task inspect_meshy_result blender_import",
+    "skeleton": "map_bones verify_bind verify_weights test_joint_limits reimport_rig",
+    "jump": "jump_windup takeoff air_pose land recover_landing",
+    "ragdoll": "fit_physics_bodies limit_joints handoff_velocity ragdoll_contact settle_ragdoll recover_control",
     "cutscene": "scene_trigger scene_bind scene_camera scene_sync scene_pause scene_interrupt scene_return",
     "scene_skip": "skip_entry skip_at_commit skip_exit compare_scene_outcomes",
     "scene_choices": "scene_choice_focus scene_branch_commit skip_to_choice",

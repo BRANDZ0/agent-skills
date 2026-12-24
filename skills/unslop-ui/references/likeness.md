@@ -1,0 +1,54 @@
+# Character sheet to playable character
+
+Trigger on a turnaround, model sheet, “1:1”, “one for one”, “same face” or a request to preserve a specific supplied design in 3D. For a 2D sheet alone preserve the requested format. For a playable humanoid use the sheet profile. If the user already supplied a good mesh, preserve it and start with comparison and cleanup.
+
+## Offer Meshy and help connect it
+
+Explain briefly: “I recommend Meshy for a first 3D pass from the supplied views. I can help connect it, then refine the face, body and rig in Blender. Exact likeness needs visual checks and corrections.” Respect the user's chosen tool, privacy, budget and local-only constraints. Never promise an exact reconstruction from incomplete views.
+
+1. Inspect the current host, configured MCP servers and available tools. Reuse a working connection. For supported clients use the [official remote MCP](https://docs.meshy.ai/en/api/remote-mcp) with OAuth. Check for an existing local server or name conflict before making changes. Preserve other settings. When authorized configure the user's actual host, not a temporary agent container. If unavailable provide just the relevant setup step.
+2. For Codex CLI, check `codex mcp list`. For a new connection run `codex mcp add meshy --url https://mcp.meshy.ai/mcp` then `codex mcp login meshy` if sign-in is still needed. For Claude Code run `claude mcp add -s user --transport http meshy https://mcp.meshy.ai/mcp` then select Authenticate under /mcp. For a compatible custom connector choose Streamable HTTP, the same URL and OAuth. Let the account owner complete sign-in. Never request secrets in chat or commit credentials.
+3. Refresh tools and verify the actual server with get_balance. Report connected only on success. Verify tool names and schemas at runtime. Confirm upload scope and spending authority before sending reference files or starting a billable job. Skip the service when declined. Continue any local work that remains possible.
+
+## Build a likeness reference
+
+Keep the source sheet unchanged. Separate consistent full-body views into individual images. Remove labels, borders, alternate outfits and neighboring figures from each crop. Keep the entire silhouette, same character, clothing, pose and comparable scale. Check left/right asymmetry, hairstyle, facial landmarks, body ratios, fabric panels and accessories. Reserve face crops for direct comparison. Record conflicting or hidden details as uncertain. Never invent a back view and label it supplied.
+
+Use image_to_3d for one view or multi_image_to_3d for two to four compatible views. With remote MCP use create_upload for authorized local images and the returned upload flow. Keep private links out of logs. Track the returned task ID with get_task. Check existing tasks before retrying a timeout. Save the source result locally from download_model when available and confirm the actual file opens. A link alone does not complete the handoff.
+
+Inspect unrigged geometry first. For a compatible humanoid use rig_model as an optional starting point and inspect the rigged result. Check task origin and supported model types. For web-app models use the supported web export or bridge. Preserve the original. Import GLB or FBX into a separate Blender collection or use the connected Meshy Blender plugin. Confirm scene, scale, forward axis, bone orientation, materials, textures and animation. Save an editable .blend revision before corrections.
+
+## Refine before accepting
+
+- Match cameras and pose to the supplied front, profile and rear references. Compare aligned silhouettes, eye spacing, brow, nose projection, lip contour, jaw, ears, hairline, shoulder width, hands and shoes. Inspect both neutral clay and textured views. Correct the largest mismatches in Blender. Do not use lighting or paint to conceal a wrong silhouette.
+- Resolve fused fingers, bridged limbs, duplicate shells, stray islands, inward normals and baked shadows. Retopologize for eyelids, mouth, shoulders, elbows, hips and knees before final binding. Reproject detail and fix seams. Preserve scars, asymmetry and identifying shapes across detail levels.
+- Compare likeness again after binding, expressions and engine reimport. Capture rest, blink, speech, grip, sprint and landing. Report deviations per view and unverified angles. Use the user's acceptance standard for identity. No script certifies a perfect face match.
+
+## Pose and export
+
+Fit pelvis, spine, clavicles, neck, head, arms, twist bones, wrists, finger chains, thighs, knees, ankles and toes to landmarks. Separate controller and deform skeletons. Preserve a valid existing bind where possible. Check IK pole directions, heel and toe pivots, elbow limits, thumb opposition, influence counts, weights and corrective shapes. Test [hand contact](characters.md), individual curls, pinch and release. Add eyeball aims, lids, blinks, brows, jaw, lip seals, cheek shapes and tongue controls where visible. Fix upper teeth to the skull and lower teeth to the jaw. Review [facial motion](performance.md) during running and speech.
+
+Use [movement and ragdoll tests](movement.md) for the full locomotion and recovery sequence. Bake only required animation channels. Export the target skeleton, mesh, materials, clips, morphs and socket definitions. Reimport in a clean scene, compare rest and moving views, then configure and test runtime physics in the destination engine. Deliver editable source, export, reference comparison, mapping, test evidence and outstanding gaps within scope.
+
+## Optional Blender audit
+
+For vertex-group skinned humanoids run the [structural audit](../scripts/blender_rig_audit.py) against a working copy. Build rig.json with actual names. Example values below are placeholders for bone names. Include all expected deform roles. Add finger and toe mappings to bones and test their ancestry with extra_chains. Use shape_keys only for controls implemented as shapes.
+
+```json
+{
+  "armature": "Rig",
+  "meshes": ["Body"],
+  "bones": {
+    "pelvis":"Hips", "spine":"Spine", "head":"Head",
+    "upper_arm.L":"Arm.L", "forearm.L":"Forearm.L", "hand.L":"Hand.L",
+    "upper_arm.R":"Arm.R", "forearm.R":"Forearm.R", "hand.R":"Hand.R",
+    "thigh.L":"Thigh.L", "shin.L":"Shin.L", "foot.L":"Foot.L",
+    "thigh.R":"Thigh.R", "shin.R":"Shin.R", "foot.R":"Foot.R",
+    "index1.L":"Index1.L", "index2.L":"Index2.L"
+  },
+  "extra_chains": [["hand.L","index1.L","index2.L"]],
+  "shape_keys": {"Body":["Blink.L","Blink.R","JawOpen"]}
+}
+```
+
+Run `blender --background --disable-autoexec character.blend --python-exit-code 1 --python path/to/scripts/blender_rig_audit.py -- rig.json`. Inspect structural_errors and exit status. It checks declared bones, ancestry, enabled binding, nonzero deform coverage and named shapes. Check rig-specific exceptions, actual deformation quality, likeness and physics separately.

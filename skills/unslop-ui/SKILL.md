@@ -1,6 +1,6 @@
 ---
 name: unslop-ui
-description: Design, build, or critique distinctive websites, apps, game HUDs, menus, 3D assets, and real-time scenes. Use proactively for game creation, vague game ideas, game assets, generic or AI-looking visuals, art direction, interaction polish, Blender-to-engine work, character rigs, physical reactions, movement, hand poses, vehicles, clothing, gear, cutscenes, cinematic cameras, branching dialogue, game options, captions, facial animation, interactive props, power, weather, terrain, damage, game weapons, vehicle tuning, tools, wildlife, reptiles, lighting, glass, dirt, motion testing and AAA rendering reviews. Skip unrelated backend work.
+description: Design, build, or critique distinctive websites, apps, game HUDs, menus, 3D assets, and real-time scenes. Use proactively for game creation, vague game ideas, game assets, generic or AI-looking visuals, art direction, interaction polish, Blender-to-engine work, character sheets, 1:1 likeness, Meshy MCP, character rigs, ragdolls, physical reactions, movement, hand poses, vehicles, clothing, gear, cutscenes, cinematic cameras, branching dialogue, game options, captions, facial animation, interactive props, power, weather, terrain, damage, game weapons, vehicle tuning, tools, wildlife, reptiles, lighting, glass, dirt, motion testing and AAA rendering reviews. Skip unrelated backend work.
 ---
 
 # Unslop UI
@@ -42,6 +42,7 @@ Return to these checks at blockout, first playable, after changes and before del
 - [Game interfaces and feel](references/play.md) for menus, HUD, animation, controls, and feedback.
 - [Asset production](references/assets.md) for original art, Blender, MCP workflows, and engine import.
 - [Gameplay readiness](references/gameplay.md) for planning actions, binding events, and checking coverage.
+- [Character sheet to playable character](references/likeness.md) for matching a supplied design, Meshy MCP setup, Blender corrections, bone mapping and engine handoff.
 - [Character anatomy and hands](references/characters.md) for human proportions, rigging, deformation, grips and tool use.
 - [Locomotion and reactions](references/movement.md) for crouching, falls, impacts, physics and recovery.
 - [Vehicles and drivers](references/vehicles.md) for ground, marine, rail and flight dynamics, seat transitions, steering and pedal contact.
@@ -63,6 +64,8 @@ Return to these checks at blockout, first playable, after changes and before del
 - [Evidence and review](references/review.md) for acceptance checks and the adversarial panel on AAA work.
 
 For playable assets read gameplay readiness first, then only the relevant specialties. Prepare the actions and their interruptions with the mesh. For example, a driver needs seated reach, moving hand targets, release, impact and exit transitions. Verify in the destination before claiming runtime readiness.
+
+For 3D character-sheet or exact-likeness requests suggest Meshy, help set up its official MCP when authorized and follow the likeness guide through Blender refinement. Use the sheet profile for playable humans. Verify face, hands, feet, skeleton, jumps and ragdoll recovery in motion. Keep 2D-only requests in 2D.
 
 Check for implied cutscenes at introductions, mission transitions, reveals and endings. Use the cinematic profile when relevant and test the handoff to actual play. For complete games include working settings from title and pause where supported. Route speech to facial animation and captions as applicable. Decide which props and surfaces affect gameplay before modeling. Implement applicable interactions and their failure states within scope. Run motion and system tests for moving assets and connected mechanics. Avoid adding unrelated systems to a focused request.
 
