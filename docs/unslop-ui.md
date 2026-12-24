@@ -130,6 +130,10 @@ Use [motion and system tests](../skills/unslop-ui/references/verification.md) fo
 
 The cinematic profile adds sequence and skip checks. Review choices, checkpoints and multiplayer separately. The [outcome checker](../skills/unslop-ui/scripts/check_cutscene.py) compares recorded runs against expected state and events.
 
+**From photos to a character sheet**
+
+The agent asks only for missing views. Supply close-ups facing front, left and right, full-body views facing front, left, right and back, plus height with units and the intended age. A [consistent sheet](../skills/unslop-ui/references/likeness.md#collect-the-missing-views) helps preserve facial features, body proportions and asymmetry across angles. The turnaround profile ends with a reviewed 2D sheet. The sheet profile continues into 3D when requested.
+
 **Character from a sheet**
 
 > Use this turnaround for a playable character. Preserve the face and proportions. Help connect Meshy, refine the result in Blender and show the same character talking, gripping, running, jumping, falling and recovering.

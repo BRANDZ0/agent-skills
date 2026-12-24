@@ -2,9 +2,36 @@
 
 Trigger on a turnaround, model sheet, “1:1”, “one for one”, “same face” or a request to preserve a specific supplied design in 3D. For a 2D sheet alone preserve the requested format. For a playable humanoid use the sheet profile. If the user already supplied a good mesh, preserve it and start with comparison and cleanup.
 
+## Collect the missing views
+
+Inspect the user's supplied photos, details and existing sheets first. For a new likeness sheet use the turnaround profile for sheet-only work or sheet for a playable model. Adapt the following message to request only missing material. If a usable sheet already exists, check it and proceed without requesting photos again. Skip person-specific intake for unrelated designs.
+
+> To get as close as possible to a 1:1 likeness, send clear photos of the same person in even lighting.
+>
+> - A close-up facing the camera, plus close-ups facing left and right. Three-quarter angles help too.
+> - A full-body front view from head to toe.
+> - Two full-body side views, one facing left and one facing right.
+> - A full-body back view from head to toe.
+> - Height with units and age, or the age you want the character to appear.
+>
+> Keep the outfit and hairstyle consistent if possible. Use a relaxed pose with arms slightly away from the body and shoes visible. I’ll use these to make a character sheet so we can compare the face, proportions and silhouette from every angle.
+
+For 3D work add: “I recommend Meshy for the first 3D model, then Blender to correct the likeness and build the rig. The sheet helps keep the same person recognizable as the model turns and moves. An exact match still needs visual review.”
+
+If details are unavailable, proceed with what the user has when feasible. Record unknowns instead of estimating age or height from photos. For conflicting looks use the user's designated reference. Distinguish a mirrored selfie from a true opposite profile. Keep source photos and personal details private. Do not include identifying details in filenames, public artifacts or service inputs unnecessarily.
+
+## Generate and inspect the sheet
+
+Use the available reference-image generation or editing tool to produce the actual sheet. Keep originals unchanged. Use one identity reference throughout, including when correcting a single panel. If visual generation is unavailable, supply a precise panel brief and mark generation pending. Never report a prompt as a finished sheet.
+
+1. **Face row.** Show a large straight-on portrait and close portraits facing image-left and image-right. Add three-quarter views where helpful. Match expression, hairline, ears, eyelids, nose, jaw and distinctive asymmetries. Avoid beautification, age drift and unintended mirroring.
+2. **Body row.** Arrange full-length front, facing image-left, back and facing image-right views. Use consistent neutral lighting, plain background, relaxed A-pose, level camera, minimal perspective and aligned ground and crown guides. Keep hands, hair and shoes inside each panel. Preserve build, clothing, accessories and footwear. Use supplied height as a scale target and age as appearance context. Keep private notes separate from clean model inputs.
+3. **Review.** Compare every panel directly with the original photos. Mark synthesized or uncertain views in the review notes. Correct drift before modeling. Show the sheet to the user and honor requested revisions. Do not invent approval or force a second confirmation if the entire workflow is already authorized. For sheet-only work deliver the sheet and stop.
+4. **Handoff.** Keep separate clean full-body views for modeling and close-up references for Blender. Never submit the whole collage as a single body. Preserve a link between each view and its source. Follow the selected provider's input limits. After import verify sole-to-crown height in scene units, accounting for footwear and hair, and repeat the matching camera comparisons after rigging.
+
 ## Offer Meshy and help connect it
 
-Explain briefly: “I recommend Meshy for a first 3D pass from the supplied views. I can help connect it, then refine the face, body and rig in Blender. Exact likeness needs visual checks and corrections.” Respect the user's chosen tool, privacy, budget and local-only constraints. Never promise an exact reconstruction from incomplete views.
+If the recommendation was already given, proceed directly to setup. Otherwise explain the Meshy and Blender workflow above. Respect the user's chosen tool, privacy, budget and local-only constraints. Never promise an exact reconstruction from incomplete views.
 
 1. Inspect the current host, configured MCP servers and available tools. Reuse a working connection. For supported clients use the [official remote MCP](https://docs.meshy.ai/en/api/remote-mcp) with OAuth. Check for an existing local server or name conflict before making changes. Preserve other settings. When authorized configure the user's actual host, not a temporary agent container. If unavailable provide just the relevant setup step.
 2. For Codex CLI, check `codex mcp list`. For a new connection run `codex mcp add meshy --url https://mcp.meshy.ai/mcp` then `codex mcp login meshy` if sign-in is still needed. For Claude Code run `claude mcp add -s user --transport http meshy https://mcp.meshy.ai/mcp` then select Authenticate under /mcp. For a compatible custom connector choose Streamable HTTP, the same URL and OAuth. Let the account owner complete sign-in. Never request secrets in chat or commit credentials.

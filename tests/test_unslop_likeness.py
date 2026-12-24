@@ -13,6 +13,25 @@ class LikenessTests(unittest.TestCase):
         for name in ("reference_match", "meshy", "skeleton", "hands", "face", "motion_review"):
             self.assertEqual(plan["groups"][name], "use")
 
+    def test_photos_to_sheet(self):
+        for profile in ("turnaround", "sheet"):
+            plan = scope.template([profile])
+            self.assertEqual(plan["groups"]["sheet_intake"], "use")
+            self.assertEqual(plan["groups"]["turnaround"], "use")
+        plan = scope.template(["turnaround"])
+        plan.update(brief="2D reference", assumptions="No model", extra=["match_outfit"])
+        for key in ("guides", "groups"):
+            for name, choice in plan[key].items():
+                if not choice:
+                    plan[key][name] = "skip: outside sheet-only fixture"
+        names = scope.requirements(plan)
+        for action in ("face_front", "face_left", "face_right", "body_front", "body_left",
+                       "body_right", "body_back", "record_height_and_age", "generate_sheet",
+                       "review_sheet_likeness"):
+            self.assertIn(action, names)
+        for action in ("verify_meshy_connection", "blender_import", "verify_bind"):
+            self.assertNotIn(action, names)
+
     def test_character(self):
         plan = scope.template(["character"])
         self.assertEqual(plan["groups"]["meshy"], "")

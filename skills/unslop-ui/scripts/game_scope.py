@@ -9,7 +9,7 @@ from check_actions import GROUPS, check, filled, unique_keys
 
 ROOT = Path(__file__).resolve().parents[1]
 OWNERS = {
-    "likeness": "reference_match meshy",
+    "likeness": "sheet_intake turnaround reference_match meshy",
     "cutscenes": "cutscene scene_skip scene_choices scene_checkpoint scene_network",
     "weapons": "weapon melee ranged charged throwable mounted",
     "garage": "garage turbo ecu electric_drive",
@@ -30,8 +30,9 @@ OWNERS = {
 }
 # Guide names and suggested action groups. Combine profiles for hybrid projects.
 PROFILES = {
+    "turnaround": ("likeness assets characters", "sheet_intake turnaround"),
     "sheet": ("likeness characters movement performance wardrobe assets gameplay verification realism lighting render",
-              "reference_match meshy skeleton hands face clothing movement impact jump ragdoll motion_review"),
+              "sheet_intake turnaround reference_match meshy skeleton hands face clothing movement impact jump ragdoll motion_review"),
     "cinematic": ("cutscenes gameplay play voice realism lighting render settings",
                   "cutscene scene_skip"),
     "game": ("play voice assets gameplay settings render verification", "settings"),
