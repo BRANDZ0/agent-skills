@@ -1,6 +1,6 @@
 ---
 name: unslop-ui
-description: Design, build, or critique distinctive websites, apps, game HUDs, menus, 3D assets, and real-time scenes. Use for generic or AI-looking visuals, art direction, interaction polish, Blender-to-engine work, and AAA rendering reviews. Skip unrelated backend work.
+description: Design, build, or critique distinctive websites, apps, game HUDs, menus, 3D assets, and real-time scenes. Use for generic or AI-looking visuals, art direction, interaction polish, Blender-to-engine work, character rigs, physical reactions, movement, hand poses, vehicles, clothing, gear, and AAA rendering reviews. Skip unrelated backend work.
 ---
 
 # Unslop UI
@@ -16,8 +16,16 @@ For a critique, return prioritized observations with evidence and concrete fixes
 - [Web and app design](references/web.md) for composition, copy, components, states, and responsive behavior.
 - [Game interfaces and feel](references/play.md) for menus, HUD, animation, controls, and feedback.
 - [Asset production](references/assets.md) for original art, Blender, MCP workflows, and engine import.
+- [Gameplay readiness](references/gameplay.md) for planning actions, binding events, and checking coverage.
+- [Character anatomy and hands](references/characters.md) for human proportions, rigging, deformation, grips and tool use.
+- [Locomotion and reactions](references/movement.md) for crouching, falls, impacts, physics and recovery.
+- [Vehicles and drivers](references/vehicles.md) for vehicle dynamics, seat transitions, steering and pedal contact.
+- [Clothing and gear](references/wardrobe.md) for garment construction, materials, fit, equipment and cloth simulation.
+- [Scene realism and camera](references/realism.md) for first-person presence, physically plausible surfaces and render review.
 - [Rendering and runtime](references/render.md) for lighting, materials, effects, performance, and memory.
 - [Evidence and review](references/review.md) for acceptance checks and the adversarial panel on AAA work.
+
+For playable assets read gameplay readiness first, then only the relevant specialties. Prepare the actions and their interruptions with the mesh. For example, a driver needs seated reach, moving hand targets, release, impact and exit transitions. Verify in the destination before claiming runtime readiness.
 
 ## Develop a direction
 

@@ -1,0 +1,27 @@
+# Grounded motion and physical reactions
+
+## Movement set
+
+Prepare idle and weight shifts, start, walk, run, brake, pivot, reverse, strafe, crouch down, low movement and rise. Include jumps, landing, prone, crawl, vault and climbing where supported. Cover entry, loop, exit and interrupted transitions. Synchronize stride phase to travel speed. Select root motion or controller displacement per state and avoid applying both.
+
+Plant the foot in support-local space until toe-off. Adjust pelvis and leg reach to stairs and slopes. Release a lock when contact breaks. Test uneven ground, moving platforms, ledges, sudden reversal and landing under load. Coordinate crouch capsule, pelvis, eyes and gear clearance. Keep the base grounded and sweep standing space before rising. Stay low if blocked.
+
+## Example impact response
+
+Consume the project’s resolved impact event. Read its unique ID, time, hit point, direction, strength, affected bone, support and current action. Respect shielding and damage decisions already made by gameplay. If only a blast origin is supplied, derive the outward direction from origin to body with a safe fallback at zero distance. Transform to the character’s facing for pose selection. Tune thresholds against the rig’s mass and recorded examples.
+
+| Situation | Prepare | Runtime response |
+| --- | --- | --- |
+| Warning with time to react | Duck, tuck chin, shield head, bend trunk, low hold | Check space and occupied hands. Blend from current stance. No anticipation before a surprise hit. |
+| Light hit | Directional flinch, recoil and settle | Layer on affected region while preserving planted feet and valid grips. |
+| Balance lost | Brace, backstep, side step, knee drop | Shift weight toward a reachable support. Fall if a step is blocked or insufficient. |
+| Heavy hit | Forward, backward and side falls, protective arms, physical bodies and limits | Release incompatible targets. Transfer pose and velocity, then apply the resolved impulse once at contact if not already applied. |
+| Settled | Face-up and face-down recovery, roll, kneel and rise | Check gameplay permission, support, headroom and swept capsule. Align to pelvis, blend to the matching clip, then restore control. |
+
+For a frontal blast test backward displacement and a back landing. For a rear hit test a forward catch. Never force the same fall regardless of obstacles or impulse. Use constrained seated reactions while belted. For airborne characters retain momentum and defer foot locks. For unsupported ragdolls use collision-aware directional clips.
+
+## State ownership
+
+On takeover cancel conflicting root motion, unlock feet, resolve held gear and switch collision authority without a frame of double movement. Avoid self-collision explosions between adjacent bodies. Suppress duplicate event IDs, handle a second distinct hit during recovery and prevent dead or incapacitated actors from standing automatically. In multiplayer let the authoritative simulation resolve outcomes and item drops. Reconcile proxies without replaying impulses.
+
+Replay each severity from four sides while standing, crouched and carrying. Include a wall, stairs, low ceiling and interrupted recovery. Compare fixed-step traces at different display rates. Check for tunneling, jitter, sliding, stuck inputs, repeated drops and teleports.

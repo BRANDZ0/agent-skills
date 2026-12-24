@@ -102,6 +102,12 @@ These are example decisions. Each project gets its own direction.
 
 > Use Unslop UI to audit the entire racing scene from coastal sunset through the tunnel into the night city. Preserve lap timing and controls. Compare the same drive before and after on target hardware. Profile frame times and retained memory across repeated transitions. Run independent adversarial reviews and iterate until each applicable score reaches 9/10. Show any unmet gates.
 
+**Playable character and gear**
+
+> Build a courier with a fitted jacket, gloves and a removable pack. Show the character dropping a crate when knocked backward, recovering under a low roof, then entering a truck and steering through full lock. Verify contacts and cancellations. Identify anything you could only preview in Blender.
+
+For interactive assets use the [coverage format](../skills/unslop-ui/references/gameplay.md) and [optional Python checker](../skills/unslop-ui/scripts/check_actions.py). It checks declared action records and local files. Review the animation and runtime results independently.
+
 ## What the agent loads
 
 | Guide | Evidence to request |
@@ -111,6 +117,12 @@ These are example decisions. Each project gets its own direction.
 | [Web and apps](../skills/unslop-ui/references/web.md) | Actual content, responsive captures, keyboard path, error recovery |
 | [Game interfaces and feel](../skills/unslop-ui/references/play.md) | Gameplay at peak pressure, input trace, safe areas and focus transitions |
 | [Original asset production](../skills/unslop-ui/references/assets.md) | Blockout, source file, material checks and round-trip import |
+| [Gameplay readiness](../skills/unslop-ui/references/gameplay.md) | Planning actions, binding events, and checking coverage |
+| [Character anatomy and hands](../skills/unslop-ui/references/characters.md) | Human proportions, rigging, deformation, grips and tool use |
+| [Locomotion and reactions](../skills/unslop-ui/references/movement.md) | Crouching, falls, impacts, physics and recovery |
+| [Vehicles and drivers](../skills/unslop-ui/references/vehicles.md) | Vehicle dynamics, seat transitions, steering and pedal contact |
+| [Clothing and gear](../skills/unslop-ui/references/wardrobe.md) | Garment construction, materials, fit, equipment and cloth simulation |
+| [Scene realism and camera](../skills/unslop-ui/references/realism.md) | First-person presence, physically plausible surfaces and render review |
 | [Rendering and runtime](../skills/unslop-ui/references/render.md) | Matched captures, frame times, memory trends, quality tiers |
 | [Review](../skills/unslop-ui/references/review.md) | Per-reviewer findings, reproduction steps and unresolved risks |
 
@@ -152,3 +164,14 @@ The following references informed the workflow. Their code, art, and paid compon
 - [Game Studio Skills](https://github.com/bindaksu/gamedev-skills), [Claude Code Game Studios](https://github.com/Donchitos/Claude-Code-Game-Studios), [Claude Game Skills](https://github.com/Xyloforge/claude-game-skills), [Awesome GameDev Agent Skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills), and [AI Game Dev UE5](https://github.com/Kizura-v/AI-Game-Dev-UE5) informed the split between playable prototypes, specialty guidance, and independent review.
 - [Blender Game Skills](https://github.com/majidmanzarpour/blender-game-skills), [Blender Agent Skills](https://github.com/lobinni/blender-agent-skills), and [Scenario Blender skills](https://github.com/scenario-labs/skills/tree/main/skills/dcc/blender) informed the staged asset workflow. Verify export details against the [Blender manual](https://docs.blender.org/manual/en/latest/addons/import_export/scene_gltf2.html).
 - For runtime investigations, consult [Unreal Memory Insights](https://dev.epicgames.com/documentation/en-us/unreal-engine/memory-insights-in-unreal-engine), [Unity Memory Profiler](https://docs.unity3d.com/Packages/com.unity.memoryprofiler@latest), and [Roblox performance diagnostics](https://create.roblox.com/docs/performance-optimization/identify) for the target version.
+
+### Character and simulation references
+
+These are design references. No third-party assets, packages or runtime code are bundled. Review licensing separately before adopting any code, models or motion data.
+
+- [Backyard POV](https://github.com/RezAIT00/agent-demos/tree/main/prompts/backyard-pov) informed the continuous route and lighting review. Its final framing excluded hands, so visible grip tests are separate.
+- [Blender Skills](https://github.com/EL4CTEO/blender-skills), [MPFB](https://github.com/makehumancommunity/mpfb2) and [Handhold](https://github.com/Ozbrett/handhold) informed deformation, human proportions and grasp checks. Pinch poses need their own tests.
+- [Open Game Skills](https://github.com/jammyfu/open-game-skills), [ALS Refactored](https://github.com/Sixze/ALS-Refactored) and [Motion Matching](https://github.com/orangeduck/Motion-Matching) informed movement ownership, foot contact and transitions.
+- [Godot Active Ragdoll](https://github.com/DanilKhmyrov/godot-active-ragdoll) and [Unity Active Ragdolls](https://github.com/rmguney/active-ragdolls) informed directional hits, lost balance and recovery.
+- [Jolt vehicle samples](https://github.com/jrouwe/JoltPhysics/tree/master/Samples/Tests/Vehicle), [Rigacar](https://github.com/digicreatures/rigacar) and [Echoes of Anarchy](https://github.com/SualpDnc/Echoes-of-Anarchy) informed handling, wheel animation and moving hand targets.
+- [GarmentCode](https://github.com/maria-korosteleva/GarmentCode), [Avatar Cloth Fit](https://github.com/Peppxrr/avatar-cloth-fit) and [Equipment System](https://github.com/eranboi/Equipment-System) informed panel construction, fit, weight transfer and socket ownership.
