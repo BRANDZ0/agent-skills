@@ -2,6 +2,25 @@
 
 Start with the project’s controls, event definitions, animation graph, skeleton, equipment slots and existing tests. List every supported action and interruption before detailing the mesh. For a new playable human, cover everyday movement, physical reactions and item handling by default. Include driving, outfits and other abilities when applicable. Record exclusions and missing decisions. A display bust or static prop needs only its actual uses.
 
+## Automatic scope
+
+The agent interprets the prompt and project. The helper inventories every linked guide and action group, suggests a starting set and checks the completed record. Do this internally. Never ask the user to populate forms.
+
+1. For a complete game start with game. Add any combination of character, racing, survival, combat, hunting, sim, adventure, strategy or puzzle. For narrower work start with asset, character, ui or custom. These are suggestions. Use custom for unfamiliar mechanics. Inspect the catalog even if a profile fits.
+2. With Python 3.9+, run the following from a writable project evidence location, substituting actual script paths. Use fresh file names to avoid overwriting prior results. The second command follows the plan review. The last follows implementation and evidence collection.
+
+```sh
+python3 path/to/scripts/game_scope.py init game racing > scope.json
+python3 path/to/scripts/game_scope.py list
+python3 path/to/scripts/game_scope.py scaffold scope.json > actions.json
+python3 path/to/scripts/game_scope.py check scope.json actions.json
+```
+
+3. Fill brief and assumptions. For every guide choose "use" or "skip: specific project reason". Keep direction, verification and review. Use the list command to see which groups belong to each guide. Read each used guide and check its sections against each relevant asset family. For every group under a used guide choose use or give a skip reason. A blank group under an excluded guide inherits that reason. Clear or reconcile conflicting presets. For a partially relevant group use omit_actions with individual reasons, for example {"crouch_move": "This game locks translation while crouched"}. Never exclude a requested feature because it is unfinished.
+4. Add concrete acceptance cases to extra, including at least one unique project-specific name. Cover guide details, cross-system failures, assets and variants beyond generic groups. For a racing brief consider wet_corner_braking, night_gauge_contrast and restore_saved_setup where appropriate. For a static icon use silhouette_at_target_size. Record distinct cases when one test cannot demonstrate all variants.
+5. Scaffold only after the plan is resolved. Fill generated rows according to Coverage record below. For guide rows use event for the scenario, driver for what implements it, contact for the observable result, exit for recovery or final state and test for reproducible steps. Link implementation and real evidence under the record directory. Record pending items honestly. Recheck after changes by generating a separate scaffold, merging retained evidence and rerunning affected tests. Do not reduce scope to obtain a pass.
+6. Exit 0 checks reported coverage and file presence, 1 flags incomplete evidence and 2 indicates an invalid plan, record or installation. Inspect the actual work separately. If Python, writes or the full package are unavailable, apply the same inventory and evidence review manually to the extent possible and name any gaps. For critique, use the inventory to guide observations without generating project files.
+
 ## Deliver the connection
 
 For each action map input or event → eligibility → state change → clip or procedural solver → timed contacts and collision → exit or cancellation → observable test. Assign one owner for each transform, collision shape and gameplay effect per phase. Use project units, coordinate spaces and clock. Include sockets, constraints, clips, blend rules, event names, collision profiles and fallback poses with the asset. Use shared animation sets and parameterized grip profiles where compatible.
@@ -14,7 +33,7 @@ A gloved driver carrying a pack approaches with a crate. Stow or release it befo
 
 ## Coverage record
 
-Use [the checker](../scripts/check_actions.py) with Python 3.9+ when available. Run it with --list for built-in groups. Create a JSON file beside the project evidence. Select groups by scope and add project-specific actions in extra. Expand the example to one row per required action. Use real relative file paths and replace the illustrative names.
+For a focused standalone record use [the checker](../scripts/check_actions.py) with Python 3.9+ when available. Run it with --list for built-in groups. Create a JSON file beside the project evidence. Select groups by scope and add project-specific actions in extra. Expand the example to one row per required action. Use real relative file paths and replace the illustrative names.
 
 ```json
 {
@@ -37,4 +56,4 @@ Use [the checker](../scripts/check_actions.py) with Python 3.9+ when available. 
 
 Run `python3 path/to/check_actions.py path/to/actions.json`. Exit 0 means the declared records and referenced nonempty files are present with reported passes. Exit 1 means incomplete or failed coverage. Exit 2 means invalid input. Compare the declared scope with the brief independently. Inspect captures, traces or tests yourself. The checker cannot evaluate anatomy, play clips, verify claims or discover omitted mechanics. Record pending or fail honestly even when that prevents a clean report.
 
-For connected features choose relevant groups from --list. Use extra for narrower or additional cases. For a non-contact action record the observable state or service affected under contact. Include actual implementation or configuration files under assets. Pair records with [motion and system tests](verification.md).
+For a generated record keep its groups and extra as scaffolded. Change scope in the plan first. For a standalone record choose relevant groups from --list. Use extra for narrower or additional cases. For a non-contact action record the observable state or service affected under contact. Include actual implementation or configuration files under assets. Pair records with [motion and system tests](verification.md).

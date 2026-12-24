@@ -6,6 +6,12 @@ A good test for generic design is to swap the product name. Would the page still
 
 Unslop UI turns those questions into an implementation and review process for agents that support SKILL.md. It works with the project's existing stack. It includes no engine, asset pack, hosted service, or required plugin.
 
+## Automatic coverage for short prompts
+
+With Unslop UI active, a prompt like “make a rainy night racing game” starts a review of the whole guide catalog. The agent infers the camera, controls and target from the project, checks assumptions and follows dependencies such as wet braking, headlight visibility, legible instruments and settings. Visible drivers bring in hand, clothing and movement checks. A request for a car icon stays focused on the icon.
+
+The [planning workflow](../skills/unslop-ui/references/gameplay.md#automatic-scope) combines game profiles with explicit decisions about every guide and action group. The [scope checker](../skills/unslop-ui/scripts/game_scope.py) generates a checklist and compares completed evidence against it. The agent handles these steps. No detailed user checklist is needed. The scripts check records and files. Actual quality depends on implementation, inspection and target testing.
+
 ## Install
 
 [Update options](updating.md) | [Follow this skill in an Atom reader](https://github.com/BRANDZ0/agent-skills/commits/main/skills/unslop-ui.atom)
@@ -34,7 +40,7 @@ Copy this prompt into your agent. For a single chat, replace the first line with
 Install this skill for the current project and use it for design work.
 https://github.com/BRANDZ0/agent-skills/tree/main/skills/unslop-ui
 
-Read SKILL.md. If installing, include the references.
+Read SKILL.md. If installing, include the references and scripts. For game work apply automatic coverage even with short prompts.
 Tell me whether it is active or needs a new session.
 ```
 
@@ -42,7 +48,7 @@ Tell me whether it is active or needs a new session.
 
 1. [Download the ZIP](https://github.com/BRANDZ0/agent-skills/archive/refs/heads/main.zip) and extract it.
 2. Open [skills/unslop-ui/](../skills/unslop-ui/). Import that folder into your agent or copy it into the project's skills directory.
-3. Check that the folder contains `SKILL.md` directly. Start a fresh session and ask your agent to use the skill by name.
+3. Check that the folder contains `SKILL.md` directly alongside `references/` and `scripts/`. Start a fresh session and ask your agent to use the skill by name.
 
 | Project | Example destination |
 | --- | --- |

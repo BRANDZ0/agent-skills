@@ -45,3 +45,7 @@ Select only relevant groups from the action checker and use extra for individual
 | Dig at a terrain seam and tip a partial load | Soil imbalance, stale collision or floating wildlife |
 | Aim a flashlight through a dirty window, break it and extinguish a nearby campfire | Invisible barrier, duplicated shards, stale light or lost grime on the surviving frame |
 | Track a reptile across a shaded rock into a newly dug hollow | Tail penetration, missing support or an impossible route after the edit |
+
+## Completeness review
+
+Before approval, run the [scope check](gameplay.md#automatic-scope) on the final revision. Re-read exclusions against the actual scenes and controls. Look for implied dependencies missing from the prompt, untested variants and silent placeholders. Trace each applicable guide to working output and inspect evidence from the target camera. Reopen the plan if a discovered action, item state or failure path is absent. Distinguish measured passes, failed checks, unverified work and intentionally excluded features.

@@ -1,15 +1,39 @@
 ---
 name: unslop-ui
-description: Design, build, or critique distinctive websites, apps, game HUDs, menus, 3D assets, and real-time scenes. Use for generic or AI-looking visuals, art direction, interaction polish, Blender-to-engine work, character rigs, physical reactions, movement, hand poses, vehicles, clothing, gear, game options, captions, facial animation, interactive props, power, weather, terrain, damage, game weapons, vehicle tuning, tools, wildlife, reptiles, lighting, glass, dirt, motion testing and AAA rendering reviews. Skip unrelated backend work.
+description: Design, build, or critique distinctive websites, apps, game HUDs, menus, 3D assets, and real-time scenes. Use proactively for game creation, vague game ideas, game assets, generic or AI-looking visuals, art direction, interaction polish, Blender-to-engine work, character rigs, physical reactions, movement, hand poses, vehicles, clothing, gear, game options, captions, facial animation, interactive props, power, weather, terrain, damage, game weapons, vehicle tuning, tools, wildlife, reptiles, lighting, glass, dirt, motion testing and AAA rendering reviews. Skip unrelated backend work.
 ---
 
 # Unslop UI
+
+For games, aim for original, polished assets, convincing motion, coherent graphics and mechanics that respond reliably to player actions. Apply this standard on every pass, including rough prompts, follow-ups, revisions and imported assets. Match the intended style and hardware. A stylized game deserves the same care as a realistic one.
 
 Treat a design as generic when its choices could survive swapping in an unrelated product, world, or task. Find what the user needs to recognize, decide, or do. Make that visible before adding polish.
 
 ## Choose the work
 
-For a critique, return prioritized observations with evidence and concrete fixes. For a build or redesign, implement and verify the change. Preserve existing behavior, user content, brand rules, accessibility, and gameplay contracts. Use only relevant guides.
+For a critique, return prioritized observations with evidence and concrete fixes. For a build or redesign, implement and verify the change. Preserve existing behavior, user content, brand rules, accessibility, and gameplay contracts. For web or app work use relevant guides directly. For games follow the process below.
+
+## Automatic game coverage
+
+Whenever this skill is active for a game, game UI, scene or asset, run this process without waiting for a feature list. A short prompt gets the same quality checks as a detailed brief. Respect explicit exclusions, existing art direction and the requested deliverable. Keep critique and research read-only.
+
+1. **Infer the brief.** Inspect the project, input map, existing assets, engine, camera, style, gameplay loop, device limits and target audience. Infer missing details from what the player actually sees and does. For a blank project choose coherent, reversible defaults and state material assumptions. Ask only when an unresolved choice would materially change the work.
+2. **Account for the whole catalog.** Scan every guide below and the full action list. For builds and edits follow [the planning workflow](references/gameplay.md#automatic-scope) and use [game_scope.py](scripts/game_scope.py) when possible. Combine profiles and review every unselected item. Read every applicable guide in full. Use its original guidance directly. No third-party installation or repeated research is required. Preserve a specific reason for exclusions. A missing tool or failed test means pending, never out of scope.
+3. **Follow dependencies.** List visible asset families and player verbs. For each identify the working parts, contact, controller, feedback, interruption, persistence and test. Follow interactions until no new relevant guide remains. A gloved driver implies clothing, hands, vehicle controls, contact and motion review. A puzzle board may need none of those. Include project-specific mechanics absent from the catalog. Never force an unrelated system into a small task.
+4. **Build and verify.** Turn the brief into implemented work. Inspect silhouettes, proportions, material response, animation and usability from the real camera. Stress interactions together. Repair the first failing cause, replay and repeat across all requested variants. Reconcile the plan after discovery and before delivery. Never claim full coverage based on a preset, a sample asset or a passing script alone.
+5. **Close the loop.** Compare the original request, current project, exclusions, evidence and outstanding checks. Report what works, what was inferred and what still needs verification. Keep detailed checklists with project evidence and the user summary brief.
+
+## Quality checks on every game pass
+
+Return to these checks at blockout, first playable, after changes and before delivery. Keep a running plan and reopen affected dependencies on follow-ups. Reuse verified work only when its inputs and context are unchanged.
+
+- **Art and assets:** identify what belongs uniquely to this world. Inspect every requested family at intended distance and closest supported view. Check silhouette, scale, construction, material variation, seams, bevels, contact shadows and wear. Replace unapproved placeholders, generic repeated shapes and arbitrary decoration. Check exported assets in their destination.
+- **Characters and motion:** inspect rest, extremes and transitions from multiple angles. Watch normal speed and scrub contacts. Reject broken anatomy, collapsed joints, sliding feet, floating props, disconnected fingers, clipping or sudden pose changes. Check clothing, gear, facial motion and animals where visible.
+- **Physics and mechanics:** play each core action end to end. Check input, timing, weight, momentum, collision, feedback, state changes and recovery. Exercise misses, interruptions, repeated use and boundary cases. Compare outcomes at different supported frame rates. Verify visual and simulation state agree.
+- **Graphics and performance:** compare matched gameplay captures under representative light and motion. Inspect exposure, shadows, reflections, readability, aliasing, detail transitions and effects. Measure frame times and memory on available target hardware. Preserve mechanics when reducing rendering cost.
+- **Finish:** rank defects by player impact. Correct causes and replay the same test, nearby states and affected variants. Do not call unresolved visual defects, placeholder interactions or untested runtime behavior production-ready. If inspection is unavailable, deliver feasible work with explicit gaps.
+
+## Guide catalog
 
 - [Art direction](references/direction.md) for an open design brief, generic layout, imagery, typography, data displays or copy. Start with the user's decision and compare structures before styling.
 - [Voice and copy](references/voice.md) when writing or revising user-facing text, including actions, recovery messages and dialogue. Match claims to real behavior and keep the author's voice.

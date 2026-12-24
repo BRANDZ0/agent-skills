@@ -1,0 +1,186 @@
+"""Plan a game or asset review, then validate the evidence with check_actions."""
+import argparse
+import json
+from pathlib import Path
+import re
+import sys
+
+from check_actions import GROUPS, check, filled, unique_keys
+
+ROOT = Path(__file__).resolve().parents[1]
+OWNERS = {
+    "weapons": "weapon melee ranged charged throwable mounted",
+    "garage": "garage turbo ecu electric_drive",
+    "vehicles": "driving rider tracked trailer watercraft fixed_wing rotor rail",
+    "tools": "tool shovel repair harvest",
+    "lighting": "lighting sun flashlight campfire",
+    "surfaces": "glass fracture dirt",
+    "wildlife": "wildlife tracking reptile snake bird_flight aquatic amphibian_jump multilegged",
+    "settings": "settings display captions",
+    "performance": "face",
+    "devices": "phone power",
+    "world": "weather temperature water ice snow trees",
+    "damage": "damage blood",
+    "verification": "motion_review",
+    "movement": "movement impact",
+    "characters": "hands",
+    "wardrobe": "gear clothing",
+}
+# Guide names and suggested action groups. Combine profiles for hybrid projects.
+PROFILES = {
+    "game": ("play voice assets gameplay settings render verification", "settings"),
+    "asset": ("assets realism lighting render verification", "lighting"),
+    "ui": ("play voice verification", ""),
+    "character": ("characters movement performance wardrobe assets gameplay verification",
+                  "movement hands clothing motion_review"),
+    "racing": ("vehicles surfaces lighting world gameplay", "driving lighting"),
+    "survival": ("world tools wardrobe damage wildlife devices lighting gameplay",
+                 "weather trees tool gear damage lighting"),
+    "combat": ("weapons damage movement gameplay", "weapon damage impact"),
+    "hunting": ("wildlife world lighting gameplay", "wildlife tracking trees lighting"),
+    "sim": ("devices world gameplay verification", ""),
+    "adventure": ("world gameplay movement lighting", "movement lighting"),
+    "strategy": ("play voice gameplay verification", ""),
+    "puzzle": ("play voice verification", ""),
+    "custom": ("", ""),
+}
+BASE = {"direction", "review", "verification"}
+
+
+def catalog():
+    linked = set(re.findall(r"\(references/([\w-]+)\.md\)", (ROOT / "SKILL.md").read_text(encoding="utf-8")))
+    guides = {p.stem for p in (ROOT / "references").glob("*.md")}
+    if linked != guides or not BASE.union(OWNERS) <= guides:
+        raise ValueError("missing or unlinked skill guides: " + str((linked ^ guides) | (BASE.union(OWNERS) - guides)))
+    groups = [g for names in OWNERS.values() for g in names.split()]
+    if set(groups) != set(GROUPS) or len(groups) != len(GROUPS):
+        raise ValueError("update OWNERS for every new or duplicated action group")
+    return sorted(guides)
+
+
+def template(profiles):
+    guides = catalog()
+    use, groups = BASE.copy(), set()
+    for name in profiles:
+        a, b = PROFILES[name]
+        use.update(a.split())
+        groups.update(b.split())
+    if not use <= set(guides) or not groups <= set(GROUPS):
+        raise ValueError("unknown profile entry")
+    return {
+        "profiles": profiles, "brief": "", "assumptions": "",
+        "guides": {g: "use" if g in use else "" for g in guides},
+        "groups": {k: "use" if k in groups else "" for k in GROUPS},
+        "omit_actions": {}, "extra": [],
+    }
+
+
+def decision(value, label):
+    if value == "use":
+        return True
+    if isinstance(value, str) and value.startswith("skip:") and filled(value[5:]):
+        return False
+    raise ValueError(f"{label}: choose use or skip: specific reason")
+
+
+def requirements(plan):
+    if not isinstance(plan, dict):
+        raise ValueError("expected a plan object")
+    profiles = plan.get("profiles")
+    if not isinstance(profiles, list) or not profiles or not all(
+        isinstance(n, str) and n in PROFILES for n in profiles
+    ):
+        raise ValueError("missing or unknown profiles")
+    expected = template(profiles)
+    if set(plan) != set(expected):
+        raise ValueError("plan fields changed, reconcile against a fresh template")
+    for key in ("brief", "assumptions"):
+        if not filled(plan[key]):
+            raise ValueError(f"describe {key}")
+    for key in ("guides", "groups"):
+        if not isinstance(plan[key], dict) or set(plan[key]) != set(expected[key]):
+            raise ValueError(f"{key} list changed, reconcile against a fresh template")
+    use = {g for g, v in plan["guides"].items() if decision(v, g)}
+    if not BASE <= use or use == BASE:
+        raise ValueError("include direction, review, verification and a relevant production guide")
+    required = {"guide_" + g for g in use}
+    actions = set()
+    omitted = plan["omit_actions"]
+    if not isinstance(omitted, dict) or not all(map(filled, omitted.values())):
+        raise ValueError("give each omitted action a reason")
+    for owner, names in OWNERS.items():
+        for name in names.split():
+            choice = plan["groups"][name]
+            if owner not in use and choice == "":
+                continue  # The guide's stated exclusion applies to all its groups.
+            if decision(choice, name):
+                if owner not in use:
+                    raise ValueError(f"{name} needs guide {owner}")
+                group = set(GROUPS[name].split())
+                if group <= omitted.keys():
+                    raise ValueError(f"explicitly skip empty group {name}")
+                actions.update(group)
+    if not omitted.keys() <= actions:
+        raise ValueError("omit_actions must reference selected actions")
+    extra = plan["extra"]
+    if not isinstance(extra, list) or not all(map(filled, extra)) or not extra:
+        raise ValueError("include at least one project-specific acceptance test in extra")
+    if len(set(extra)) != len(extra) or set(extra) & (required | actions):
+        raise ValueError("use distinct project-specific test names")
+    return sorted(required | (actions - omitted.keys()) | set(extra))
+
+
+def scaffold(names):
+    return {"groups": [], "extra": names, "actions": {
+        name: dict(event="", driver="", contact="", exit="", test="",
+                   assets=[], evidence=[], status="pending") for name in names
+    }}
+
+
+def verify(plan, record, root):
+    names = requirements(plan)
+    if not isinstance(record, dict) or record.get("extra") != names or record.get("groups") != []:
+        raise ValueError("record differs from the plan, merge against a fresh scaffold")
+    return check(record, root)
+
+
+def read(path):
+    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_keys)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("list")
+    init = commands.add_parser("init")
+    init.add_argument("profiles", nargs="+", choices=sorted(PROFILES))
+    for command in ("scaffold", "check"):
+        sub = commands.add_parser(command)
+        sub.add_argument("plan", type=Path)
+        if command == "check":
+            sub.add_argument("record", type=Path)
+    try:
+        args = parser.parse_args()
+        if args.command == "list":
+            for guide in catalog():
+                print(guide, "->", OWNERS.get(guide, "guide review only"))
+                for group in OWNERS.get(guide, "").split():
+                    print("  ", group, "->", GROUPS[group])
+        elif args.command == "init":
+            print(json.dumps(template(args.profiles), indent=2))
+        elif args.command == "scaffold":
+            print(json.dumps(scaffold(requirements(read(args.plan))), indent=2))
+        else:
+            errors = verify(read(args.plan), read(args.record), args.record.resolve().parent)
+            if errors:
+                print(*errors, sep="\n", file=sys.stderr)
+                return 1
+            print("Declared coverage complete. Inspect evidence and exclusions before approval.")
+        return 0
+    except (ValueError, OSError, RuntimeError) as error:
+        print(error, file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())
