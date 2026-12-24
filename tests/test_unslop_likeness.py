@@ -13,6 +13,11 @@ class LikenessTests(unittest.TestCase):
         for name in ("reference_match", "meshy", "skeleton", "hands", "face", "motion_review"):
             self.assertEqual(plan["groups"][name], "use")
 
+    def test_meshy_permission_and_transfer_are_distinct(self):
+        actions = scope.GROUPS["meshy"].split()
+        self.assertLess(actions.index("record_owner_permission"), actions.index("confirm_transfer_scope"))
+        self.assertLess(actions.index("confirm_transfer_scope"), actions.index("track_model_task"))
+
     def test_photos_to_sheet(self):
         for profile in ("turnaround", "sheet"):
             plan = scope.template([profile])
@@ -48,5 +53,6 @@ class LikenessTests(unittest.TestCase):
                     plan[key][name] = "skip: outside fixture"
         names = scope.requirements(plan)
         self.assertNotIn("verify_meshy_connection", names)
+        self.assertNotIn("record_owner_permission", names)
         for name in ("compare_face", "verify_bind", "takeoff", "recover_control"):
             self.assertIn(name, names)

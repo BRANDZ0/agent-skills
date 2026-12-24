@@ -8,7 +8,7 @@ GROUPS = {
     "sheet_intake": "review_supplied_views record_height_and_age resolve_missing_views",
     "turnaround": "face_front face_left face_right body_front body_left body_right body_back generate_sheet review_sheet_likeness verify_face_across_poses",
     "reference_match": "inspect_sheet compare_silhouette compare_face refine_geometry verify_export_likeness",
-    "meshy": "verify_meshy_connection confirm_transfer_scope track_model_task inspect_meshy_result blender_import",
+    "meshy": "record_owner_permission verify_meshy_connection confirm_transfer_scope track_model_task inspect_meshy_result blender_import",
     "skeleton": "map_bones verify_bind verify_weights test_joint_limits reimport_rig",
     "jump": "jump_windup takeoff air_pose land recover_landing",
     "ragdoll": "fit_physics_bodies limit_joints handoff_velocity ragdoll_contact settle_ragdoll recover_control",

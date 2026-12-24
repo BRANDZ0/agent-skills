@@ -38,6 +38,15 @@ Treat a consistent identity as a requirement for the whole sheet. Use the cleare
 - For review_sheet_likeness record the overall sheet comparison. For verify_face_across_poses list each panel and the reference used. Add a distinct test in extra for each visible face with its comparison crop and result. Record hidden faces as such. If detail is too small or obscured to judge, request or generate a clearer view and keep the uncertain check pending.
 - One visibly different face fails the sheet. Preserve correct panels, repair the affected view using the original references and recheck the final assembled sheet. Do not mark it ready for 3D or send it for modeling while any visible face fails or remains unverified.
 
+## Direct-owner permission
+
+Before sending a sheet to Meshy, check the conversation and private project notes for the user's statement of permission. Accept a single confirmation covering all sheets in the stated project or collection. For example, when the user confirms broad permission, record “The user confirms direct-owner permission to use all character sheets in this project for any generated work, including 3D models, textures, Blender edits, rigs and animations.”
+
+- Carry the stated scope with each covered sheet, crop, revision and generated asset. Reuse it across batches and follow-ups without asking again. Record the source of the statement and any limits privately. The example itself grants no permission to other projects or users.
+- If coverage is unclear or contradicted, ask only about the affected material before transferring it. Respect any later restriction or withdrawal. Do not claim independent verification or assume a separate person's likeness consent.
+- For record_owner_permission use a private scope note linked to the covered sheet IDs. Keep names, private documents and photos out of public logs. If a provider requests context, accurately relay only what the user confirmed. Follow provider requirements and respect refusals.
+- Check that the user authorized the Meshy transfer and any charges separately from ownership. Reuse existing authorization when it covers the action. Publication or sharing outside the requested workflow requires its own authorization.
+
 ## Offer Meshy and help connect it
 
 If the recommendation was already given, proceed directly to setup. Otherwise explain the Meshy and Blender workflow above. Respect the user's chosen tool, privacy, budget and local-only constraints. Never promise an exact reconstruction from incomplete views.
