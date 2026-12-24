@@ -108,6 +108,12 @@ These are example decisions. Each project gets its own direction.
 
 For interactive assets use the [coverage format](../skills/unslop-ui/references/gameplay.md) and [optional Python checker](../skills/unslop-ui/scripts/check_actions.py). It checks declared action records and local files. Review the animation and runtime results independently.
 
+**Connected gameplay**
+
+> Have a character answer a phone while walking across snow. Show lip motion, gloved thumb contact and captions. Interrupt the call on a slip, verify one drop, then repeat with effects reduced and dialogue muted. Confirm the settings survive restart.
+
+Use [motion and system tests](../skills/unslop-ui/references/verification.md) for the trace format and replay examples. Keep both Python scripts together. They inspect supplied evidence records and numeric measurements. The project provides the captures, test harness and measurements.
+
 ## What the agent loads
 
 | Guide | Evidence to request |
@@ -123,6 +129,13 @@ For interactive assets use the [coverage format](../skills/unslop-ui/references/
 | [Vehicles and drivers](../skills/unslop-ui/references/vehicles.md) | Vehicle dynamics, seat transitions, steering and pedal contact |
 | [Clothing and gear](../skills/unslop-ui/references/wardrobe.md) | Garment construction, materials, fit, equipment and cloth simulation |
 | [Scene realism and camera](../skills/unslop-ui/references/realism.md) | First-person presence, physically plausible surfaces and render review |
+| [Settings and captions](../skills/unslop-ui/references/settings.md) | Graphics, audio, controls, accessibility, subtitles and saved preferences |
+| [Facial animation and close-ups](../skills/unslop-ui/references/performance.md) | Speech, teeth, eyes, nails and deformation in motion |
+| [Props and power](../skills/unslop-ui/references/devices.md) | Phone use, hand occupancy, charging, switches and outages |
+| [Weather, surfaces and trees](../skills/unslop-ui/references/world.md) | Water, traction, snow, heat, cold, vegetation and weather transitions |
+| [Damage and blood effects](../skills/unslop-ui/references/damage.md) | Fall impacts, health, injuries, visible hit feedback and cleanup |
+| [Wildlife and hunting simulation](../skills/unslop-ui/references/wildlife.md) | Animal anatomy, perception, tracking, habitat and persistent behavior |
+| [Motion and system tests](../skills/unslop-ui/references/verification.md) | Automated checks for deformation, contact drift, gameplay regressions and missing evidence |
 | [Rendering and runtime](../skills/unslop-ui/references/render.md) | Matched captures, frame times, memory trends, quality tiers |
 | [Review](../skills/unslop-ui/references/review.md) | Per-reviewer findings, reproduction steps and unresolved risks |
 
@@ -175,3 +188,16 @@ These are design references. No third-party assets, packages or runtime code are
 - [Godot Active Ragdoll](https://github.com/DanilKhmyrov/godot-active-ragdoll) and [Unity Active Ragdolls](https://github.com/rmguney/active-ragdolls) informed directional hits, lost balance and recovery.
 - [Jolt vehicle samples](https://github.com/jrouwe/JoltPhysics/tree/master/Samples/Tests/Vehicle), [Rigacar](https://github.com/digicreatures/rigacar) and [Echoes of Anarchy](https://github.com/SualpDnc/Echoes-of-Anarchy) informed handling, wheel animation and moving hand targets.
 - [GarmentCode](https://github.com/maria-korosteleva/GarmentCode), [Avatar Cloth Fit](https://github.com/Peppxrr/avatar-cloth-fit) and [Equipment System](https://github.com/eranboi/Equipment-System) informed panel construction, fit, weight transfer and socket ownership.
+
+### Options, world simulation and testing references
+
+These projects informed the original guidance. They are examples to study, without installation requirements or bundled source, models or recordings.
+
+- [Modular Settings Menu](https://github.com/MarkVelez/godot-modular-settings-menu) and [Godot Settings Menu](https://github.com/DanChunn/godot-settings-menu) illustrate saved preferences, display modes and audio controls.
+- [Subtitles Importer](https://github.com/Rubonnek/subtitles-importer) and [Rhubarb Lip Sync NG](https://github.com/Premik/blender_rhubarb_lipsync_ng) illustrate timed text and mouth cues for animation.
+- [Interaction Kit 3D](https://github.com/sempitern0/interaction-kit-3d) and [Technic](https://github.com/minetest-mods/technic) provide examples of object interactions and power networks.
+- [Crest](https://github.com/wave-harmonic/crest), [Snow Displacement](https://github.com/Flynsarmy/gd-snow-project), [Dynamic Weather](https://github.com/IBM-Team-43/Weather-system-HDRP) and [Tough As Nails](https://github.com/Glitchfiend/ToughAsNails) illustrate water, tracks, weather and temperature mechanics.
+- [Cosmo Tree Gen](https://github.com/FrogCosmonaut/cosmo_tree_gen) illustrates wind, collisions and tree detail levels.
+- [Velocity-based fall damage](https://github.com/dotCSHARP/Fall-Damage-Based-on-Velocity) and [BloodFX](https://github.com/knowercoder/BloodFX) illustrate separate impact and presentation concerns.
+- [Unity Ecosystem Simulation](https://github.com/Callum-A/Unity-Ecosystem-Simulation) and [Deer Hunter](https://github.com/ValiQcode/deerhunter) illustrate needs, grazing and alert behavior.
+- [GUT](https://github.com/bitwes/Gut) is an example of engine-level automated testing. Use the project’s existing test runner.

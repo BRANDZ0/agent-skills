@@ -23,3 +23,5 @@ If delegation is unavailable, run separate self-review passes and identify them 
 Record build or revision, device and viewport, exact reproduction path, before and after observation, measured result, remaining uncertainty, and reviewer verdict. For subjective comparisons, vary presentation order and ask what action a viewer would take before explaining the intended effect.
 
 For playable assets compare the [action record](gameplay.md) with the original brief. Check the actual trigger, worst contact frame, interruption and recovery in the same build. Report missing, untested and failed actions separately. A complete record alone does not prove visual or physical quality.
+
+For animated assets and linked systems follow [motion and system tests](verification.md). Separate measured violations, visible defects and unknowns. Include the first failing frame or event and the replay after correction.

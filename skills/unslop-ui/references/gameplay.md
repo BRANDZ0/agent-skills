@@ -36,3 +36,5 @@ Use [the checker](../scripts/check_actions.py) with Python 3.9+ when available. 
 ```
 
 Run `python3 path/to/check_actions.py path/to/actions.json`. Exit 0 means the declared records and referenced nonempty files are present with reported passes. Exit 1 means incomplete or failed coverage. Exit 2 means invalid input. Compare the declared scope with the brief independently. Inspect captures, traces or tests yourself. The checker cannot evaluate anatomy, play clips, verify claims or discover omitted mechanics. Record pending or fail honestly even when that prevents a clean report.
+
+For connected features choose relevant groups from --list. Use extra for narrower or additional cases. For a non-contact action record the observable state or service affected under contact. Include actual implementation or configuration files under assets. Pair records with [motion and system tests](verification.md).

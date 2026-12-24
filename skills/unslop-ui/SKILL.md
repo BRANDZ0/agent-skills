@@ -1,6 +1,6 @@
 ---
 name: unslop-ui
-description: Design, build, or critique distinctive websites, apps, game HUDs, menus, 3D assets, and real-time scenes. Use for generic or AI-looking visuals, art direction, interaction polish, Blender-to-engine work, character rigs, physical reactions, movement, hand poses, vehicles, clothing, gear, and AAA rendering reviews. Skip unrelated backend work.
+description: Design, build, or critique distinctive websites, apps, game HUDs, menus, 3D assets, and real-time scenes. Use for generic or AI-looking visuals, art direction, interaction polish, Blender-to-engine work, character rigs, physical reactions, movement, hand poses, vehicles, clothing, gear, game options, captions, facial animation, interactive props, power, weather, terrain, damage, wildlife, motion testing and AAA rendering reviews. Skip unrelated backend work.
 ---
 
 # Unslop UI
@@ -22,10 +22,19 @@ For a critique, return prioritized observations with evidence and concrete fixes
 - [Vehicles and drivers](references/vehicles.md) for vehicle dynamics, seat transitions, steering and pedal contact.
 - [Clothing and gear](references/wardrobe.md) for garment construction, materials, fit, equipment and cloth simulation.
 - [Scene realism and camera](references/realism.md) for first-person presence, physically plausible surfaces and render review.
+- [Settings and captions](references/settings.md) for graphics, audio, controls, accessibility, subtitles and saved preferences.
+- [Facial animation and close-ups](references/performance.md) for speech, teeth, eyes, nails and deformation in motion.
+- [Props and power](references/devices.md) for phone use, hand occupancy, charging, switches and outages.
+- [Weather, surfaces and trees](references/world.md) for water, traction, snow, heat, cold, vegetation and weather transitions.
+- [Damage and blood effects](references/damage.md) for fall impacts, health, injuries, visible hit feedback and cleanup.
+- [Wildlife and hunting simulation](references/wildlife.md) for animal anatomy, perception, tracking, habitat and persistent behavior.
+- [Motion and system tests](references/verification.md) for automated checks for deformation, contact drift, gameplay regressions and missing evidence.
 - [Rendering and runtime](references/render.md) for lighting, materials, effects, performance, and memory.
 - [Evidence and review](references/review.md) for acceptance checks and the adversarial panel on AAA work.
 
 For playable assets read gameplay readiness first, then only the relevant specialties. Prepare the actions and their interruptions with the mesh. For example, a driver needs seated reach, moving hand targets, release, impact and exit transitions. Verify in the destination before claiming runtime readiness.
+
+For complete games include working settings from title and pause where supported. Route speech to facial animation and captions as applicable. Decide which props and surfaces affect gameplay before modeling. Implement applicable interactions and their failure states within scope. Run motion and system tests for moving assets and connected mechanics. Avoid adding unrelated systems to a focused request.
 
 ## Develop a direction
 

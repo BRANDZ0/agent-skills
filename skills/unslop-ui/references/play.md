@@ -26,3 +26,5 @@ Test changes to mechanics only within scope. Preserve authoritative state and fi
 At sunset, route markings read against a bright horizon. At night, commercial signs compete with the turn cue. Use a consistent asymmetric cut in the route marker and matching roadside objects across both districts. Keep the driving line clear. Teach the cue on an easy bend before a fork.
 
 Prefetch the next district before the tunnel. Stage an atomic transition when collision, route, audio, and lighting are ready. Keep the prior road available if streaming stalls. Test reversing, respawning, pausing, and crossing twice. Compare steering, checkpoint order, exposure recovery, frame spikes, and memory before and after each lap. Never hide a broken transition behind a forced camera cut.
+
+For full games, title screens, pause menus and localization use [settings and captions](settings.md). Verify preferences against runtime readback and test menu return during active play.

@@ -5,6 +5,23 @@ from pathlib import Path
 import sys
 
 GROUPS = {
+    "settings": "open_settings change_graphics change_audio rebind apply_settings discard_settings reset_settings reload_settings",
+    "display": "preview_mode confirm_mode timeout_revert",
+    "captions": "enable_captions muted_dialogue sound_cue overlap_cues cancel_cue",
+    "face": "speech lip_seal blink gaze talk_walk interrupt_speech",
+    "phone": "draw_phone tap_screen answer_call stow_phone interrupt_phone dead_phone",
+    "power": "switch_load disconnect overload restore_power reload_power",
+    "weather": "change_weather shelter wetness dry_out",
+    "temperature": "cold_exposure heat_exposure thermal_recovery",
+    "water": "wade swim float leave_water",
+    "ice": "ice_brake ice_turn regain_grip",
+    "snow": "snow_step compact_snow age_tracks",
+    "trees": "root_fit wind_sway tree_collision tree_lod",
+    "damage": "safe_land hard_land moving_land repeated_hit health_recovery",
+    "blood": "hit_effect suppress_blood clean_effects",
+    "wildlife": "graze detect flee regroup resume_activity",
+    "tracking": "leave_track age_track investigate_track",
+    "motion_review": "deformation_check contact_check transition_check export_check",
     "movement": "idle walk run stop turn crouch crouch_move rise",
     "impact": "flinch brace stagger fall_back fall_front fall_side recover_back recover_front",
     "hands": "reach grip carry use release drop cancel_grip",

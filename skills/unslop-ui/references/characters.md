@@ -16,3 +16,5 @@ Author relaxed, spread, fist, cylinder, pinch, handle, wheel and two-hand suppor
 2. For two hands, choose a primary driver and solve the support arm to a secondary socket. Avoid circular constraints. Reposition the torso or prop when out of reach.
 3. Play lift, turn, crouch, use, handoff, drop and interruption. Open fingers before separation. Fade targets out and restore the previous pose even if the prop disappears.
 4. Scrub approach, first touch, peak load and release from both gameplay and close inspection cameras. Track palm-to-target drift, penetration, joint flips and one-frame pops across the entire interval. Compare against project tolerances in physical units. Repeat after export and at reduced detail.
+
+Use [facial animation](performance.md) for dialogue, gaze and close-up detail. Review [device use](devices.md) during locomotion and [measure moving contacts](verification.md) after export.

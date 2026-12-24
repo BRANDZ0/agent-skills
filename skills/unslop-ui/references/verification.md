@@ -1,0 +1,35 @@
+# Verify the moving result
+
+For implemented features add reproducible tests in the project's existing runner. Record revision, scene, seed, device, input sequence, simulation step, camera, loadout and expected outcome. Use actual runtime events and evaluated poses. Test normal use, limits, interruption, failure, recovery, save/load and repeated use. Include all requested actions in [coverage](gameplay.md), adding custom actions for project-specific interactions. Never count an unavailable test as passed.
+
+## Catch defects between poses
+
+1. Run the whole clip including loops, transitions and detail changes. Capture gameplay and inspection cameras. For a human include face, palm, side, back and full body. Check every relevant frame with measurements, then review motion at speed, contact sheets and flagged frames with neighboring frames. Inspect the imported game mesh as well as the source.
+2. Read evaluated transforms after animation, physics and IK. Reject nonfinite values. Compare bone lengths with the calibrated rest rig excluding intentional stretch. Measure joint angles against rig limits, angular speed with shortest rotation and elapsed time, skin stretch on selected edges, triangle collapse, garment penetration and nail attachment. Check actual deformed vertices where bone positions could mask a broken mesh.
+3. During a foot plant compare the same contact point to its initial support-local anchor. During a grip compare a palm marker against its expected prop-local target with the authored offset. Check fingertips independently. Measure eyelid gaps on blinks and lip separation during intended closures. Split the trace at intentional releases or switches. Check transition continuity separately. Record units in names.
+4. Export one JSON trace per interval. Derive limits from approved motion, scale and target camera before testing. Keep expected frame range from the test plan. The following numbers only illustrate the format.
+
+```json
+{
+  "start": 42, "end": 43,
+  "limits": {"palm_error_mm": [0, 4], "foot_slip_mm": [0, 6]},
+  "frames": [
+    {"frame": 42, "palm_error_mm": 1, "foot_slip_mm": 0},
+    {"frame": 43, "palm_error_mm": 2, "foot_slip_mm": 3}
+  ]
+}
+```
+
+Run `python3 path/to/check_trace.py trace.json` using [check_trace.py](../scripts/check_trace.py) beside [check_actions.py](../scripts/check_actions.py). Exit 0 means supplied measurements were in range, 1 reports violations, 2 means malformed or incomplete input. The script does not capture frames, detect anatomy from pixels or determine its own limits. Save the trace, output and matching video with the action record. Fix the first bad frame and replay the entire sequence. Do not relax tolerances to hide a regression.
+
+## Cross-system tests
+
+| Replay | Observe |
+| --- | --- |
+| Walk, draw phone, talk, blink, turn, slip on ice, drop phone | No foot drift during planted intervals, no stretched fingers or teeth clipping, one release, no stuck input or stale captions |
+| Storm, power loss, backup charge, restore, reload | One outage per transition, correct battery budget, unchanged switch positions and no duplicate notifications |
+| Land on moving lift, shallow water and deep water at equal approach speed | Correct support-relative impact, one result, consistent health with blood on and off |
+| Animal crosses snow in changing wind, foliage preset changes | Footprints match gait, credible detection source and same authoritative state across graphics presets |
+| Change display mode, lose focus, timeout, restart with controller | Safe rollback, readable menus, no stuck focus or gameplay input leakage |
+
+For relevant features compare low and high display rates at fixed simulation step, low and high quality, different supported bodies, near and far cameras and server versus client. Repeat spawn, interaction and unload cycles. Inspect frame-time spikes, memory growth, duplicate events and orphaned constraints. Report untested combinations explicitly.
