@@ -9,6 +9,7 @@ from check_actions import GROUPS, check, filled, unique_keys
 
 ROOT = Path(__file__).resolve().parents[1]
 OWNERS = {
+    "cutscenes": "cutscene scene_skip scene_choices scene_checkpoint scene_network",
     "weapons": "weapon melee ranged charged throwable mounted",
     "garage": "garage turbo ecu electric_drive",
     "vehicles": "driving rider tracked trailer watercraft fixed_wing rotor rail",
@@ -28,6 +29,8 @@ OWNERS = {
 }
 # Guide names and suggested action groups. Combine profiles for hybrid projects.
 PROFILES = {
+    "cinematic": ("cutscenes gameplay play voice realism lighting render settings",
+                  "cutscene scene_skip"),
     "game": ("play voice assets gameplay settings render verification", "settings"),
     "asset": ("assets realism lighting render verification", "lighting"),
     "ui": ("play voice verification", ""),

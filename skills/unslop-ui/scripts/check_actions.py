@@ -5,6 +5,11 @@ from pathlib import Path
 import sys
 
 GROUPS = {
+    "cutscene": "scene_trigger scene_bind scene_camera scene_sync scene_pause scene_interrupt scene_return",
+    "scene_skip": "skip_entry skip_at_commit skip_exit compare_scene_outcomes",
+    "scene_choices": "scene_choice_focus scene_branch_commit skip_to_choice",
+    "scene_checkpoint": "save_scene load_scene replay_scene",
+    "scene_network": "scene_join scene_vote scene_disconnect scene_authority",
     "weapon": "equip_weapon ready_weapon use_weapon cancel_use stow_weapon",
     "melee": "swing_contact swing_miss block_reaction interrupt_swing",
     "ranged": "aim blocked_aim fire empty_use reload interrupt_reload",

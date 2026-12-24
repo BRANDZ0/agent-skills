@@ -124,6 +124,12 @@ Use [motion and system tests](../skills/unslop-ui/references/verification.md) fo
 
 > Compare a stock truck against a turbo and ECU upgrade on the same muddy route at dusk. Show the driver's hands and gauges, switch on the headlights, clear the windshield with the wipers and restore stock. Check actual simulation traces, visibility and saved state.
 
+**Cutscene and mission handoff**
+
+> Start a short scene when the mechanic offers the garage key. Let the player accept or decline. Skip to the decision without selecting it. Compare watching and skipping each branch, check for duplicate rewards and verify that the gameplay camera and controls return.
+
+The cinematic profile adds sequence and skip checks. Review choices, checkpoints and multiplayer separately. The [outcome checker](../skills/unslop-ui/scripts/check_cutscene.py) compares recorded runs against expected state and events.
+
 ## What the agent loads
 
 | Guide | Evidence to request |
@@ -131,6 +137,7 @@ Use [motion and system tests](../skills/unslop-ui/references/verification.md) fo
 | [Art direction](../skills/unslop-ui/references/direction.md) | Two layout alternatives, content-specific imagery, accurate comparisons and responsive checks |
 | [Voice and copy](../skills/unslop-ui/references/voice.md) | Verified claims, consistent labels, safe recovery text, and dialogue that fits the speaker |
 | [Web and apps](../skills/unslop-ui/references/web.md) | Actual content, responsive captures, keyboard path, error recovery |
+| [Cutscenes and gameplay transitions](../skills/unslop-ui/references/cutscenes.md) | Shot continuity, branch outcomes, skip behavior and restored controls |
 | [Game interfaces and feel](../skills/unslop-ui/references/play.md) | Gameplay at peak pressure, input trace, safe areas and focus transitions |
 | [Original asset production](../skills/unslop-ui/references/assets.md) | Blockout, source file, material checks and round-trip import |
 | [Gameplay readiness](../skills/unslop-ui/references/gameplay.md) | Planning actions, binding events, and checking coverage |
@@ -227,3 +234,9 @@ The guides adapt design ideas into engine-independent checks. These examples hav
 - [Animal Procedural Animation](https://github.com/argonautcode/animal-proc-anim) uses 2D chains for fish, snakes and lizards. [BirdFlock](https://github.com/black-square/BirdFlock) illustrates 3D flocking. Verify the destination rig independently.
 - [Sky3D](https://github.com/TokisanGames/Sky3D), [FlashLightUnity](https://github.com/GameDevBox/FlashLightUnity) and [Godot Campfire](https://github.com/jetpackgone/godot-campfire) illustrate day cycles, battery state and fire visuals.
 - [Breakable Glass Custom](https://github.com/Stand43/godot_breakable_glass_custom), [Window Fracture](https://github.com/florian-noirbent/WindowFracture) and [Car Wash](https://github.com/ayelfce/car-wash) illustrate fracture and localized cleaning.
+
+### Cutscene references
+
+- [Godot Cutscenes](https://github.com/winston-yallow/godot-cutscenes) illustrates separate scene and gameplay pause behavior. [Dialogic](https://github.com/dialogic-godot/dialogic) and [ink](https://github.com/inkle/ink) informed dialogue and branch planning.
+- [Cinemachine](https://github.com/Unity-Technologies/com.unity.cinemachine), [CutsceneManager](https://github.com/RolandKaechele/CutsceneManager) and [CameraManager](https://github.com/RolandKaechele/CameraManager) illustrate shot control, skip events and camera restoration.
+- [Unreal Sequencer cinematics](https://github.com/quodsoler/unreal-engine-skills/tree/main/skills/ue-sequencer-cinematics) informed the actor binding and sequence playback guidance. Use project-compatible tools. No external packages are required by the skill.

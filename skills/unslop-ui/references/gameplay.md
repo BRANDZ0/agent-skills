@@ -6,7 +6,7 @@ Start with the project’s controls, event definitions, animation graph, skeleto
 
 The agent interprets the prompt and project. The helper inventories every linked guide and action group, suggests a starting set and checks the completed record. Do this internally. Never ask the user to populate forms.
 
-1. For a complete game start with game. Add any combination of character, racing, survival, combat, hunting, sim, adventure, strategy or puzzle. For narrower work start with asset, character, ui or custom. These are suggestions. Use custom for unfamiliar mechanics. Inspect the catalog even if a profile fits.
+1. For a complete game start with game. Add any combination of character, cinematic, racing, survival, combat, hunting, sim, adventure, strategy or puzzle. For narrower work start with asset, character, ui or custom. These are suggestions. Use custom for unfamiliar mechanics. Inspect the catalog even if a profile fits.
 2. With Python 3.9+, run the following from a writable project evidence location, substituting actual script paths. Use fresh file names to avoid overwriting prior results. The second command follows the plan review. The last follows implementation and evidence collection.
 
 ```sh
@@ -26,6 +26,8 @@ python3 path/to/scripts/game_scope.py check scope.json actions.json
 For each action map input or event → eligibility → state change → clip or procedural solver → timed contacts and collision → exit or cancellation → observable test. Assign one owner for each transform, collision shape and gameplay effect per phase. Use project units, coordinate spaces and clock. Include sockets, constraints, clips, blend rules, event names, collision profiles and fallback poses with the asset. Use shared animation sets and parameterized grip profiles where compatible.
 
 When the game is in scope, implement the bindings in the existing controller, prefabs or blueprints. Wire real events, exercise them through gameplay and verify the result after export. With asset-only scope, supply the rig, actions, named anchors, preview sequence and binding table for the destination. Mark missing runtime tests pending. Never silently expand an asset request into game changes.
+
+For story or scripted moments check [cutscene ownership and exit paths](cutscenes.md). When upgrading an existing plan, generate a fresh template and merge new guide and group decisions before reusing valid evidence.
 
 ## Combined test
 

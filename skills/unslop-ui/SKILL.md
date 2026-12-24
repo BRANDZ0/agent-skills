@@ -1,6 +1,6 @@
 ---
 name: unslop-ui
-description: Design, build, or critique distinctive websites, apps, game HUDs, menus, 3D assets, and real-time scenes. Use proactively for game creation, vague game ideas, game assets, generic or AI-looking visuals, art direction, interaction polish, Blender-to-engine work, character rigs, physical reactions, movement, hand poses, vehicles, clothing, gear, game options, captions, facial animation, interactive props, power, weather, terrain, damage, game weapons, vehicle tuning, tools, wildlife, reptiles, lighting, glass, dirt, motion testing and AAA rendering reviews. Skip unrelated backend work.
+description: Design, build, or critique distinctive websites, apps, game HUDs, menus, 3D assets, and real-time scenes. Use proactively for game creation, vague game ideas, game assets, generic or AI-looking visuals, art direction, interaction polish, Blender-to-engine work, character rigs, physical reactions, movement, hand poses, vehicles, clothing, gear, cutscenes, cinematic cameras, branching dialogue, game options, captions, facial animation, interactive props, power, weather, terrain, damage, game weapons, vehicle tuning, tools, wildlife, reptiles, lighting, glass, dirt, motion testing and AAA rendering reviews. Skip unrelated backend work.
 ---
 
 # Unslop UI
@@ -38,6 +38,7 @@ Return to these checks at blockout, first playable, after changes and before del
 - [Art direction](references/direction.md) for an open design brief, generic layout, imagery, typography, data displays or copy. Start with the user's decision and compare structures before styling.
 - [Voice and copy](references/voice.md) when writing or revising user-facing text, including actions, recovery messages and dialogue. Match claims to real behavior and keep the author's voice.
 - [Web and app design](references/web.md) for composition, copy, components, states, and responsive behavior.
+- [Cutscenes and gameplay transitions](references/cutscenes.md) for story triggers, shot direction, skip, pause, choices, checkpoints and returning control.
 - [Game interfaces and feel](references/play.md) for menus, HUD, animation, controls, and feedback.
 - [Asset production](references/assets.md) for original art, Blender, MCP workflows, and engine import.
 - [Gameplay readiness](references/gameplay.md) for planning actions, binding events, and checking coverage.
@@ -63,7 +64,7 @@ Return to these checks at blockout, first playable, after changes and before del
 
 For playable assets read gameplay readiness first, then only the relevant specialties. Prepare the actions and their interruptions with the mesh. For example, a driver needs seated reach, moving hand targets, release, impact and exit transitions. Verify in the destination before claiming runtime readiness.
 
-For complete games include working settings from title and pause where supported. Route speech to facial animation and captions as applicable. Decide which props and surfaces affect gameplay before modeling. Implement applicable interactions and their failure states within scope. Run motion and system tests for moving assets and connected mechanics. Avoid adding unrelated systems to a focused request.
+Check for implied cutscenes at introductions, mission transitions, reveals and endings. Use the cinematic profile when relevant and test the handoff to actual play. For complete games include working settings from title and pause where supported. Route speech to facial animation and captions as applicable. Decide which props and surfaces affect gameplay before modeling. Implement applicable interactions and their failure states within scope. Run motion and system tests for moving assets and connected mechanics. Avoid adding unrelated systems to a focused request.
 
 ## Develop a direction
 
