@@ -72,3 +72,23 @@ Run `python3 path/to/scripts/check_grip.py grip.json`. Each pose is [x,y,z] in m
 ```
 
 Exit 0 means the provided socket errors met the bounds, 1 reports drift and 2 rejects malformed or incomplete data. Check that the actor actually moved during a walking test. Stationary captures alone cannot establish follow behavior.
+
+## Inspect animated limbs
+
+For Blender clips use [inspect_limbs.py](../scripts/inspect_limbs.py) on a trusted working copy with the intended action or NLA sequence active. It does not save changes. Run once per action, mesh and fixed-topology detail level. Prepare the configuration yourself using real rig names and an approved reference. The example shows the schema only. Expand the bone map to every affected deform chain on both sides, including finger segments, wrists, forearms, legs, ankles and toes. Never use example thresholds as universal anatomy limits.
+
+```json
+{
+  "rig":"Armature","mesh":"Body","reference":0,"start":1,"end":60,
+  "area_ratio":[0.25,3],
+  "bones":{"hand.L":[75,800,0.03],"index_01.L":[95,900,0.03],"shin.R":[145,950,0.03]}
+}
+```
+
+Run `blender -b character.blend --python-exit-code 2 -P path/to/scripts/inspect_limbs.py -- limits.json`. Each bone entry specifies the maximum angular distance from its parent-relative rest orientation in degrees, maximum degrees per second between samples, and maximum fractional length change from bind. Use the actual scene frame rate. The area bounds compare each evaluated triangle with the same vertex triplet on an approved reference frame. Use a stable mesh with nondegenerate faces. Split topology changes into separate checks and review the switch independently.
+
+Inspect the log for a completed frame count. Nonzero exit, missing measurements, invalid data or an unexecuted check prevent sign-off. The script samples every integer frame and lists the first 30 violations. For snaps between samples increase sampling density in a retimed copy that preserves duration. Test explicit loop transitions, both directions of blend and cancellation during contact.
+
+A scalar rotation magnitude cannot detect an equal-angle bend in the wrong direction. Export signed flexion and twist in the calibrated local axes, bend-plane deviation while flexed, nonadjacent finger overlap and mesh penetration through [check_trace.py](../scripts/check_trace.py). Compare against the rig's approved ranges. Inspect a normal or tangent-frame overlay for folded or inverted triangles with unchanged area. Compare the deformed mesh after runtime compression, including any reduced bone set. For Unity or Unreal sample the equivalent post-constraint transforms and skinned geometry in the target engine. A clean Blender result does not certify a different runtime rig.
+
+Review uncropped front, side, palm, back-of-hand and full-body clips at speed and around each flagged frame. Use [the repair sequence](characters.md#repair-from-the-first-bad-frame). Record action, side, bone or vertex IDs, frame, detail level and before/after evidence. Leave unsupported tests pending.

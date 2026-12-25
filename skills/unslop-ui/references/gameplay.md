@@ -34,6 +34,8 @@ The agent interprets the prompt and project. The helper inventories every linked
 
    For mature scene builds preserve the requested presentation. Omit checks for nonexistent variants with a reason. For a question or dialogue-only rewrite use the [voice guide](voice.md#direct-conversation-and-mature-dialogue) directly without generating a scope file.
 
+   For any animated character include characters and limb_review even if the initial suggestion missed them. Update older templates. Omit only absent or genuinely irrelevant anatomy with a reason, such as legs on a standalone hand rig. A missing test environment leaves the affected check pending. Review both sides even when the source action was mirrored.
+
    Combine profiles for features that coexist. For a shooter with cars and a speaking driver use `init game fps racing closeup environment`. Add character for full-body locomotion and sheet for reference-based production. Adapt the examples to the actual interaction. Measure shared transitions such as stowing a held item before grabbing the wheel and restoring its state on exit.
 
 2. With Python 3.9+, run the following from a writable project evidence location, substituting actual script paths. Use fresh file names to avoid overwriting prior results. The second command follows the plan review. The last follows implementation and evidence collection.

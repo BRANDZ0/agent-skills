@@ -167,6 +167,8 @@ Review method adapted from [OR-Bench evaluation notes](https://github.com/google
 
 ## What the agent loads
 
+For moving characters the [limb review](../skills/unslop-ui/references/characters.md#limb-integrity) covers fingers, wrist twist, knee direction, ankles and skin deformation. The [Blender checker](../skills/unslop-ui/scripts/inspect_limbs.py) samples configured bones and evaluated mesh triangles at every integer frame. Follow the [inspection guide](../skills/unslop-ui/references/verification.md#inspect-animated-limbs) for limits, remaining visual checks and export testing.
+
 For an unzipped hoodie on a dancing character combine `dance cloth`. The [wardrobe guide](../skills/unslop-ui/references/wardrobe.md#open-hoodie-replay) tracks moving panels, seams, layers and hardware. The [cloth checker](../skills/unslop-ui/scripts/check_cloth.py) evaluates measured displacement and settling against project limits.
 
 Combine `carry sprint brawl` for a character who runs with a prop and can be shoved. Review [arm swing and prop ownership](../skills/unslop-ui/references/characters.md#hands-in-motion), [track running and animation transitions](../skills/unslop-ui/references/movement.md#animation-ownership) and [group combat](../skills/unslop-ui/references/brawl.md). The `mature` profile covers [fictional scene context and presentation options](../skills/unslop-ui/references/cutscenes.md#fictional-mature-scenes).

@@ -88,6 +88,7 @@ GROUPS = {
     "punch": "punch_windup punch_contact punch_guard punch_miss punch_cancel punch_recover",
     "group_fight": "faction_filter reserve_slot attack_budget crowd_separation release_slot target_change encounter_end",
     "mature_scene": "verify_scene_brief presentation_choice compare_variant_outcomes clear_scene_effects",
+    "limb_review": "verify_limb_bind inspect_finger_chains check_wrist_twist verify_knee_direction check_ankle_roll inspect_deformed_skin check_pose_transitions replay_exported_limbs",
     "hands": "reach grip carry use release drop cancel_grip",
     "driving": "enter seated steer_left steer_right regrip brake seated_hit exit blocked_exit",
     "gear": "equip stow swap drop pickup interrupt_equip",

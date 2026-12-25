@@ -23,7 +23,7 @@ OWNERS = {
     "devices": "phone power",
     "world": "weather temperature water ice snow trees",
     "damage": "damage blood",
-    "verification": "motion_review",
+    "verification": "motion_review limb_review",
     "movement": "movement impact jump ragdoll animation sprint",
     "brawl": "shove punch group_fight",
     "pole": "pole_contact pole_spin pole_costume",
@@ -96,6 +96,9 @@ def template(profiles):
         a, b = PROFILES[name]
         use.update(a.split())
         groups.update(b.split())
+    if groups.intersection({"skeleton", "movement", "hands", "cutscene", "driving", "tool", "weapon", "rider"}):
+        use.add("characters")
+        groups.add("limb_review")
     if not use <= set(guides) or not groups <= set(GROUPS):
         raise ValueError("unknown profile entry")
     return {

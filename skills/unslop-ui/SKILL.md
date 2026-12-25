@@ -29,6 +29,8 @@ For visible reactions, laughter, crying or emotional dialogue use [character act
 
 For every clothed character, including a short dance prompt or an imported outfit, inspect [garment motion](references/wardrobe.md#motion-by-construction). Include the cloth profile for visible dynamic garments. Preserve the depicted closure state and check the actual outfit during the requested actions. Keep still images static.
 
+For every animated character pass, including one-off edits, imports and follow-ups, apply [limb integrity](references/characters.md#limb-integrity) and [frame inspection](references/verification.md#inspect-animated-limbs). Recheck the affected limbs through the full changed action and transitions. Fix visible distortions before approval. Report untested poses or builds explicitly.
+
 For moving characters follow [animation and locomotion](references/movement.md#animation-ownership) and [hand awareness](references/characters.md#hands-in-motion). Include carry for pickups, sprint for speed or track running and brawl for unarmed encounters. For fictional mature scenes review [scene scope and presentation](references/cutscenes.md#fictional-mature-scenes).
 
 For dance animation, emotes, freestyle, partner work or a crowd routine use [dance direction](references/dance.md) and the dance profile. Match the requested style, era and setting. Validate [physical support and flight](references/dance.md#physical-support-and-flight) alongside timing. Add duet for partner contact, crew for formations or both when relevant. Route an unfamiliar style through the guide's research workflow. Do not activate choreography for an ordinary walk cycle.
