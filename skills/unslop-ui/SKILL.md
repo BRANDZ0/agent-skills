@@ -1,6 +1,6 @@
 ---
 name: unslop-ui
-description: Design, build, or critique distinctive websites, apps, game HUDs, menus, 3D assets, and real-time scenes. Use proactively for game creation, vague game ideas, game assets, generic or AI-looking visuals, art direction, interaction polish, Blender-to-engine work, character sheets, 1:1 likeness, Meshy MCP, character rigs, breast and glute physics, soft tissue, dance choreography, hip-hop, classic and modern dance, mature game dialogue, pole dancing, stage choreography, ragdolls, physical reactions, sprinting, carrying props, punches, group fights, hand poses, vehicles, clothing, gear, cutscenes, cinematic cameras, branching dialogue, game options, captions, facial animation, crying, laughter, emotional acting, interactive props, power, weather, terrain, damage, first-person shooters, recoil, game weapons, car physics, vehicle tuning, tools, wildlife, reptiles, lighting, glass, dirt, motion testing and AAA rendering reviews. Skip unrelated backend work.
+description: Design, build, or critique distinctive websites, apps, game HUDs, menus, 3D assets, and real-time scenes. Use proactively for game creation, vague game ideas, game assets, generic or AI-looking visuals, art direction, interaction polish, Blender-to-engine work, character sheets, 1:1 likeness, Meshy MCP, character rigs, breast and glute physics, soft tissue, dance choreography, hip-hop, classic and modern dance, mature game dialogue, pole dancing, stage choreography, ragdolls, physical reactions, sprinting, carrying props, punches, group fights, hand poses, vehicles, clothing, cloth physics, zippers, gear, cutscenes, cinematic cameras, branching dialogue, game options, captions, facial animation, crying, laughter, emotional acting, interactive props, power, weather, terrain, damage, first-person shooters, recoil, game weapons, car physics, vehicle tuning, tools, wildlife, reptiles, lighting, glass, dirt, motion testing and AAA rendering reviews. Skip unrelated backend work.
 ---
 
 # Unslop UI
@@ -26,6 +26,8 @@ When implementing or revising a game, game UI, scene or asset, run this process 
 5. **Close the loop.** Compare the original request, current project, exclusions, evidence and outstanding checks. Report what works, what was inferred and what still needs verification. Keep detailed checklists with project evidence and the user summary brief.
 
 For visible reactions, laughter, crying or emotional dialogue use [character acting](references/performance.md#emotional-performance) and the emotion profile. Connect the face to breath, gaze, posture and gameplay. Keep each reaction appropriate to the scene.
+
+For every clothed character, including a short dance prompt or an imported outfit, inspect [garment motion](references/wardrobe.md#motion-by-construction). Include the cloth profile for visible dynamic garments. Preserve the depicted closure state and check the actual outfit during the requested actions. Keep still images static.
 
 For moving characters follow [animation and locomotion](references/movement.md#animation-ownership) and [hand awareness](references/characters.md#hands-in-motion). Include carry for pickups, sprint for speed or track running and brawl for unarmed encounters. For fictional mature scenes review [scene scope and presentation](references/cutscenes.md#fictional-mature-scenes).
 
@@ -61,7 +63,7 @@ Return to these checks at blockout, first playable, after changes and before del
 - [Contact combat](references/brawl.md) for shoves, punches, group fights, friendly collision and encounter recovery.
 - [Locomotion and reactions](references/movement.md) for crouching, falls, impacts, physics and recovery.
 - [Vehicles and drivers](references/vehicles.md) for ground, marine, rail and flight dynamics, seat transitions, steering and pedal contact.
-- [Clothing and gear](references/wardrobe.md) for garment construction, materials, fit, equipment and cloth simulation.
+- [Clothing and gear](references/wardrobe.md) for fitted and loose garments, open fasteners, layered collisions, equipment and settling.
 - [Scene realism and camera](references/realism.md) for first-person presence, physically plausible surfaces and render review.
 - [Settings and captions](references/settings.md) for graphics, audio, controls, accessibility, subtitles and saved preferences.
 - [Facial animation and close-ups](references/performance.md) for speech, emotional transitions, nonverbal reactions, tears, eyes, teeth, nails and deformation in motion.

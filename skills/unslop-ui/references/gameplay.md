@@ -6,9 +6,10 @@ Start with the project’s controls, event definitions, animation graph, skeleto
 
 The agent interprets the prompt and project. The helper inventories every linked guide and action group, suggests a starting set and checks the completed record. Do this internally. Never ask the user to populate forms.
 
-1. For a complete game start with game. Add any combination of character, carry, sprint, brawl, mature, sheet, emotion, dance, duet, crew, pole, cinematic, fps, closeup, environment, racing, survival, combat, hunting, sim, adventure, strategy or puzzle. For narrower work start with asset, character, ui or custom. These are suggestions. Use custom for unfamiliar mechanics. Inspect the catalog even if a profile fits.
+1. For a complete game start with game. Add any combination of character, cloth, carry, sprint, brawl, mature, sheet, emotion, dance, duet, crew, pole, cinematic, fps, closeup, environment, racing, survival, combat, hunting, sim, adventure, strategy or puzzle. For narrower work start with asset, character, ui or custom. These are suggestions. Use custom for unfamiliar mechanics. Inspect the catalog even if a profile fits.
    | Profile | Add for | Example project-specific test for `extra` |
    | --- | --- | --- |
+   | cloth | Moving garments, layers and closures | open_hoodie_spin_then_stop |
    | carry | Free arm swing and held props | switch_hands_on_stairs |
    | sprint | Starts, pace changes, curves and track finishes | lane_bend_to_braking |
    | brawl | Unarmed contact and group encounters | shove_into_blocked_lane |
@@ -26,6 +27,8 @@ The agent interprets the prompt and project. The helper inventories every linked
    For visible performers use emotion with the relevant movement or cinematic profile. Enable crying and laughter groups for the reactions present in the brief or scene. A general acting library should cover both. Select face for speech and detailed facial cues. For older plans reconcile new groups against the current template.
 
    For playable adult female assets combine character or sheet with the relevant game profiles, including imported characters. Review soft_tissue per visible region and omit inapplicable actions with reasons. Select dance only when the project includes that action. The duet, crew and pole profiles include the dance guide and core dance actions. Combine duet and crew for multiple couples. Review dance_floor for hand support or floorwork. In older plans move dance decisions to the new dance guide and review added groups. Review pole_costume separately when an outfit changes or props detach. For a fixed pole omit rotating-only actions with reasons. For older saved plans regenerate the template and carry forward the existing decisions, then review the new groups.
+
+   For dance, duet, crew, pole, character and playable sheet profiles, review cloth_motion automatically. Combine cloth with other profiles when loose fabric moves. Select closures when fasteners affect the fit. Check only the closure states actually supported. A permanently open jacket needs no zipper animation. Record omissions for a fitted garment or rigid component. Reconcile older plans against the new wardrobe groups.
 
    Combine carry, sprint and brawl when one character can run with an object and be interrupted. For a duel omit group actions with reasons. For older templates retain existing evidence and review the new guide and groups. Keep a mature scene's actual gameplay profiles active alongside presentation choices.
 

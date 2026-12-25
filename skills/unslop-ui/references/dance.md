@@ -93,6 +93,10 @@ Use a shared clock and separate roots. For a duet set a shared target per joined
 
 For a crew, store stage-local slots, paths, facing and timing offsets. Choose unison, canon, mirror, call-and-response, dance battle or independent crowd motion explicitly. Reserve lanes for traveling steps. Sweep limb and accessory volumes at crossings. In a battle keep the responding dancer active through listening and weight shifts. For crowds vary takes and starting phases within the intended groove. Rejoin on a phrase boundary without teleporting.
 
+## Dance in the actual costume
+
+Run the [wardrobe replay](wardrobe.md#open-hoodie-replay) on each distinct garment construction and supported closure state. Include the fastest turn, arm crossing, level change, abrupt stop and a cancelled emote. Solve body pose and moving contacts first. Fabric responds to acceleration and contact, so keep it off the musical beat grid. A planted foot does not freeze a hem. On a repeating dance preserve solver history across the loop or preroll a repeating cache until its seam is stable. Compare the first and last cycles for accumulating twist, stretch and body penetration. Review a partner pass or pole contact when applicable.
+
 ## Validate the performance
 
 Use [game scope](gameplay.md#automatic-scope) with dance, duet or crew. Add dance_floor for floorwork. Test slow, normal and fast supported playback. Save front, side and gameplay captures and compare support, silhouette and accents after retargeting. Use [motion traces](verification.md) for planted drift and joint limits.

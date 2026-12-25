@@ -29,27 +29,29 @@ OWNERS = {
     "pole": "pole_contact pole_spin pole_costume",
     "characters": "hands skeleton soft_tissue carry",
     "dance": "dance dance_floor dance_partner dance_group",
-    "wardrobe": "gear clothing",
+    "wardrobe": "gear clothing cloth_motion closures",
 }
 # Guide names and suggested action groups. Combine profiles for hybrid projects.
 DANCE_GUIDES = "dance performance characters movement wardrobe gameplay verification"
-DANCE_GROUPS = "movement animation skeleton soft_tissue dance emotion clothing motion_review"
+DANCE_GROUPS = "movement animation skeleton soft_tissue dance emotion clothing cloth_motion motion_review"
 PROFILES = {
     "turnaround": ("likeness assets characters", "sheet_intake turnaround"),
     "sheet": ("likeness characters movement performance wardrobe assets gameplay verification realism lighting render",
-              "sheet_intake turnaround reference_match meshy skeleton soft_tissue hands face clothing movement impact jump ragdoll motion_review"),
+              "sheet_intake turnaround reference_match meshy skeleton soft_tissue hands face clothing cloth_motion movement impact jump ragdoll motion_review"),
     "cinematic": ("cutscenes gameplay play voice realism lighting render settings performance",
                   "cutscene scene_skip emotion"),
     "game": ("play voice assets gameplay settings render verification", "settings"),
     "asset": ("assets realism lighting render verification", "lighting"),
     "ui": ("play voice verification", ""),
+    "cloth": ("wardrobe characters movement gameplay verification render",
+              "clothing cloth_motion closures skeleton movement animation motion_review"),
     "carry": ("characters movement gameplay verification devices", "movement animation hands skeleton carry motion_review"),
     "sprint": ("characters movement gameplay verification", "movement animation sprint skeleton motion_review"),
     "brawl": ("brawl characters movement damage gameplay verification performance",
               "shove punch group_fight movement animation hands skeleton damage impact ragdoll emotion motion_review"),
     "mature": ("cutscenes voice settings gameplay verification", "mature_scene"),
     "character": ("characters movement performance wardrobe assets gameplay verification",
-                  "movement animation hands skeleton soft_tissue emotion clothing impact jump ragdoll motion_review"),
+                  "movement animation hands skeleton soft_tissue emotion clothing cloth_motion impact jump ragdoll motion_review"),
     "pole": (DANCE_GUIDES + " pole realism", DANCE_GROUPS + " pole_contact pole_spin hands"),
     "dance": (DANCE_GUIDES, DANCE_GROUPS),
     "duet": (DANCE_GUIDES, DANCE_GROUPS + " hands dance_partner"),

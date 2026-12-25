@@ -167,6 +167,8 @@ Review method adapted from [OR-Bench evaluation notes](https://github.com/google
 
 ## What the agent loads
 
+For an unzipped hoodie on a dancing character combine `dance cloth`. The [wardrobe guide](../skills/unslop-ui/references/wardrobe.md#open-hoodie-replay) tracks moving panels, seams, layers and hardware. The [cloth checker](../skills/unslop-ui/scripts/check_cloth.py) evaluates measured displacement and settling against project limits.
+
 Combine `carry sprint brawl` for a character who runs with a prop and can be shoved. Review [arm swing and prop ownership](../skills/unslop-ui/references/characters.md#hands-in-motion), [track running and animation transitions](../skills/unslop-ui/references/movement.md#animation-ownership) and [group combat](../skills/unslop-ui/references/brawl.md). The `mature` profile covers [fictional scene context and presentation options](../skills/unslop-ui/references/cutscenes.md#fictional-mature-scenes).
 
 Use [emotion](../skills/unslop-ui/references/performance.md#emotional-performance) for reactions that carry through facial expression, gaze, breath and posture. The [dance physics checker](../skills/unslop-ui/scripts/check_dance_physics.py) tests measured support paths and unassisted jumps independently of beat timing.
@@ -195,7 +197,7 @@ For a first-person game with cars, speaking characters and a realistic map, the 
 | [Character anatomy and hands](../skills/unslop-ui/references/characters.md) | Human proportions, rigging, deformation, grips and tool use |
 | [Locomotion and reactions](../skills/unslop-ui/references/movement.md) | Crouching, falls, impacts, physics and recovery |
 | [Vehicles and drivers](../skills/unslop-ui/references/vehicles.md) | Vehicle dynamics, seat transitions, steering and pedal contact |
-| [Clothing and gear](../skills/unslop-ui/references/wardrobe.md) | Garment construction, materials, fit, equipment and cloth simulation |
+| [Clothing and gear](../skills/unslop-ui/references/wardrobe.md) | Fit, closure state, independent panels, collision clearance, movement and settling |
 | [Scene realism and camera](../skills/unslop-ui/references/realism.md) | First-person presence, physically plausible surfaces and render review |
 | [Settings and captions](../skills/unslop-ui/references/settings.md) | Graphics, audio, controls, accessibility, subtitles and saved preferences |
 | [Facial animation and close-ups](../skills/unslop-ui/references/performance.md) | Speech, teeth, eyes, nails and deformation in motion |

@@ -91,6 +91,8 @@ GROUPS = {
     "hands": "reach grip carry use release drop cancel_grip",
     "driving": "enter seated steer_left steer_right regrip brake seated_hit exit blocked_exit",
     "gear": "equip stow swap drop pickup interrupt_equip",
+    "cloth_motion": "map_cloth_anchors verify_free_panel_motion cloth_layer_clearance cloth_self_contact cloth_abrupt_stop cloth_settle cloth_reset cloth_lod_transition",
+    "closures": "verify_closure_state verify_closed_seams verify_free_edges verify_hardware_attachment closure_transition",
     "clothing": "fit reach_fit crouch_fit seated_fit fall_fit lod_fit",
 }
 
