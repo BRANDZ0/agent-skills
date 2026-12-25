@@ -142,6 +142,8 @@ The sheet profile covers [setup and likeness checks](../skills/unslop-ui/referen
 
 ## What the agent loads
 
+Combine `carry sprint brawl` for a character who runs with a prop and can be shoved. Review [arm swing and prop ownership](../skills/unslop-ui/references/characters.md#hands-in-motion), [track running and animation transitions](../skills/unslop-ui/references/movement.md#animation-ownership) and [group combat](../skills/unslop-ui/references/brawl.md). The `mature` profile covers [fictional scene context and presentation options](../skills/unslop-ui/references/cutscenes.md#fictional-mature-scenes).
+
 Use [emotion](../skills/unslop-ui/references/performance.md#emotional-performance) for reactions that carry through facial expression, gaze, breath and posture. The [dance physics checker](../skills/unslop-ui/scripts/check_dance_physics.py) tests measured support paths and unassisted jumps independently of beat timing.
 
 Use [dance](../skills/unslop-ui/references/dance.md) for style and era, including hip-hop, street, club, social and theatrical dance. Use `duet` for partner work and `crew` for group formations. The [timing checker](../skills/unslop-ui/scripts/check_dance.py) compares captured accents with authored timing, including intentional delays and tempo changes.
@@ -164,6 +166,7 @@ For a first-person game with cars, speaking characters and a realistic map, the 
 | [Character sheet and likeness](../skills/unslop-ui/references/likeness.md) | Reference views, Meshy MCP, Blender source, skeleton and runtime checks |
 | [Dance direction](../skills/unslop-ui/references/dance.md) | Style reference, weight shifts, intentional timing, seamless loops and partner or group spacing |
 | [Adult pole dance](../skills/unslop-ui/references/pole.md) | Locked and sliding grips, raised and lowered legs, inversions, spinning poles, stage wardrobe and controlled exits |
+| [Contact combat](../skills/unslop-ui/references/brawl.md) | Shove contact, punch timing, attack limits, spacing and recovery |
 | [Character anatomy and hands](../skills/unslop-ui/references/characters.md) | Human proportions, rigging, deformation, grips and tool use |
 | [Locomotion and reactions](../skills/unslop-ui/references/movement.md) | Crouching, falls, impacts, physics and recovery |
 | [Vehicles and drivers](../skills/unslop-ui/references/vehicles.md) | Vehicle dynamics, seat transitions, steering and pedal contact |

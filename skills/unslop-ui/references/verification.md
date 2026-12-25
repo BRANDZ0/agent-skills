@@ -57,3 +57,18 @@ For a game with these systems, record an uninterrupted approach, stow, enter, st
 - Sample the same frame after final constraints. In Unreal use evaluated socket transforms after the skeletal mesh finishes updating. In Unity sample after the rig and animation jobs. In Blender use the evaluated armature at the corresponding frame. Convert to consistent units before comparison.
 - For a moving anchor transform the palm marker into socket space each frame and measure distance from its calibrated grip offset. Apply the same method to planted feet on moving supports and lower teeth relative to the jaw. Include angular error separately when rotation matters.
 - Use the existing trace format above for stable intervals. For releases compare pose and velocity across the boundary instead of counting free motion as drift. Pair trace failures with the frame, camera and active state. A clean trace cannot prove finger placement or visual quality.
+
+## Held object replay
+
+Use [check_grip.py](../scripts/check_grip.py) for one rigid hold between completed attachment and release. Capture the evaluated palm socket and the prop's actual grip socket in the same world space and same frame after all constraints. Align their authoring axes first. Export independent transforms from the character and prop. A socket reconstructed from the other socket would hide drift. For compliant grips allow the approved deflection. Use separate intervals for handoffs. Inspect finger pads, pose continuity and release speed outside this check.
+
+Run `python3 path/to/scripts/check_grip.py grip.json`. Each pose is [x,y,z] in meters followed by quaternion [x,y,z,w]. The example uses a translation and rotation. Set limits from your rig and camera before testing.
+
+```json
+{"start":20,"end":21,"max_mm":3,"max_deg":2,"frames":[
+  {"frame":20,"palm":[0,1,0,0,0,0,1],"grip":[0,1,0,0,0,0,1]},
+  {"frame":21,"palm":[0.1,1,0,0,0.6,0,0.8],"grip":[0.101,1,0,0,0.6,0,0.8]}
+]}
+```
+
+Exit 0 means the provided socket errors met the bounds, 1 reports drift and 2 rejects malformed or incomplete data. Check that the actor actually moved during a walking test. Stationary captures alone cannot establish follow behavior.

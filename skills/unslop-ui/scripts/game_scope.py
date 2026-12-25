@@ -10,7 +10,7 @@ from check_actions import GROUPS, check, filled, unique_keys
 ROOT = Path(__file__).resolve().parents[1]
 OWNERS = {
     "likeness": "sheet_intake turnaround reference_match meshy",
-    "cutscenes": "cutscene scene_skip scene_choices scene_checkpoint scene_network",
+    "cutscenes": "mature_scene cutscene scene_skip scene_choices scene_checkpoint scene_network",
     "weapons": "weapon melee ranged charged throwable mounted",
     "garage": "garage turbo ecu electric_drive",
     "vehicles": "driving rider tracked trailer watercraft fixed_wing rotor rail",
@@ -24,15 +24,16 @@ OWNERS = {
     "world": "weather temperature water ice snow trees",
     "damage": "damage blood",
     "verification": "motion_review",
-    "movement": "movement impact jump ragdoll",
+    "movement": "movement impact jump ragdoll animation sprint",
+    "brawl": "shove punch group_fight",
     "pole": "pole_contact pole_spin pole_costume",
-    "characters": "hands skeleton soft_tissue",
+    "characters": "hands skeleton soft_tissue carry",
     "dance": "dance dance_floor dance_partner dance_group",
     "wardrobe": "gear clothing",
 }
 # Guide names and suggested action groups. Combine profiles for hybrid projects.
 DANCE_GUIDES = "dance performance characters movement wardrobe gameplay verification"
-DANCE_GROUPS = "movement skeleton soft_tissue dance emotion clothing motion_review"
+DANCE_GROUPS = "movement animation skeleton soft_tissue dance emotion clothing motion_review"
 PROFILES = {
     "turnaround": ("likeness assets characters", "sheet_intake turnaround"),
     "sheet": ("likeness characters movement performance wardrobe assets gameplay verification realism lighting render",
@@ -42,14 +43,19 @@ PROFILES = {
     "game": ("play voice assets gameplay settings render verification", "settings"),
     "asset": ("assets realism lighting render verification", "lighting"),
     "ui": ("play voice verification", ""),
+    "carry": ("characters movement gameplay verification devices", "movement animation hands skeleton carry motion_review"),
+    "sprint": ("characters movement gameplay verification", "movement animation sprint skeleton motion_review"),
+    "brawl": ("brawl characters movement damage gameplay verification performance",
+              "shove punch group_fight movement animation hands skeleton damage impact ragdoll emotion motion_review"),
+    "mature": ("cutscenes settings gameplay verification", "mature_scene"),
     "character": ("characters movement performance wardrobe assets gameplay verification",
-                  "movement hands skeleton soft_tissue emotion clothing impact jump ragdoll motion_review"),
+                  "movement animation hands skeleton soft_tissue emotion clothing impact jump ragdoll motion_review"),
     "pole": (DANCE_GUIDES + " pole realism", DANCE_GROUPS + " pole_contact pole_spin hands"),
     "dance": (DANCE_GUIDES, DANCE_GROUPS),
     "duet": (DANCE_GUIDES, DANCE_GROUPS + " hands dance_partner"),
     "crew": (DANCE_GUIDES, DANCE_GROUPS + " dance_group"),
     "fps": ("weapons characters movement damage gameplay assets realism lighting render",
-            "weapon ranged hands skeleton movement impact ragdoll damage motion_review"),
+            "weapon ranged hands skeleton movement animation impact ragdoll damage motion_review"),
     "emotion": ("performance characters movement gameplay verification realism",
                 "emotion crying laughter skeleton motion_review"),
     "closeup": ("performance characters assets realism lighting render",

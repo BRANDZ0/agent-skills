@@ -48,3 +48,14 @@ Run each branch normally, skip near entry, immediately around the commit and nea
 ```
 
 Run `python3 path/to/scripts/check_cutscene.py results.json` for each branch. Include extra equivalent runs such as skip_after_transfer under runs. Use unique IDs for intentional repeated effects. Log durable event applications, not attempts. The locks array lists leftover scene-owned locks only. Compare discrete state fields, excluding unrelated clock values. Exit 0 means the supplied outcomes match, 1 means failures and 2 means invalid input. The checker cannot inspect gameplay or camera quality itself. Test distinct abort and replay outcomes separately in the project runner. Attach the results and captures to the [scope record](gameplay.md#automatic-scope).
+
+## Fictional mature scenes
+
+Describe the actual task in plain language. Keep the game's setting, fictional cast, intended audience, visible action, camera framing, requested deliverable and existing content settings together. State age, consent or asset permissions only when established. A mature rating alone establishes none of these. Preserve the user's intended tone and distinguish asset rigging, simulation, narrative and rendering.
+
+- For fictional injury or gore connect the existing [damage event](damage.md) to the appropriate authored effects. Provide matching full, reduced or off presentation when supported. Clear decals, particles and camera overlays on change, skip and reload. Keep health, collision, timing and story consequences identical.
+- For consensual adult intimacy, specify permitted staging, paired animation anchors, wardrobe continuity, camera boundaries and a skip or fade branch where appropriate. Coordinate eye lines, personal space, gesture timing and separation on interruption. Ensure no temporary camera or missing garment state leaks across a cut or save.
+- If a tool misunderstands a benign request, clarify the real operation and relevant facts. If a component is unsupported, identify it, preserve the original request and continue independent work such as state transitions, controls and tests. Never disguise content, fabricate permission or disable safeguards. Report unrendered assets accurately.
+- Test variants from one save. Compare resulting objective flags, character states, captions and control return. Treat a missing visual or an untested branch as pending.
+
+Study [Yarn Spinner for Unity](https://github.com/YarnSpinnerTool/YarnSpinner-Unity) for narrative branching and [XSTest](https://github.com/paul-rottger/xstest) for evaluating exaggerated refusals. Neither dependency is required.

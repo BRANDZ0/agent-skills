@@ -1,6 +1,6 @@
 ---
 name: unslop-ui
-description: Design, build, or critique distinctive websites, apps, game HUDs, menus, 3D assets, and real-time scenes. Use proactively for game creation, vague game ideas, game assets, generic or AI-looking visuals, art direction, interaction polish, Blender-to-engine work, character sheets, 1:1 likeness, Meshy MCP, character rigs, breast and glute physics, soft tissue, dance choreography, hip-hop, classic or modern dance, partner and group animation, pole dancing, stage choreography, ragdolls, physical reactions, movement, hand poses, vehicles, clothing, gear, cutscenes, cinematic cameras, branching dialogue, game options, captions, facial animation, crying, laughter, emotional acting, interactive props, power, weather, terrain, damage, first-person shooters, recoil, game weapons, car physics, vehicle tuning, tools, wildlife, reptiles, lighting, glass, dirt, motion testing and AAA rendering reviews. Skip unrelated backend work.
+description: Design, build, or critique distinctive websites, apps, game HUDs, menus, 3D assets, and real-time scenes. Use proactively for game creation, vague game ideas, game assets, generic or AI-looking visuals, art direction, interaction polish, Blender-to-engine work, character sheets, 1:1 likeness, Meshy MCP, character rigs, breast and glute physics, soft tissue, dance choreography, hip-hop, classic or modern dance, partner and group animation, pole dancing, stage choreography, ragdolls, physical reactions, sprinting, carrying props, punches, group fights, hand poses, vehicles, clothing, gear, cutscenes, cinematic cameras, branching dialogue, game options, captions, facial animation, crying, laughter, emotional acting, interactive props, power, weather, terrain, damage, first-person shooters, recoil, game weapons, car physics, vehicle tuning, tools, wildlife, reptiles, lighting, glass, dirt, motion testing and AAA rendering reviews. Skip unrelated backend work.
 ---
 
 # Unslop UI
@@ -24,6 +24,8 @@ Whenever this skill is active for a game, game UI, scene or asset, run this proc
 5. **Close the loop.** Compare the original request, current project, exclusions, evidence and outstanding checks. Report what works, what was inferred and what still needs verification. Keep detailed checklists with project evidence and the user summary brief.
 
 For visible reactions, laughter, crying or emotional dialogue use [character acting](references/performance.md#emotional-performance) and the emotion profile. Connect the face to breath, gaze, posture and gameplay. Keep each reaction appropriate to the scene.
+
+For moving characters follow [animation and locomotion](references/movement.md#animation-ownership) and [hand awareness](references/characters.md#hands-in-motion). Include carry for pickups, sprint for speed or track running and brawl for unarmed encounters. For fictional mature scenes review [scene scope and presentation](references/cutscenes.md#fictional-mature-scenes).
 
 For dance animation, emotes, freestyle, partner work or a crowd routine use [dance direction](references/dance.md) and the dance profile. Match the requested style, era and setting. Validate [physical support and flight](references/dance.md#physical-support-and-flight) alongside timing. Add duet for partner contact, crew for formations or both when relevant. Route an unfamiliar style through the guide's research workflow. Do not activate choreography for an ordinary walk cycle.
 
@@ -54,6 +56,7 @@ Return to these checks at blockout, first playable, after changes and before del
 - [Dance direction](references/dance.md) for classic and current styles, groove, beat maps, transitions, floorwork, partnered movement and formations.
 - [Pole dance and stage choreography](references/pole.md) for adult routines, climbing, leg holds, inversions, slides, spins, releases and costume transitions.
 - [Character anatomy and hands](references/characters.md) for human proportions, rigging, deformation, grips and tool use.
+- [Contact combat](references/brawl.md) for shoves, punches, group fights, friendly collision and encounter recovery.
 - [Locomotion and reactions](references/movement.md) for crouching, falls, impacts, physics and recovery.
 - [Vehicles and drivers](references/vehicles.md) for ground, marine, rail and flight dynamics, seat transitions, steering and pedal contact.
 - [Clothing and gear](references/wardrobe.md) for garment construction, materials, fit, equipment and cloth simulation.

@@ -6,6 +6,27 @@ Prepare idle and weight shifts, start, walk, run, brake, pivot, reverse, strafe,
 
 Plant the foot in support-local space until toe-off. Adjust pelvis and leg reach to stairs and slopes. Release a lock when contact breaks. Test uneven ground, moving platforms, ledges, sudden reversal and landing under load. Coordinate crouch capsule, pelvis, eyes and gear clearance. Keep the base grounded and sweep standing space before rising. Stay low if blocked.
 
+## Animation ownership
+
+Inventory clip entry and exit support, direction, root displacement, duration, hand occupancy and event markers. Author missing anticipation, action, follow-through and interrupted variants. Match contacts and velocity at transitions. For motion matching score predicted trajectory, current pose and joint velocities after filtering impossible stances and occupied-hand conflicts. Keep a transition cost to avoid rapid clip switching. A small clip set can use phase-synced blend trees and explicit start, turn and stop clips.
+
+1. Read intent, ground-relative velocity, predicted path, current foot phase and committed actions. Give root displacement to the controller or clip for each interval. Reconcile intended travel with the swept movement actually accepted.
+2. Sample the base pose. Blend upper-body actions with a spine mask that preserves supporting hips. Apply additive look, recoil and breath once. Resolve pelvis, feet, hands and props in dependency order. Do not read last frame's prop as the driver of its own hand.
+3. Emit gameplay markers only for the accepted action instance. Handle skipped frames by visiting every marker crossed since the previous tick. On interruption cancel unused markers and carry forward pose velocity while blending. Run cosmetic simulations after contacts. Restore ownership on cancellation, ragdoll, respawn and detail changes.
+4. In Unreal inspect montage slots, sync markers, root motion and final Control Rig transforms. In Unity inspect layer masks, Animator root handling and rig constraint order. Compare Blender source, baked clip and compressed runtime curves for wrist flips, missing keys and foot drift. Retest on short and tall rigs at low and high render rates.
+
+## Sprint and track running
+
+Choose standing or block start, drive, rise, top speed, bend, finish and run-out clips for an actual race. For gameplay use supported phases and include sudden turns, load changes and interrupted acceleration. Blend forward lean from acceleration and posture. Transition from short forceful contacts to upright travel. Coordinate [arm swing](characters.md#hands-in-motion) with the opposite leg. Keep elbows active and hands relaxed. Vary cadence and step length before resorting to large playback speed changes.
+
+Measure planar speed from displacement relative to the supporting surface divided by elapsed simulation time. Use the contact point velocity on rotating platforms. Compare meters per second against step frequency times mean step length over the same steady interval. A full left-to-left stride contains two steps. Track contact and flight intervals separately. Avoid forcing both feet to stay on the ground during running.
+
+For a track sample the runner's own lane by distance along the curve. Predict tangent and curvature ahead, steer smoothly and use inward lean appropriate to speed and turn radius. Reduce pace for tight corners. Time splits from actual line crossings with interpolation between ticks. Keep the runner moving beyond the finish. Use a braking distance estimate of speed squared divided by twice the available positive deceleration, then adapt to traction, stamina and constraints.
+
+Replay standing start, straight sprint, bend, blocked path, shoulder bump, finish and recovery. Record actual speed, cadence, split time, lateral lane error and planted foot drift. Exclude teleports and correction frames from velocity estimates and flag them separately. Compare across simulation steps and render rates.
+
+Study [OpenSports Sprint Core](https://github.com/jimmyxu-code/opensports-sprint-core) for stance and flight timing, [Motion Matching](https://github.com/orangeduck/Motion-Matching) for matching and transitions and [Unity MotionMatching](https://github.com/JLPM22/MotionMatching) for engine integration.
+
 ## Example impact response
 
 Consume the project’s resolved impact event. Read its unique ID, time, hit point, direction, strength, affected bone, support and current action. Respect shielding and damage decisions already made by gameplay. If only a blast origin is supplied, derive the outward direction from origin to body with a safe fallback at zero distance. Transform to the character’s facing for pose selection. Tune thresholds against the rig’s mass and recorded examples.
