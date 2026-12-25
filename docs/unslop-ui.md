@@ -142,7 +142,9 @@ The sheet profile covers [setup and likeness checks](../skills/unslop-ui/referen
 
 ## What the agent loads
 
-Use `pole` for adult pole routines. The [pole contact checker](../skills/unslop-ui/scripts/check_pole.py) compares tracked surface points with fixed grips or authored slide paths in pole coordinates. Use `dance` alone for floor choreography.
+Use [dance](../skills/unslop-ui/references/dance.md) for style and era, including hip-hop, street, club, social and theatrical dance. Use `duet` for partner work and `crew` for group formations. The [timing checker](../skills/unslop-ui/scripts/check_dance.py) compares captured accents with authored timing, including intentional delays and tempo changes.
+
+Use `pole` for adult pole routines. The [pole contact checker](../skills/unslop-ui/scripts/check_pole.py) compares tracked surface points with fixed grips or authored slide paths in pole coordinates. For floorwork include the dance_floor checks.
 
 The character and sheet profiles now include [secondary body motion](../skills/unslop-ui/references/characters.md#secondary-body-motion) for adult rigs. Agents check breast and glute movement, clothing support, seated compression and recovery. The [release checker](../skills/unslop-ui/scripts/check_tissue.py) compares measured peaks and settling against reference limits per region. Add `dance` for foot placement, loop continuity and cancellation during requested dance animations.
 
@@ -158,6 +160,7 @@ For a first-person game with cars, speaking characters and a realistic map, the 
 | [Original asset production](../skills/unslop-ui/references/assets.md) | Blockout, source file, material checks and round-trip import |
 | [Gameplay readiness](../skills/unslop-ui/references/gameplay.md) | Planning actions, binding events, and checking coverage |
 | [Character sheet and likeness](../skills/unslop-ui/references/likeness.md) | Reference views, Meshy MCP, Blender source, skeleton and runtime checks |
+| [Dance direction](../skills/unslop-ui/references/dance.md) | Style reference, weight shifts, intentional timing, seamless loops and partner or group spacing |
 | [Adult pole dance](../skills/unslop-ui/references/pole.md) | Locked and sliding grips, raised and lowered legs, inversions, spinning poles, stage wardrobe and controlled exits |
 | [Character anatomy and hands](../skills/unslop-ui/references/characters.md) | Human proportions, rigging, deformation, grips and tool use |
 | [Locomotion and reactions](../skills/unslop-ui/references/movement.md) | Crouching, falls, impacts, physics and recovery |

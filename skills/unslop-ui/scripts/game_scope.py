@@ -26,10 +26,13 @@ OWNERS = {
     "verification": "motion_review",
     "movement": "movement impact jump ragdoll",
     "pole": "pole_contact pole_spin pole_costume",
-    "characters": "hands skeleton soft_tissue dance",
+    "characters": "hands skeleton soft_tissue",
+    "dance": "dance dance_floor dance_partner dance_group",
     "wardrobe": "gear clothing",
 }
 # Guide names and suggested action groups. Combine profiles for hybrid projects.
+DANCE_GUIDES = "dance characters movement wardrobe gameplay verification"
+DANCE_GROUPS = "movement skeleton soft_tissue dance clothing motion_review"
 PROFILES = {
     "turnaround": ("likeness assets characters", "sheet_intake turnaround"),
     "sheet": ("likeness characters movement performance wardrobe assets gameplay verification realism lighting render",
@@ -41,10 +44,10 @@ PROFILES = {
     "ui": ("play voice verification", ""),
     "character": ("characters movement performance wardrobe assets gameplay verification",
                   "movement hands skeleton soft_tissue clothing impact jump ragdoll motion_review"),
-    "pole": ("pole characters movement wardrobe gameplay verification realism",
-             "pole_contact pole_spin movement skeleton hands soft_tissue dance clothing motion_review"),
-    "dance": ("characters movement wardrobe gameplay verification",
-              "movement skeleton soft_tissue dance clothing motion_review"),
+    "pole": (DANCE_GUIDES + " pole realism", DANCE_GROUPS + " pole_contact pole_spin hands"),
+    "dance": (DANCE_GUIDES, DANCE_GROUPS),
+    "duet": (DANCE_GUIDES, DANCE_GROUPS + " hands dance_partner"),
+    "crew": (DANCE_GUIDES, DANCE_GROUPS + " dance_group"),
     "fps": ("weapons characters movement damage gameplay assets realism lighting render",
             "weapon ranged hands skeleton movement impact ragdoll damage motion_review"),
     "closeup": ("performance characters assets realism lighting render",

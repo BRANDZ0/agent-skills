@@ -6,17 +6,19 @@ Start with the project’s controls, event definitions, animation graph, skeleto
 
 The agent interprets the prompt and project. The helper inventories every linked guide and action group, suggests a starting set and checks the completed record. Do this internally. Never ask the user to populate forms.
 
-1. For a complete game start with game. Add any combination of character, sheet, dance, pole, cinematic, fps, closeup, environment, racing, survival, combat, hunting, sim, adventure, strategy or puzzle. For narrower work start with asset, character, ui or custom. These are suggestions. Use custom for unfamiliar mechanics. Inspect the catalog even if a profile fits.
+1. For a complete game start with game. Add any combination of character, sheet, dance, duet, crew, pole, cinematic, fps, closeup, environment, racing, survival, combat, hunting, sim, adventure, strategy or puzzle. For narrower work start with asset, character, ui or custom. These are suggestions. Use custom for unfamiliar mechanics. Inspect the catalog even if a profile fits.
    | Profile | Add for | Example project-specific test for `extra` |
    | --- | --- | --- |
    | pole | Adult pole routine with static or rotating support | inverted_hold_to_controlled_slide |
-   | dance | Requested dance animation, looping and interruption | pelvis_loop_to_idle_without_foot_slide |
+   | dance | Solo, freestyle, historical or current choreography | syncopated_step_to_hold |
+   | duet | Partners sharing timing, space or grips | turn_to_release_without_wrist_snap |
+   | crew | Group choreography, battles or a crowd | staggered_entry_to_unison |
    | fps | First-person shooting and two-hand weapon contact | support_grip_after_interrupted_reload |
    | racing | Driving and wheel contact, including non-racing cars | curb_strike_with_driver_regrip |
    | closeup | Visible facial performance or dialogue | dental_alignment_during_laugh |
    | environment | Traversable maps or realistic scenery | reverse_route_lod_and_collision |
 
-   For playable adult female assets combine character or sheet with the relevant game profiles, including imported characters. Review soft_tissue per visible region and omit inapplicable actions with reasons. Select dance only when the project includes that action. The pole profile includes dance. Review pole_costume separately when an outfit changes or props detach. For a fixed pole omit rotating-only actions with reasons. For older saved plans regenerate the template and carry forward the existing decisions, then review the new groups.
+   For playable adult female assets combine character or sheet with the relevant game profiles, including imported characters. Review soft_tissue per visible region and omit inapplicable actions with reasons. Select dance only when the project includes that action. The duet, crew and pole profiles include the dance guide and core dance actions. Combine duet and crew for multiple couples. Review dance_floor for hand support or floorwork. In older plans move dance decisions to the new dance guide and review added groups. Review pole_costume separately when an outfit changes or props detach. For a fixed pole omit rotating-only actions with reasons. For older saved plans regenerate the template and carry forward the existing decisions, then review the new groups.
 
    Combine profiles for features that coexist. For a shooter with cars and a speaking driver use `init game fps racing closeup environment`. Add character for full-body locomotion and sheet for reference-based production. Adapt the examples to the actual interaction. Measure shared transitions such as stowing a held item before grabbing the wheel and restoring its state on exit.
 

@@ -1,6 +1,6 @@
 # Adult pole dance and stage animation
 
-Use this guide for adult game characters performing requested pole choreography. Scope the motion to the scene. A decorative pole or an unrelated character needs no routine. For a floor-only dance use [dance and secondary motion](characters.md#secondary-body-motion) and the relevant stage interactions below. These are animation and simulation instructions for virtual rigs.
+Plan timing and style with [dance direction](dance.md). Use this guide for adult game characters performing requested pole choreography. Scope the motion to the scene. A decorative pole or an unrelated character needs no routine. For a floor-only dance use [dance and secondary motion](characters.md#secondary-body-motion) and the relevant stage interactions below. These are animation and simulation instructions for virtual rigs.
 
 ## Rig the stage
 
