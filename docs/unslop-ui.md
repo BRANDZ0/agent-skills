@@ -142,6 +142,8 @@ The sheet profile covers [setup and likeness checks](../skills/unslop-ui/referen
 
 ## What the agent loads
 
+Use [emotion](../skills/unslop-ui/references/performance.md#emotional-performance) for reactions that carry through facial expression, gaze, breath and posture. The [dance physics checker](../skills/unslop-ui/scripts/check_dance_physics.py) tests measured support paths and unassisted jumps independently of beat timing.
+
 Use [dance](../skills/unslop-ui/references/dance.md) for style and era, including hip-hop, street, club, social and theatrical dance. Use `duet` for partner work and `crew` for group formations. The [timing checker](../skills/unslop-ui/scripts/check_dance.py) compares captured accents with authored timing, including intentional delays and tempo changes.
 
 Use `pole` for adult pole routines. The [pole contact checker](../skills/unslop-ui/scripts/check_pole.py) compares tracked surface points with fixed grips or authored slide paths in pole coordinates. For floorwork include the dance_floor checks.

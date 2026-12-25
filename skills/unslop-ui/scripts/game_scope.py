@@ -19,7 +19,7 @@ OWNERS = {
     "surfaces": "glass fracture dirt",
     "wildlife": "wildlife tracking reptile snake bird_flight aquatic amphibian_jump multilegged",
     "settings": "settings display captions",
-    "performance": "face",
+    "performance": "face emotion crying laughter",
     "devices": "phone power",
     "world": "weather temperature water ice snow trees",
     "damage": "damage blood",
@@ -31,27 +31,29 @@ OWNERS = {
     "wardrobe": "gear clothing",
 }
 # Guide names and suggested action groups. Combine profiles for hybrid projects.
-DANCE_GUIDES = "dance characters movement wardrobe gameplay verification"
-DANCE_GROUPS = "movement skeleton soft_tissue dance clothing motion_review"
+DANCE_GUIDES = "dance performance characters movement wardrobe gameplay verification"
+DANCE_GROUPS = "movement skeleton soft_tissue dance emotion clothing motion_review"
 PROFILES = {
     "turnaround": ("likeness assets characters", "sheet_intake turnaround"),
     "sheet": ("likeness characters movement performance wardrobe assets gameplay verification realism lighting render",
               "sheet_intake turnaround reference_match meshy skeleton soft_tissue hands face clothing movement impact jump ragdoll motion_review"),
-    "cinematic": ("cutscenes gameplay play voice realism lighting render settings",
-                  "cutscene scene_skip"),
+    "cinematic": ("cutscenes gameplay play voice realism lighting render settings performance",
+                  "cutscene scene_skip emotion"),
     "game": ("play voice assets gameplay settings render verification", "settings"),
     "asset": ("assets realism lighting render verification", "lighting"),
     "ui": ("play voice verification", ""),
     "character": ("characters movement performance wardrobe assets gameplay verification",
-                  "movement hands skeleton soft_tissue clothing impact jump ragdoll motion_review"),
+                  "movement hands skeleton soft_tissue emotion clothing impact jump ragdoll motion_review"),
     "pole": (DANCE_GUIDES + " pole realism", DANCE_GROUPS + " pole_contact pole_spin hands"),
     "dance": (DANCE_GUIDES, DANCE_GROUPS),
     "duet": (DANCE_GUIDES, DANCE_GROUPS + " hands dance_partner"),
     "crew": (DANCE_GUIDES, DANCE_GROUPS + " dance_group"),
     "fps": ("weapons characters movement damage gameplay assets realism lighting render",
             "weapon ranged hands skeleton movement impact ragdoll damage motion_review"),
+    "emotion": ("performance characters movement gameplay verification realism",
+                "emotion crying laughter skeleton motion_review"),
     "closeup": ("performance characters assets realism lighting render",
-                "face skeleton motion_review"),
+                "face emotion skeleton motion_review"),
     "environment": ("world surfaces assets realism lighting render gameplay", "lighting"),
     "racing": ("vehicles surfaces lighting world gameplay characters movement realism render",
                "driving lighting motion_review"),

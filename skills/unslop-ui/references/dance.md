@@ -64,6 +64,29 @@ For freestyle, tag short units with lead foot, exit support, heading, velocity, 
 - For in-place loops match pose, velocity, support and rhythm across the seam. For traveling loops subtract the expected displacement and heading before comparing endpoints. Test interruption during a turn, floor support, pause and recovery. Return input through a reachable exit pose. Confirm a late network join resolves the same phrase, root and contact state.
 - For floorwork explicitly switch from foot to hand or forearm and back. Check sweep clearance, load transfer, torso height and exit. For pole choreography add [pole contacts](pole.md).
 
+## Physical support and flight
+
+Plan how force reaches the ground before polishing the rhythm. Choose animation-driven root motion or a physics controller. For physical tracking use the authored pose as a target with bounded joint drives and contact forces. Avoid teleporting the root to correct a missed step. For keyframed motion use physical checks to locate edits in the original clip.
+
+- **Weight and friction.** Mark load, unload, pivot, glide, flight and catch. For quiet holds check the projected mass center against actual support patches. In traveling steps allow it to leave the support area when momentum carries it into a reachable next contact. Compare left and right loading at direction changes. On a slick surface reduce push or permit travel. If measured contact forces exist, compare tangential demand with available friction under the current normal load.
+- **Footwork and floorwork.** Rotate around the ball or heel patch during pivots. Track intentional shoe travel against an independent path. For breaking, transfer support through palms, forearms, hips or shoulders before lifting the previous support. Verify that a freeze has plausible loaded contacts. On moving platforms evaluate locked contacts in the platform frame. Preserve sharp accents without snapping the pelvis across a planted foot.
+- **Jumps and drops.** Key compression, push, toe-off, free flight, first contact, load absorption and rebound. Use the whole-body mass center for free flight. A tuck can move the pelvis relative to it. Retiming the beat requires adjusting takeoff or flight duration. Recheck clearance and the landing load through ankle, knee and hip. Exclude assisted lifts, pole contact and scripted external impulses from the free-flight check.
+- **Turns and partnering.** Establish initial angular momentum through supporting contact. In a free turn account for changing inertia as limbs extend or gather. Avoid speed changes without a plausible cause. Check the axis, support pivot, head spotting and deceleration. For shared weight or lifts, plan both roots together, measure hand separation and review combined balance, handoff and catch.
+- **Performance.** Layer [expression and breath](performance.md#emotional-performance) above the base phrase before resolving contacts. Replay with a laugh, glance or interrupted line where appropriate. Avoid changing the landing or snapping an occupied hand. Compare identical input at different render rates with the same fixed simulation step.
+
+### Measure contact and flight
+
+Run `python3 path/to/scripts/check_dance_physics.py interval.json` on each uninterrupted interval. Use meters, seconds and a constant sample rate. Capture consecutive evaluated samples from the declared start through end. For a plant or pivot track a single loaded surface point in support space against a fixed target. For a glide supply one independently planned 3D target per frame. For flight use the world-space mass center with the project's gravity vector. Include only the unassisted airborne interval. The flight check fits a constant-gravity arc between the observed endpoints. It cannot establish that takeoff and landing forces were plausible.
+
+```json
+{"mode":"plant","start":10,"end":12,"fps":60,"tolerance_m":0.006,
+ "target":[0,0,0],"frames":[[10,0,0,0],[11,0.001,0,0],[12,0,0,0]]}
+```
+
+For `glide` replace target with `"targets":[[0,0,0],[0.02,0,0],[0.04,0,0]]`. For `flight` replace target with `"gravity":[0,-9.81,0]` for a Y-up example. Choose bounds from approved footage and rig scale. Exit 0 means the supplied interval met bounds, 1 reports drift or trajectory error and 2 rejects invalid data. Keep beat checks separate. Inspect contact switches and the frames outside each interval for abrupt corrections.
+
+Study [UnderPressure](https://github.com/InterDigitalInc/UnderPressure) for foot load estimation and skating cleanup, [MimicKit](https://github.com/xbpeng/MimicKit) for physical motion tracking and [BRACE](https://github.com/dmoltisanti/brace) for breakdance poses. Compare against actual rig motion before adopting research assumptions.
+
 ## Partners and groups
 
 Use a shared clock and separate roots. For a duet set a shared target per joined hand, solve reach from both bodies and blend into and out of the grip. Avoid circular constraints. Keep each partner's balance and permit the intended lead or follow delay. Test different heights, swaps, turns, blocked paths and one participant leaving.
