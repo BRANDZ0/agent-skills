@@ -49,3 +49,11 @@ Select only relevant groups from the action checker and use extra for individual
 ## Completeness review
 
 Before approval, run the [scope check](gameplay.md#automatic-scope) on the final revision. Re-read exclusions against the actual scenes and controls. Look for implied dependencies missing from the prompt, untested variants and silent placeholders. Trace each applicable guide to working output and inspect evidence from the target camera. Reopen the plan if a discovered action, item state or failure path is absent. Distinguish measured passes, failed checks, unverified work and intentionally excluded features.
+
+## Capture the combined action
+
+For a game with these systems, record an uninterrupted approach, stow, enter, steer, speak, brake, exit and re-equip sequence. Give each hand one target owner per phase. Log the transition event and the evaluated pose on both sides. Compare a normal run with a cancelled entry, a blocked exit and an interrupted line. Keep narrower requests to their relevant intervals.
+
+- Sample the same frame after final constraints. In Unreal use evaluated socket transforms after the skeletal mesh finishes updating. In Unity sample after the rig and animation jobs. In Blender use the evaluated armature at the corresponding frame. Convert to consistent units before comparison.
+- For a moving anchor transform the palm marker into socket space each frame and measure distance from its calibrated grip offset. Apply the same method to planted feet on moving supports and lower teeth relative to the jaw. Include angular error separately when rotation matters.
+- Use the existing trace format above for stable intervals. For releases compare pose and velocity across the boundary instead of counting free motion as drift. Pair trace failures with the frame, camera and active state. A clean trace cannot prove finger placement or visual quality.

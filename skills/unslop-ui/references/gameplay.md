@@ -6,7 +6,16 @@ Start with the project’s controls, event definitions, animation graph, skeleto
 
 The agent interprets the prompt and project. The helper inventories every linked guide and action group, suggests a starting set and checks the completed record. Do this internally. Never ask the user to populate forms.
 
-1. For a complete game start with game. Add any combination of character, sheet, cinematic, racing, survival, combat, hunting, sim, adventure, strategy or puzzle. For narrower work start with asset, character, ui or custom. These are suggestions. Use custom for unfamiliar mechanics. Inspect the catalog even if a profile fits.
+1. For a complete game start with game. Add any combination of character, sheet, cinematic, fps, closeup, environment, racing, survival, combat, hunting, sim, adventure, strategy or puzzle. For narrower work start with asset, character, ui or custom. These are suggestions. Use custom for unfamiliar mechanics. Inspect the catalog even if a profile fits.
+   | Profile | Add for | Example project-specific test for `extra` |
+   | --- | --- | --- |
+   | fps | First-person shooting and two-hand weapon contact | support_grip_after_interrupted_reload |
+   | racing | Driving and wheel contact, including non-racing cars | curb_strike_with_driver_regrip |
+   | closeup | Visible facial performance or dialogue | dental_alignment_during_laugh |
+   | environment | Traversable maps or realistic scenery | reverse_route_lod_and_collision |
+
+   Combine profiles for features that coexist. For a shooter with cars and a speaking driver use `init game fps racing closeup environment`. Add character for full-body locomotion and sheet for reference-based production. Adapt the examples to the actual interaction. Measure shared transitions such as stowing a held item before grabbing the wheel and restoring its state on exit.
+
 2. With Python 3.9+, run the following from a writable project evidence location, substituting actual script paths. Use fresh file names to avoid overwriting prior results. The second command follows the plan review. The last follows implementation and evidence collection.
 
 ```sh

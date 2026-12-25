@@ -21,3 +21,13 @@ Use eligibility → windup → commit → recovery. Before commitment, cancellat
 For reloads, define the exact transfer marker for each magazine or unit. Do not duplicate reserves on cancellation, animation replay or network correction. Check ammo plus reserves plus spent or dropped units against the initial total and pickups. Route accepted hits through [damage](damage.md) and [surface state](surfaces.md). Keep cosmetic particles separate from hit detection.
 
 Replay an empty use, mid-reload swap, blocked aim, moving target, late event, interrupted melee and pickup after drop. Test low frame rate and duplicate messages. Inspect the exact contact frame and compare owner, spectator and inventory counts.
+
+## First-person shooter pass
+
+Bind one gameplay aim direction and a muzzle transform to both views. Resolve the intended point from the camera, then check the path from the muzzle to that point against the world. A close obstruction wins. For simulated rounds sweep the traveled segment each simulation tick, resolve the earliest valid contact and stop or continue once according to the game's surface rules. Keep tracers, camera kick and hit indicators downstream of the accepted shot.
+
+Drive the weapon from the dominant grip. Apply sight alignment, breathing, inertia and recoil in a consistent space before solving the supporting arm to its moving socket. Keep elbow hints stable through aim extremes. Use a damped return evaluated at simulation time. Drive the support palm to the magazine during reload, release its old target and blend it back on contact. Author finger curls for each grip. Check the trigger finger independently. Avoid a loop where both hands and the weapon drive each other.
+
+Replay hip to sights while strafing past cover, fire, interrupt reload on both sides of the transfer marker, then resume sprint. Repeat at two render rates with identical timed input. Compare accepted shot IDs, blocked hits, ammo, sight return time and support-palm error. Inspect the view model, shadow and remote body together.
+
+Study [Strike Force](https://github.com/ClementLacoste7/StrikeForce) for match captures and scripted Blender setup, [Meteoric](https://github.com/alexjobe/meteoric) for a shared first-person body, [FPS Weapon Feel](https://github.com/HawkDev15/FPS_Weapon_Feel) for recoil and sway, [Technical Animation Project](https://github.com/nicolas-mancone/Technical-Animation-Project) for left-hand FABRIK and per-bone layering, [Unity FPS Foundation](https://github.com/fuchsteufelswild/Unity-FPS-Foundation) for weapon state and [Enhanced Projectile](https://github.com/HanYe0817/UE5-EnhancedProjectile) for projectile prediction.

@@ -39,3 +39,11 @@ Use shared occupant, ownership, input, damage, camera and save logic. Select pro
 | Fictional and space vehicles | Declare gravity, inertia, drag, attitude controls, energy and docking constraints. Verify coasting, reference-frame changes and control handoff. |
 
 Test idle, occupied, moving, disabled, abandoned and restored states where applicable. Never assume a wheeled suspension or ground plane for another vehicle family.
+
+## Match car handling to driver motion
+
+Use engine wheel forces or a custom solver with one owner per force. For a custom model sample each contact in fixed steps. Derive compression and compression rate from suspension travel, clamp spring plus damping load to nonnegative values and remove tire forces while airborne. Compute wheel slip from hub velocity relative to the road and tread speed. Stabilize near zero speed. Limit combined braking and cornering to the available grip for that load and surface. Apply forces at contact and derive visual wheel travel and rotation from the same simulation.
+
+Drive hand targets from rotating rim anchors and feet from moving pedals. At high steering angles schedule a release and regrip before reaching wrist limits. Blend the shifting hand to the lever and back. Test seat extremes, reversing, a curb under one wheel, braking mid-turn, wet pavement and landing. Compare suspension travel, tire load, stopping distance, wheel penetration and hand drift at two render rates from identical starts.
+
+Study [OSDS](https://github.com/simcruisegame/osds) for routes and drivetrain, [CARLA](https://github.com/carla-simulator/carla) for traffic scenarios, [Vehicle Physics](https://github.com/Atthree/VehiclePhysics) for suspension and grip, [CargoKing](https://github.com/DerKunde/CargoKing) for debugging forces, [VDrift](https://github.com/VDrift/vdrift) for simulation and [Ink Drift Tokyo](https://github.com/gazhenko/ink-drift-tokyo) for combined slip. Match the project's own art direction.

@@ -39,3 +39,11 @@ For articulated characters with physical falls, fit collision bodies to pelvis, 
 Capture animated pose and velocities at takeover. Disable competing root motion, capsule response and limb IK before dynamic simulation controls the same body. Test an impulse during sprint, jump and crouch, glancing contact at a wall, stairs and a second hit before settling. Check for explosive separation, tunneling, stretched limbs, neck flips, clothing failure and dropped props appearing twice.
 
 Require stable support and a settling window before selecting a face-up or face-down recovery. Sweep for capsule clearance, align root to pelvis, blend back through a matched pose and restore collision, input and camera once. Test blocked recovery and a permanently incapacitated state. Record target-engine evidence. A Blender preview or baked fall alone cannot verify runtime ragdolls.
+
+## Connect the gait to impacts
+
+Use stride distance and actual ground-relative speed to select a gait. On a moving support store each plant in the support frame. Adjust pelvis height for both reachable legs before solving knees and ankles. Release the heel into toe-off and clear stale anchors on jump, teleport or support loss. Blend upper-body actions above the spine while preserving root travel. Inspect turns, stops and stair descents with a carried item.
+
+At impact cache successive evaluated bone transforms. Transfer per-body linear and angular velocities into the physics pose and apply each accepted impulse once. For active bracing sweep toward nearby support within arm reach, fade drives as contact takes over and release on loss of support. Recover from a supported orientation with a clear capsule. Verify a side fall against a wall and a slope fall with a moving platform. Measure pose discontinuity across handoff, foot slide after recovery and time until input works.
+
+Study [ALS Refactored](https://github.com/Sixze/ALS-Refactored) for foot locks and pelvis offsets, [Bloodwake](https://github.com/BaeJongHo/Bloodwake) for directional hits, [ModArena](https://github.com/lommaj/ModArena) for bracing, [Spellrot](https://github.com/ibrews/spellrot-ue) for recovery and [Cinder Wardens animation tools](https://github.com/Legendo-1/ZSurvivalGame/tree/HEAD/SourceArt/AnimationTools) for skeleton preparation.
