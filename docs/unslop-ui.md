@@ -142,6 +142,8 @@ The sheet profile covers [setup and likeness checks](../skills/unslop-ui/referen
 
 ## What the agent loads
 
+Use `pole` for adult pole routines. The [pole contact checker](../skills/unslop-ui/scripts/check_pole.py) compares tracked surface points with fixed grips or authored slide paths in pole coordinates. Use `dance` alone for floor choreography.
+
 The character and sheet profiles now include [secondary body motion](../skills/unslop-ui/references/characters.md#secondary-body-motion) for adult rigs. Agents check breast and glute movement, clothing support, seated compression and recovery. The [release checker](../skills/unslop-ui/scripts/check_tissue.py) compares measured peaks and settling against reference limits per region. Add `dance` for foot placement, loop continuity and cancellation during requested dance animations.
 
 For a first-person game with cars, speaking characters and a realistic map, the agent can combine `game fps racing closeup environment`. The guides cover [weapon grip and recoil](../skills/unslop-ui/references/weapons.md), [driver contact and tire grip](../skills/unslop-ui/references/vehicles.md), [speech and skin](../skills/unslop-ui/references/performance.md), [gait and falls](../skills/unslop-ui/references/movement.md) and [map production](../skills/unslop-ui/references/realism.md). Each includes example repositories. The [combined replay](../skills/unslop-ui/references/verification.md#capture-the-combined-action) checks transitions such as switching from holding an item to steering.
@@ -156,6 +158,7 @@ For a first-person game with cars, speaking characters and a realistic map, the 
 | [Original asset production](../skills/unslop-ui/references/assets.md) | Blockout, source file, material checks and round-trip import |
 | [Gameplay readiness](../skills/unslop-ui/references/gameplay.md) | Planning actions, binding events, and checking coverage |
 | [Character sheet and likeness](../skills/unslop-ui/references/likeness.md) | Reference views, Meshy MCP, Blender source, skeleton and runtime checks |
+| [Adult pole dance](../skills/unslop-ui/references/pole.md) | Locked and sliding grips, raised and lowered legs, inversions, spinning poles, stage wardrobe and controlled exits |
 | [Character anatomy and hands](../skills/unslop-ui/references/characters.md) | Human proportions, rigging, deformation, grips and tool use |
 | [Locomotion and reactions](../skills/unslop-ui/references/movement.md) | Crouching, falls, impacts, physics and recovery |
 | [Vehicles and drivers](../skills/unslop-ui/references/vehicles.md) | Vehicle dynamics, seat transitions, steering and pedal contact |

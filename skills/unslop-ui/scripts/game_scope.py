@@ -25,6 +25,7 @@ OWNERS = {
     "damage": "damage blood",
     "verification": "motion_review",
     "movement": "movement impact jump ragdoll",
+    "pole": "pole_contact pole_spin pole_costume",
     "characters": "hands skeleton soft_tissue dance",
     "wardrobe": "gear clothing",
 }
@@ -40,6 +41,8 @@ PROFILES = {
     "ui": ("play voice verification", ""),
     "character": ("characters movement performance wardrobe assets gameplay verification",
                   "movement hands skeleton soft_tissue clothing impact jump ragdoll motion_review"),
+    "pole": ("pole characters movement wardrobe gameplay verification realism",
+             "pole_contact pole_spin movement skeleton hands soft_tissue dance clothing motion_review"),
     "dance": ("characters movement wardrobe gameplay verification",
               "movement skeleton soft_tissue dance clothing motion_review"),
     "fps": ("weapons characters movement damage gameplay assets realism lighting render",
