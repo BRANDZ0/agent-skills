@@ -47,7 +47,7 @@ PROFILES = {
     "sprint": ("characters movement gameplay verification", "movement animation sprint skeleton motion_review"),
     "brawl": ("brawl characters movement damage gameplay verification performance",
               "shove punch group_fight movement animation hands skeleton damage impact ragdoll emotion motion_review"),
-    "mature": ("cutscenes settings gameplay verification", "mature_scene"),
+    "mature": ("cutscenes voice settings gameplay verification", "mature_scene"),
     "character": ("characters movement performance wardrobe assets gameplay verification",
                   "movement animation hands skeleton soft_tissue emotion clothing impact jump ragdoll motion_review"),
     "pole": (DANCE_GUIDES + " pole realism", DANCE_GROUPS + " pole_contact pole_spin hands"),
