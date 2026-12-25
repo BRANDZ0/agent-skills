@@ -142,6 +142,8 @@ The sheet profile covers [setup and likeness checks](../skills/unslop-ui/referen
 
 ## What the agent loads
 
+The character and sheet profiles now include [secondary body motion](../skills/unslop-ui/references/characters.md#secondary-body-motion) for adult rigs. Agents check breast and glute movement, clothing support, seated compression and recovery. Add `dance` for foot placement, loop continuity and cancellation during requested dance animations.
+
 For a first-person game with cars, speaking characters and a realistic map, the agent can combine `game fps racing closeup environment`. The guides cover [weapon grip and recoil](../skills/unslop-ui/references/weapons.md), [driver contact and tire grip](../skills/unslop-ui/references/vehicles.md), [speech and skin](../skills/unslop-ui/references/performance.md), [gait and falls](../skills/unslop-ui/references/movement.md) and [map production](../skills/unslop-ui/references/realism.md). Each includes example repositories. The [combined replay](../skills/unslop-ui/references/verification.md#capture-the-combined-action) checks transitions such as switching from holding an item to steering.
 
 | Guide | Evidence to request |

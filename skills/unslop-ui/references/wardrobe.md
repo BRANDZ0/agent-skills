@@ -21,3 +21,5 @@ Give each item a compatible slot, socket and local offset, occupied volume, allo
 At the pickup marker bind once and disable conflicting world simulation. At release preserve world pose, detach once, restore collision safely and inherit appropriate motion. Reject incompatible slots without destroying the old item. Test rapid swaps, full inventory, interrupted equip, impact, drop and pickup again. Confirm one owner and one visible instance.
 
 Review idle, sprint, squat, seated steering, overhead reach, fall and get-up at full and reduced detail. Look inside sleeves and under straps during transitions. Reject visible clipping, detached hardware, rubber armor, inverted cloth and abrupt simulation changes.
+
+For fitted adult outfits, repeat the [secondary body motion checks](characters.md#secondary-body-motion) after swaps. Compare free motion, supported motion and seated compression. Reset stale garment offsets on replacement and keep rigid gear attached to its hard mount.
