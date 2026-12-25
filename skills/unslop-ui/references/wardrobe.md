@@ -23,3 +23,5 @@ At the pickup marker bind once and disable conflicting world simulation. At rele
 Review idle, sprint, squat, seated steering, overhead reach, fall and get-up at full and reduced detail. Look inside sleeves and under straps during transitions. Reject visible clipping, detached hardware, rubber armor, inverted cloth and abrupt simulation changes.
 
 For fitted adult outfits, repeat the [secondary body motion checks](characters.md#secondary-body-motion) after swaps. Compare free motion, supported motion and seated compression. Reset stale garment offsets on replacement and keep rigid gear attached to its hard mount.
+
+For layered garments, use one contact proxy per interacting layer and bind decorative seams and trim as followers. Fit the supported rest pose before adding inertia. Compare identical turns and sit-to-stand clips with each outfit. Flag double-applied compression, mesh tunneling, floating seams and lag after a garment swap.

@@ -9,7 +9,7 @@ GROUPS = {
     "turnaround": "face_front face_left face_right body_front body_left body_right body_back generate_sheet review_sheet_likeness verify_face_across_poses",
     "reference_match": "inspect_sheet compare_silhouette compare_face refine_geometry verify_export_likeness",
     "meshy": "record_owner_permission verify_meshy_connection confirm_transfer_scope track_model_task inspect_meshy_result blender_import",
-    "soft_tissue": "fit_tissue_weights test_breast_motion test_glute_motion test_contact_compression verify_tissue_settle verify_outfit_clearance",
+    "soft_tissue": "fit_tissue_weights test_breast_motion test_glute_motion test_contact_compression verify_tissue_settle verify_outfit_clearance compare_tissue_reference test_asymmetric_loading verify_release_trace",
     "dance": "dance_entry dance_foot_plant dance_loop_seam dance_cancel dance_recovery",
     "skeleton": "map_bones verify_bind verify_weights test_joint_limits reimport_rig",
     "jump": "jump_windup takeoff air_pose land recover_landing",

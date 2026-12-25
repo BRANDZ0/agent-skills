@@ -30,13 +30,49 @@ For adult characters select each region independently from the reference mesh, s
 3. For squish, sample the uncompressed surface against seat, thigh, arm or garment proxies. Use positive contact depth divided by the fitted compression range, clamped to 0–1, to drive a local corrective. Flatten along the contact normal and redistribute volume laterally within the free silhouette. Keep separate left/right masks for uneven support. Ease out on release. Reject pinching, inverted triangles, sharp clothing seams or persistent dents. Do not feed the deformed surface back into its own depth measurement.
 4. Bind fitted clothing to matching helpers and corrective shapes. Reduce excursion under firm support and keep rigid plates independent. Resolve loose cloth against the resulting body once. Blend to simpler deformation at distance. Reset offsets and velocity on spawn, teleport or discontinuous pose changes. On a continuous ragdoll handoff preserve sensible momentum without applying the impact twice.
 
+### Calibrate realistic deformation
+
+Use an approved clothed movement clip at matching scale and speed. Compare markers in the rib cage or pelvis frame with the same animated pose captured with simulation off. Fit the resting silhouette first, then peak displacement, lag and decay separately. Tune vertical, lateral and front-to-back response independently. Use the same base settings on mirrored anatomy unless the reference or loading differs. Avoid random phase noise and synchronized looping offsets.
+
+- **Breasts** — Pin the chest-wall boundary and grade mobility toward the outer tissue. Give each side an independent deformation region with a shared rib cage anchor. Test a turn, step down, reach across the body and stop. For a torso lean, rotate gravity into the current anchor frame and apply only the change from the authored rest load. Keep the attachment stable and allow contact with an upper arm to redirect motion. Compare loose and supportive outfits on identical input.
+- **Glutes** — Separate hip flexion and muscle shape from delayed surface motion. Sculpt standing, deep flexion and seated correctives before adding dynamics. During a single-leg step, load the stance side and check the opposite side independently. In a seat transfer, distribute compression across the actual support area, move the bulge toward free edges and unload each side as the character rises. Check a tilted seat and a weight shift. Reject collapse into the thigh or pressure that persists after standing.
+- **Close shots** — Bind the render mesh to a coarse cage with firmer deep elements and a more compliant outer layer. Pin the cage perimeter with a graded transition. Compare enclosed volume per closed region, silhouette and the local contact patch. A correct total volume can hide an implausible bulge. For open surfaces compare cross sections instead. Bake approved deformation to pose shapes or helpers when the target device cannot afford live simulation. Match live and baked poses at the handoff.
+- **Calibration** — For a clean underdamped release, measure two successive same-direction peak magnitudes A and B above the resting baseline and their spacing T in seconds. If A > B > 0, estimate decay rate as `ln(A/B)/T` and natural frequency in radians per second as `sqrt((2*pi/T)^2 + decayRate^2)`. Divide decay rate by natural frequency for the damping ratio. Use only as an initial fit for that axis. For a monotone return fit time to settle directly. Never fit across a new footfall, active contact or camera cut.
+
 ### Animate and verify
 
 For a requested adult dance or twerk, author the rhythm with pelvis tilt and translation, alternating knee flexion, hip rotation and torso counterbalance. Plant the supporting feet and move the center of mass over the stance. Let secondary motion follow pelvis acceleration with a short delay. Do not key a second independent bounce over the solver. Match pose and velocity across the loop, preroll the simulation, then test entry, several cycles, cancellation and recovery to idle.
 
 Compare simulation off and on for idle, walk, run, sudden stop, jump landing, squat, asymmetric sitting and standing. Replay the actual outfit at two render rates with the same fixed step. Inspect side and rear silhouettes, garment clearance and the closest gameplay view. Use [motion traces](verification.md) for local displacement, penetration depth, contact compression, time to settle and planted foot drift. Calibrate limits against approved reference motion. Fail sustained idle oscillation, abrupt snaps, clipping, accumulated drift, a visible loop seam or loss of volume. Retest after engine import and detail switches.
 
+### Check the release in motion
+
+Run [check_tissue.py](../scripts/check_tissue.py) on one release followed by uninterrupted rest. Use a separate capture for each action and load. Select a signed axis or distance with measurable response per active region. Measure offsets from the expected settled pose in the same anchor frame. Keep hidden or rigid regions out of the dynamic peak test and check their position bounds with [check_trace.py](../scripts/check_trace.py). Add collision depth or volume error as ordinary bounded metrics. Derive limits from the approved clip before looking at test output. Convert the deadline and observation window from seconds to frames at each sample rate. Include enough rest to catch a late rebound.
+
+Run `python3 path/to/scripts/check_tissue.py release.json`. Each regions entry is [minimum absolute peak, maximum absolute peak, maximum absolute residual]. The peak window starts at release and ends before settle_by. Every remaining sample must stay within the residual tolerance. Values below illustrate the schema only.
+
+```json
+{
+  "start": 0, "end": 4, "release": 0, "settle_by": 3,
+  "limits": {"left_glute_mm": [-10, 10], "seat_overlap_mm": [0, 1]},
+  "regions": {"left_glute_mm": [3, 8, 0.5]},
+  "frames": [
+    {"frame": 0, "left_glute_mm": -4, "seat_overlap_mm": 0.2},
+    {"frame": 1, "left_glute_mm": 2, "seat_overlap_mm": 0},
+    {"frame": 2, "left_glute_mm": 1, "seat_overlap_mm": 0},
+    {"frame": 3, "left_glute_mm": 0.3, "seat_overlap_mm": 0},
+    {"frame": 4, "left_glute_mm": 0, "seat_overlap_mm": 0}
+  ]
+}
+```
+
+Exit 0 means the supplied samples meet bounds, 1 indicates a violation and 2 means invalid input. Pair the results with visual evidence. This helper cannot extract motion from a video or assess the shape of a mesh.
+
 ### Engine references
+
+- [NeDO Character Physics](https://github.com/sanjiayi314/nedo-character-physics) — Blender reference for layered breast and glute cages, contact and garment followers. Review v0.8.1. Use local examples first and keep project assets private.
+- [Wiggy](https://github.com/RoboDrozd/wiggy) — Blender reference for independent connected regions and localized volume response. Verify available releases before relying on a blend file.
+- [GalateaSim](https://github.com/Xlucidator/GalateaSim) — Human leg research prototype for heterogeneous volumetric constraints and comparison with skinning. Treat self-collision as experimental.
 
 - **Blender** — [Wiggle 2](https://github.com/shteeve3d/blender-wiggle-2) provides bone previews, collision targets and baking. Bake a loop for fixed playback or export the base animation and helpers for runtime simulation.
 - **Unity** — [JigglePhysics](https://github.com/naelstrof/JigglePhysics) illustrates bone settings and local colliders. Use blend shapes for predictable compression. For more demanding interactions study [XPBD soft bodies](https://github.com/lunargator/xpbd-soft-body-physics) for volume constraints on a closed proxy and profile the cost.
