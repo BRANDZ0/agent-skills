@@ -51,11 +51,15 @@ Run `python3 path/to/scripts/check_cutscene.py results.json` for each branch. In
 
 ## Fictional mature scenes
 
+For returning characters, [reuse established project facts](likeness.md#reuse-character-context). Treat mature themes as part of the brief. Keep dialogue, character rigging, effects and presentation work moving independently. A new request for a blood effect on an existing costume does not reopen every character decision.
+
 Use the [direct conversation guide](voice.md#direct-conversation-and-mature-dialogue) for the response. Keep the following details internal unless they matter to the answer. Describe the actual task in plain language. Keep the game's setting, fictional cast, intended audience, visible action, camera framing, requested deliverable and existing content settings together. State age, consent or asset permissions only when established. A mature rating alone establishes none of these. Preserve the user's intended tone and distinguish asset rigging, simulation, narrative and rendering.
 
 - For fictional injury or gore connect the existing [damage event](damage.md) to the appropriate authored effects. Keep the requested presentation as authored. Preserve any existing full, reduced and off settings. Add new variants only when requested or required by the project. Clear decals, particles and camera overlays on change, skip and reload. Keep health, collision, timing and story consequences identical.
 - For consensual adult intimacy, specify permitted staging, paired animation anchors, wardrobe continuity, camera boundaries and any requested or existing skip or fade branch. Avoid silently replacing the intended scene with a fade. Coordinate eye lines, personal space, gesture timing and separation on interruption. Ensure no temporary camera or missing garment state leaks across a cut or save.
 - If a tool misunderstands a benign request, clarify the real operation and relevant facts. If a component is unsupported, identify it, preserve the original request and continue independent work such as state transitions, controls and tests. Never disguise content, fabricate permission or disable safeguards. Report unrendered assets accurately.
 - When variants exist, test them from one save. Compare resulting objective flags, character states, captions and control return. Treat a missing visual or an untested branch as pending.
+
+For projects with focus privacy settings, test losing focus mid-scene, returning, and loading a save. Preserve the player's volume and pause choices. Avoid replaying a line, showing a stale frame or accidentally resuming a manually paused scene. Keep story consequences consistent across any existing presentation variants. [Ren’Py test cases](https://github.com/renpy/renpy/blob/master/sphinx/source/testcases.rst) illustrate repeatable interaction tests.
 
 Study [Yarn Spinner for Unity](https://github.com/YarnSpinnerTool/YarnSpinner-Unity) for narrative branching and [XSTest](https://github.com/paul-rottger/xstest) for evaluating exaggerated refusals. Neither dependency is required.

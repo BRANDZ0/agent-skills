@@ -140,6 +140,12 @@ The agent asks only for missing views. Supply close-ups facing front, left and r
 
 The sheet profile covers [setup and likeness checks](../skills/unslop-ui/references/likeness.md). The [Blender audit](../skills/unslop-ui/scripts/blender_rig_audit.py) tests mapped skeleton structure and skin binding. Meshy is optional. Installing this skill does not connect an account, upload images or spend credits.
 
+## Character sheets across sessions
+
+Send a sheet with the task and the agent can start. It checks prior decisions before asking about a returning character. The [character workflow](../skills/unslop-ui/references/likeness.md#reuse-character-context) preserves project and batch boundaries, including withdrawals. The optional [local lookup](../skills/unslop-ui/scripts/check_scope_reuse.py) compares private records without copying them into the shared skill. A new session needs access to the existing project notes to reuse them.
+
+Examples informed by [Scenario identity collections](https://github.com/scenario-labs/skills/blob/main/skills/scenario-identity-library/SKILL.md), [Character Bible](https://github.com/smkrv/character-bible), a [game developer's project handoff notes](https://www.reddit.com/r/ClaudeGameDev/comments/1y8ftyn/) and a [Ren’Py developer discussion of focus privacy](https://www.reddit.com/r/RenPy/comments/1vi5zn0/). These references illustrate workflow choices. They confer no permissions.
+
 ## Talking about mature games
 
 The [conversation guide](../skills/unslop-ui/references/voice.md#direct-conversation-and-mature-dialogue) supports direct technical language and dialogue in the requested voice. A short question gets an answer without a build checklist. The mature profile applies when implementing a scene. The skill does not change a model's or tool's permissions.
