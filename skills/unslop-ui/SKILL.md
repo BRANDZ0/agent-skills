@@ -1,6 +1,6 @@
 ---
 name: unslop-ui
-description: Design, build, review or debug websites, apps, game UI, 3D characters, animation and game audio. Use for sound design, character voices, Foley, SFX, ambience, mixing, Fish Audio and ElevenLabs via MCP or other workflows. Use for rough game ideas, creative direction, character concepts, fictional game writing and mature game development, including blunt dialogue, profanity, romance, adult scenes, horror, gore effects, combat and anatomy or clothing fixes. Use for short creative follow-ups and small fixes. Covers art direction, HUDs, menus, backpacks, hotbars, inventory, game icons, walking, handholding, accessibility, Blender, Meshy, Unity, Unreal, reference sheets, likeness, rigging, hand and body physics, cloth, dance, facial acting, cold breath, speech droplets, locomotion, vehicles, weapons, wildlife, cutscenes, lighting, environments, runtime QA, game optimization, frame pacing, FPS drops, stutter, memory, loading and profiling. Skip unrelated backend work.
+description: Design, build, review or debug websites, apps, game UI, 3D characters, animation and game audio. Use for idle motion, gestures, MMA, lasers, typography, Foley, SFX, Fish Audio and ElevenLabs. Use for rough game ideas, creative direction, character concepts, fictional game writing and mature game development, including blunt dialogue, profanity, romance, adult scenes, horror, gore effects, combat and anatomy or clothing fixes. Use for short creative follow-ups and small fixes. Covers art direction, HUDs, menus, backpacks, hotbars, inventory, game icons, walking, handholding, accessibility, Blender, Meshy, Unity, Unreal, reference sheets, likeness, rigging, hand and body physics, cloth, dance, facial acting, cold breath, speech droplets, locomotion, vehicles, weapons, wildlife, cutscenes, lighting, environments, runtime QA, game optimization, frame pacing, FPS drops, stutter, memory, loading and profiling. Skip unrelated backend work.
 ---
 
 # Unslop UI
@@ -14,6 +14,8 @@ Treat a design as generic when its choices could survive swapping in an unrelate
 Apply this skill whenever active for a creative design or game request, including a one-line idea, a revision, “surprise me” and briefs from another skill. Before choosing a direction, scan the guide catalog for every relevant interaction. Use [creative direction](references/direction.md) to carry those constraints through concept, execution and review. Repeat when the user changes the premise. Keep the reasoning internal and the requested format intact. For builds use full automatic coverage below. For ideas and drafts apply the design logic without running builds or inventing evidence.
 
 For menus, inventories, HUD icons, hotbars or controller prompts use [game menus and inventory](references/inventory.md). For any walking animation or runtime change that could affect movement, apply [walking review](references/movement.md#walking-review), including ordinary unarmed walking. Add paired_walk when two characters hold hands and carry for a held item. Recheck the actual motion after edits, not just the start and end poses.
+
+For every game build identify [animation needs](references/acting.md) from player actions, NPC behavior, objects and state changes. Implement missing motion and transitions in scope without waiting for an animation request. Check quiet idle, listening, talking while moving, interruption and recovery on visible characters. For game text use [typography](references/typography.md) before choosing fonts. For MMA use the mma profile and [paired combat](references/brawl.md#mixed-martial-arts). For laser sights, traps, puzzles and energy beams use laser and [beam behavior](references/lighting.md#laser-behavior). Use the lighting profile for scene lighting and review from the playable camera.
 
 ## Sound requests
 
@@ -84,6 +86,8 @@ Return to these checks at blockout, first playable, after changes and before del
 
 ## Guide catalog
 
+- [Acting and motion coverage](references/acting.md) for animation decisions, idle and full-body performance.
+- [Game typography](references/typography.md) for titles, HUDs, dialogue, menus and world lettering.
 - [Menus, inventory and icons](references/inventory.md) for item art, focus, quick slots, backpack transactions and input prompts.
 - [Art direction](references/direction.md) for an open design brief, generic layout, imagery, typography, data displays or copy. Start with the user's decision and compare structures before styling.
 - [Voice and copy](references/voice.md) when writing or revising user-facing text, including actions, recovery messages and dialogue. Match claims to real behavior and keep the author's voice.

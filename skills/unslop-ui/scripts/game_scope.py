@@ -9,6 +9,8 @@ from check_actions import GROUPS, check, filled, unique_keys
 
 ROOT = Path(__file__).resolve().parents[1]
 OWNERS = {
+    "acting": "motion_plan body_acting",
+    "typography": "type_review",
     "inventory": "menu_flow item_ui icon_review",
     "optimization": "frame_budget runtime_resources",
     "audio": "audio dialogue soundscape",
@@ -18,7 +20,7 @@ OWNERS = {
     "garage": "garage turbo ecu electric_drive",
     "vehicles": "driving rider tracked trailer watercraft fixed_wing rotor rail",
     "tools": "tool shovel repair harvest",
-    "lighting": "lighting sun flashlight campfire",
+    "lighting": "lighting sun flashlight campfire laser",
     "surfaces": "glass fracture dirt",
     "wildlife": "wildlife tracking reptile snake bird_flight aquatic amphibian_jump multilegged",
     "settings": "settings display captions",
@@ -28,7 +30,7 @@ OWNERS = {
     "damage": "damage blood",
     "verification": "motion_review limb_review",
     "movement": "walk_review paired_walk movement impact jump ragdoll animation sprint",
-    "brawl": "shove punch group_fight",
+    "brawl": "shove punch group_fight mma",
     "pole": "pole_contact pole_spin pole_costume",
     "characters": "hands skeleton soft_tissue carry",
     "dance": "dance dance_floor dance_partner dance_group",
@@ -38,6 +40,11 @@ OWNERS = {
 DANCE_GUIDES = "dance performance characters movement wardrobe gameplay verification"
 DANCE_GROUPS = "movement animation skeleton soft_tissue dance emotion clothing cloth_motion motion_review"
 PROFILES = {
+    "acting": ("acting characters movement performance gameplay verification", "body_acting motion_plan animation skeleton motion_review"),
+    "typography": ("typography play voice verification", "type_review"),
+    "mma": ("brawl characters movement damage gameplay verification performance", "mma punch movement animation hands skeleton damage impact ragdoll emotion motion_review"),
+    "lighting": ("lighting render gameplay verification", "lighting"),
+    "laser": ("lighting gameplay render verification", "laser lighting"),
     "inventory": ("inventory play voice settings gameplay verification", "menu_flow item_ui icon_review"),
     "icons": ("inventory play assets verification", "icon_review"),
     "walk": ("movement characters gameplay verification", "movement animation hands skeleton motion_review"),
@@ -108,6 +115,19 @@ def template(profiles):
         a, b = PROFILES[name]
         use.update(a.split())
         groups.update(b.split())
+    if "game" in profiles:
+        use.add("lighting")
+    if "lighting" in use:
+        groups.add("lighting")
+    if set(profiles).intersection({"game", "ui", "inventory", "cinematic"}) or "captions" in groups:
+        use.add("typography")
+        groups.add("type_review")
+    if "game" in profiles or groups.intersection({"movement", "animation", "face", "emotion", "cutscene", "weapon", "driving", "tool"}):
+        use.add("acting")
+        groups.add("motion_plan")
+    if groups.intersection({"movement", "animation", "face", "emotion"}):
+        use.add("acting")
+        groups.add("body_acting")
     if "movement" in groups:
         groups.add("walk_review")
     if groups.intersection({"skeleton", "movement", "hands", "cutscene", "driving", "tool", "weapon", "rider"}):

@@ -6,9 +6,14 @@ Start with the project’s controls, event definitions, animation graph, skeleto
 
 The agent interprets the prompt and project. The helper inventories every linked guide and action group, suggests a starting set and checks the completed record. Do this internally. Never ask the user to populate forms.
 
-1. For a complete game start with game. Add any combination of inventory, icons, walk, paired_walk, optimize, breath, audio, dialogue, soundscape, character, cloth, carry, sprint, brawl, mature, sheet, emotion, dance, duet, crew, pole, cinematic, fps, closeup, environment, racing, survival, combat, hunting, sim, adventure, strategy or puzzle. For narrower work start with asset, character, ui or custom. These are suggestions. Use custom for unfamiliar mechanics. Inspect the catalog even if a profile fits.
+1. For a complete game start with game. Add any combination of acting, typography, mma, lighting, laser, inventory, icons, walk, paired_walk, optimize, breath, audio, dialogue, soundscape, character, cloth, carry, sprint, brawl, mature, sheet, emotion, dance, duet, crew, pole, cinematic, fps, closeup, environment, racing, survival, combat, hunting, sim, adventure, strategy or puzzle. For narrower work start with asset, character, ui or custom. These are suggestions. Use custom for unfamiliar mechanics. Inspect the catalog even if a profile fits.
    | Profile | Add for | Example project-specific test for `extra` |
    | --- | --- | --- |
+   | acting | Idle, listener and whole-body performance | interrupt_mid_gesture_while_carrying |
+   | typography | Game lettering, legibility and font selection | localized_scoreboard_at_max_scale |
+   | mma | Mixed martial arts encounters | interrupt_clinch_at_round_end |
+   | lighting | Exposure, surface response, moving shadows and readability | arena_camera_crosses_floodlight |
+   | laser | Optical puzzles, targeting and beams | moving_door_blocks_active_receiver |
    | inventory | Backpack, equipment, quick slots, storage or trading | sort_bag_with_selected_stack_bound |
    | icons | Item art, status symbols and input prompts | identify_locked_slot_at_minimum_scale |
    | walk | Grounded movement with optional carry | stop_on_moving_ramp |

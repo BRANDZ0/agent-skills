@@ -1,5 +1,7 @@
 # Game interfaces and feel
 
+For game lettering use [typography](typography.md) to choose and test type by role, language, distance and scene.
+
 For menu layouts, backpack interactions, quick access and icon families use [game menus and inventory](inventory.md).
 
 ## Design from the decision window

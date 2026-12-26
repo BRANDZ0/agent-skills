@@ -154,6 +154,12 @@ When active, Unslop UI considers the full guide catalog on each creative pass an
 
 Try “Design a courier backpack with a hotbar I can navigate with a controller” or “Two characters of different heights walk hand in hand up a ramp.” See [menus and icons](../skills/unslop-ui/references/inventory.md) and [walking review](../skills/unslop-ui/references/movement.md#walking-review). The inventory, icons, walk and paired_walk profiles can be combined with carry or game. Refresh saved scope plans for the new groups.
 
+## Animation, typography and arena effects
+
+Game builds now include a [motion inventory](../skills/unslop-ui/references/acting.md) and [typography review](../skills/unslop-ui/references/typography.md). The acting profile covers the whole body, including idle and listening. Use mma for [paired combat](../skills/unslop-ui/references/brawl.md#mixed-martial-arts) and laser for [beam interactions](../skills/unslop-ui/references/lighting.md#laser-behavior). Combine profiles as needed. Refresh saved scope templates for the new groups.
+
+Try “A corner coach watches a tired fighter answer a question between rounds. Keep one glove on the stool and make the scoreboard readable through the arena lights.” The skill should infer who moves, which contacts stay fixed, and which text needs testing on screen.
+
 ## Game optimization
 
 The game profile now includes frame pacing and resource checks. Use `optimize` for a focused performance pass. Try “Keep the city looking the same. Find what causes the hitch when I drive into the crowded market and compare the same route before and after.”

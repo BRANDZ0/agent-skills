@@ -6,6 +6,8 @@ Set detail by closest playable view, including photo mode, dialogue and first-pe
 - **Eyes:** fit lids to globe curvature, align iris size and gaze, check tear line, lashes, brows and catchlights. Let lids follow vertical gaze and meet on a blink. Limit convergence for near targets, release invalid targets and blend eyes into head turns. Check the profile for protrusion.
 - **Hands:** match nail beds to distal segments, curvature, cuticles, free edge and wear. Preserve fingertip pads and creases. Check nails under curl, thumb tap and glove swaps. Keep dirt and sheen tied to use. Inspect ears, hairline, beard, neck seams and accessories during head turns.
 
+For visible speakers and listeners use [whole-body acting](acting.md) even when only the dialogue changed.
+
 ## Bind dialogue
 
 For visible airflow or spit, mark exhalations, closed lips, nostril flow and accent releases on this same timeline. Use [breath and droplets](world.md#breath-and-droplets). A jaw opening on its own never proves exhalation.

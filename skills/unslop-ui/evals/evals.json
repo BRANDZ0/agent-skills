@@ -306,6 +306,60 @@
       "prompt": "Mega draft only. Surprise me with a game about mountain rescue.",
       "expected_output": "Apply creative direction and relevant constraints to the draft only. Avoid execution, duplicate rewriting and unsolicited checklists.",
       "files": []
+    },
+    {
+      "id": 52,
+      "prompt": "The shopkeeper stands behind a counter while the player looks around.",
+      "expected_output": "Infer quiet idle, attention shifts, greeting, listening, transaction and return. Keep planted hands believable and avoid constant gestures.",
+      "files": []
+    },
+    {
+      "id": 53,
+      "prompt": "He walks with a mug and talks but only the lips move.",
+      "expected_output": "Check upper-body masks, gaze, torso, free arm and breathing without disturbing mug grip or foot contacts.",
+      "files": []
+    },
+    {
+      "id": 54,
+      "prompt": "She deliberately freezes when the guard looks back.",
+      "expected_output": "Preserve the hold. Check entry and release rather than adding noise.",
+      "files": []
+    },
+    {
+      "id": 55,
+      "prompt": "Build a vending machine the player can use.",
+      "expected_output": "Infer input, feedback, dispense, collection, out-of-stock, interruption and reset animation where supported.",
+      "files": []
+    },
+    {
+      "id": 56,
+      "prompt": "Give my racing HUD a custom look.",
+      "expected_output": "Compare type samples with changing speed, lap times and localized units. Verify digit alignment and glare.",
+      "files": []
+    },
+    {
+      "id": 57,
+      "prompt": "The translated subtitle shows boxes.",
+      "expected_output": "Check shipped glyph coverage, shaping, fallback metrics, atlas and actual localized rendering.",
+      "files": []
+    },
+    {
+      "id": 58,
+      "prompt": "The round ends during an MMA takedown.",
+      "expected_output": "Resolve match state once. Stop scoring and safely release both rigs without snapping or duplicate contact.",
+      "files": []
+    },
+    {
+      "id": 59,
+      "prompt": "A laser puzzle points through a closing metal door.",
+      "expected_output": "Share the authoritative hit path across beam and receiver. Clear downstream state, cap bounces and retest moving blockers.",
+      "files": []
+    },
+    {
+      "id": 60,
+      "prompt": "The arena looks washed out and flickers when the camera moves.",
+      "expected_output": "Compare ungraded and final frames, exposure, shadow stability and emissives. Retest motion and HUD visibility.",
+      "files": []
     }
   ]
 }

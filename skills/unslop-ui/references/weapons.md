@@ -2,6 +2,8 @@
 
 Use the project's fictional combat rules. Define each item's stable identity, allowed slots, hand count, resource pool, compatible attachments, action states, collision filters and animations. Keep inventory, equipped model, world pickup, dropped instance and UI bound to the same state. Separate local first-person detail from the third-person silhouette while sharing action timing.
 
+For sight alignment and fictional beam emitters use [laser behavior](lighting.md#laser-behavior). A sight alone does not apply damage.
+
 ## Prepare the asset
 
 Author carry, ready, aim, use, empty, recovery, swap, stow and interrupted poses as applicable. Provide grip and support targets, prop pivots, sight line, effect origin, detachable pieces and holster anchors. Check gloved fingers, wrists, eye alignment and shoulder position during crouch, sprint, leaning, confined turns and camera changes. Release and reacquire the support hand for interactions. Re-evaluate sockets when an attachment changes. See [hands](characters.md).

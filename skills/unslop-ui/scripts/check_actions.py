@@ -5,6 +5,11 @@ from pathlib import Path
 import sys
 
 GROUPS = {
+    "motion_plan": "inventory_motion_triggers review_missing_transitions verify_motion_interruptions",
+    "body_acting": "review_rest_pose check_weight_transfer inspect_attention test_talk_listen inspect_frozen_channels verify_acting_recovery",
+    "type_review": "assign_type_roles compare_font_samples check_glyph_coverage verify_text_scale inspect_hud_digits inspect_localized_layout",
+    "mma": "fight_stance fight_range fight_evade fight_kick fight_clinch fight_takedown fight_ground fight_break fight_stoppage fight_reset",
+    "laser": "beam_source beam_obstruction beam_surface beam_endpoint beam_stop beam_replay",
     "menu_flow": "menu_entry_focus menu_navigate menu_back_restore menu_input_switch menu_interrupt menu_safe_area",
     "item_ui": "pack_open pack_move pack_split pack_merge pack_full pack_cancel pack_sort hotbar_assign hotbar_equip hotbar_deplete pack_save_restore pack_reconcile",
     "icon_review": "icon_family_compare icon_small_size icon_state_contrast icon_binding_fallback",
