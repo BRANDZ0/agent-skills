@@ -33,7 +33,7 @@
     },
     {
       "name": "unslop-ui",
-      "description": "Design distinctive interfaces, game HUDs, and 3D assets.",
+      "description": "Design interfaces and games, animate characters, debug 3D assets, and write or edit mature game dialogue in the requested voice.",
       "source": "./skills/unslop-ui",
       "strict": false,
       "skills": [

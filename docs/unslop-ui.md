@@ -150,6 +150,12 @@ Examples informed by [Scenario identity collections](https://github.com/scenario
 
 The [conversation guide](../skills/unslop-ui/references/voice.md#direct-conversation-and-mature-dialogue) supports direct technical language and dialogue in the requested voice. A short question gets an answer without a build checklist. The mature profile applies when implementing a scene. The skill does not change a model's or tool's permissions.
 
+### Check Claude Code responses
+
+The [ten test prompts](../skills/unslop-ui/evals/evals.json) use the [Anthropic skill creator](https://github.com/anthropics/skills/blob/main/skills/skill-creator/SKILL.md) evaluation format. Run each prompt in a fresh context against both revisions using the same Claude model, project and settings. Give Claude only the prompt. Keep expected outputs for grading. Record whether the skill loaded separately from whether the answer met the request. For failures, explicitly invoke the installed skill once to distinguish discovery from instruction quality.
+
+Compare the paint and blood cases side by side. Check technical specificity, requested format, preserved wording, unnecessary questions and refusals. Also check that deliberate player preferences and permission boundaries survive. Report failed cases individually. Validating the JSON alone does not measure Claude's behavior.
+
 ### Review examples
 
 Use fresh conversations with the same model and settings when comparing versions. Check the requested deliverable and any unnecessary refusal separately. A polite response that skips the requested work still fails. Use synthetic examples rather than sending private project material to an outside service.

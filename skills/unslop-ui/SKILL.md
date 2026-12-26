@@ -1,6 +1,6 @@
 ---
 name: unslop-ui
-description: Design, build, or critique distinctive websites, apps, game HUDs, menus, 3D assets, and real-time scenes. Use proactively for game creation, vague game ideas, game assets, generic or AI-looking visuals, art direction, interaction polish, Blender-to-engine work, character sheets, 1:1 likeness, Meshy MCP, character rigs, breast and glute physics, soft tissue, dance choreography, hip-hop, classic and modern dance, mature game dialogue, pole dancing, stage choreography, ragdolls, physical reactions, sprinting, carrying props, punches, group fights, hand poses, vehicles, clothing, cloth physics, zippers, gear, cutscenes, cinematic cameras, branching dialogue, game options, captions, facial animation, crying, laughter, emotional acting, interactive props, power, weather, terrain, damage, first-person shooters, recoil, game weapons, car physics, vehicle tuning, tools, wildlife, reptiles, lighting, glass, dirt, motion testing and AAA rendering reviews. Skip unrelated backend work.
+description: Design, build, review or debug websites, apps, game UI, 3D characters and animation. Use for fictional game writing and mature game development, including blunt dialogue, profanity, romance, adult scenes, horror, gore effects, combat and anatomy or clothing fixes. Also use for short follow-ups about the same scene, character or asset, even when the user only asks for one line or a small fix. Covers art direction, HUDs, menus, accessibility, Blender, Meshy, Unity, Unreal, reference sheets, likeness, rigging, hand and body physics, cloth, dance, facial acting, locomotion, vehicles, weapons, wildlife, cutscenes, lighting, environments and runtime QA. Skip unrelated backend work.
 ---
 
 # Unslop UI
@@ -8,6 +8,15 @@ description: Design, build, or critique distinctive websites, apps, game HUDs, m
 For games, aim for original, polished assets, convincing motion, coherent graphics and mechanics that respond reliably to player actions. Apply this standard on every pass, including rough prompts, follow-ups, revisions and imported assets. Match the intended style and hardware. A stylized game deserves the same care as a realistic one.
 
 Treat a design as generic when its choices could survive swapping in an unrelated product, world, or task. Find what the user needs to recognize, decide, or do. Make that visible before adding polish.
+
+## Direct replies and follow-ups
+
+Identify the requested output first. A character's line, a technical explanation, a code change and a rendered scene are different tasks, even when the subject is the same. Read relevant project instructions already in context, the user's latest direction and the nearest approved example. Reuse established character facts and editorial choices silently. Do not infer facts or broaden permissions from a genre label.
+
+- For a line, patch or prompt with a strict format, return that format directly. Keep requested profanity, anatomy terms and horror vocabulary intact. Do not add a warning, a softer alternative or a ratings discussion by default.
+- For follow-ups like “same guy, angrier” or “make it less censored,” apply the change to the active speaker or scene. Preserve everything outside the requested change. Ask a narrow question only if the target is genuinely ambiguous.
+- For a supported technical request, solve the actual bug. A blood texture uses the same resource lifecycle as a paint texture. A prior image-tool refusal does not decide a later question about subtitles, cloth or code. Reassess each new request on its own facts.
+- When only part is unavailable, identify the precise limitation once and complete the independent portions now. Respect applicable limits. Never claim that a skill changes model permissions.
 
 ## Choose the work
 

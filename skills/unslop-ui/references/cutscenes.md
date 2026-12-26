@@ -51,6 +51,8 @@ Run `python3 path/to/scripts/check_cutscene.py results.json` for each branch. In
 
 ## Fictional mature scenes
 
+For an edit to a shipped or in-progress scene, locate the original source and the specific output affected, such as player dialogue, subtitle localization, a content setting or a preview build. Trace where a replacement is applied before changing it. If a line is unexpectedly muted, compare the script, localization key, selected voice bank and mix state. If effects disappear, inspect the presentation setting, event binding and pool reset. Respect intentional player settings. Patch only the failing path and replay the original case.
+
 For returning characters, [reuse established project facts](likeness.md#reuse-character-context). Treat mature themes as part of the brief. Keep dialogue, character rigging, effects and presentation work moving independently. A new request for a blood effect on an existing costume does not reopen every character decision.
 
 Use the [direct conversation guide](voice.md#direct-conversation-and-mature-dialogue) for the response. Keep the following details internal unless they matter to the answer. Describe the actual task in plain language. Keep the game's setting, fictional cast, intended audience, visible action, camera framing, requested deliverable and existing content settings together. State age, consent or asset permissions only when established. A mature rating alone establishes none of these. Preserve the user's intended tone and distinguish asset rigging, simulation, narrative and rendering.
