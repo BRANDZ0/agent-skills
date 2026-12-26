@@ -5,6 +5,8 @@ from pathlib import Path
 import sys
 
 GROUPS = {
+    "frame_budget": "define_target_device capture_frame_baseline isolate_runtime_bottleneck compare_frame_pacing verify_gameplay_parity",
+    "runtime_resources": "profile_cold_load check_streaming_hitches compare_memory_snapshots stress_runtime_peak verify_sustained_play",
     "breath_fx": "align_exhale verify_inhale_gap compare_warm_cold test_breath_wind check_mouth_cover verify_droplet_trigger interrupt_breath inspect_breath_camera",
     "audio": "define_sound_identity compare_audio_takes inspect_audio_export audition_game_mix verify_audio_trigger",
     "dialogue": "lock_voice_identity verify_spoken_words check_line_delivery sync_dialogue_captions test_line_interrupt",

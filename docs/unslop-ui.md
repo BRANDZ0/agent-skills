@@ -146,6 +146,12 @@ Send a sheet with the task and the agent can start. It checks prior decisions be
 
 Examples informed by [Scenario identity collections](https://github.com/scenario-labs/skills/blob/main/skills/scenario-identity-library/SKILL.md), [Character Bible](https://github.com/smkrv/character-bible), a [game developer's project handoff notes](https://www.reddit.com/r/ClaudeGameDev/comments/1y8ftyn/) and a [Ren’Py developer discussion of focus privacy](https://www.reddit.com/r/RenPy/comments/1vi5zn0/). These references illustrate workflow choices. They confer no permissions.
 
+## Game optimization
+
+The game profile now includes frame pacing and resource checks. Use `optimize` for a focused performance pass. Try “Keep the city looking the same. Find what causes the hitch when I drive into the crowded market and compare the same route before and after.”
+
+The [optimization guide](../skills/unslop-ui/references/optimization.md) covers target devices, CPU and GPU diagnosis, memory, loading, server ticks and quality checks. The [frame checker](../skills/unslop-ui/scripts/check_frames.py) reads CSV captures without installing dependencies. Existing saved scope plans need to be reconciled against a fresh template to include the new guide and groups.
+
 ## Visible breath and speech droplets
 
 Try “The guard comes in from the snow halfway through a sentence, pulls his scarf down and laughs.” The [breath profile](../skills/unslop-ui/references/world.md#breath-and-droplets) guides exhale timing, local temperature and humidity, wind, fabric, fogged glass and occasional droplets. The [reference planner](../skills/unslop-ui/scripts/breath_events.py) converts authored cues into engine-independent spawn decisions. Rendering still requires a game project and particle system.

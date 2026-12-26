@@ -9,6 +9,7 @@ from check_actions import GROUPS, check, filled, unique_keys
 
 ROOT = Path(__file__).resolve().parents[1]
 OWNERS = {
+    "optimization": "frame_budget runtime_resources",
     "audio": "audio dialogue soundscape",
     "likeness": "sheet_intake turnaround reference_match meshy",
     "cutscenes": "mature_scene cutscene scene_skip scene_choices scene_checkpoint scene_network",
@@ -36,6 +37,7 @@ OWNERS = {
 DANCE_GUIDES = "dance performance characters movement wardrobe gameplay verification"
 DANCE_GROUPS = "movement animation skeleton soft_tissue dance emotion clothing cloth_motion motion_review"
 PROFILES = {
+    "optimize": ("optimization gameplay verification", "frame_budget runtime_resources"),
     "breath": ("world performance gameplay verification render", "breath_fx"),
     "audio": ("audio settings gameplay verification", "audio"),
     "dialogue": ("audio voice performance settings gameplay verification", "audio dialogue"),
@@ -45,7 +47,7 @@ PROFILES = {
               "sheet_intake turnaround reference_match meshy skeleton soft_tissue hands face clothing cloth_motion movement impact jump ragdoll motion_review"),
     "cinematic": ("cutscenes gameplay play voice realism lighting render settings performance",
                   "cutscene scene_skip emotion"),
-    "game": ("play voice assets gameplay settings render verification audio", "settings audio"),
+    "game": ("play voice assets gameplay settings render verification audio optimization", "settings audio frame_budget runtime_resources"),
     "asset": ("assets realism lighting render verification", "lighting"),
     "ui": ("play voice verification", ""),
     "cloth": ("wardrobe characters movement gameplay verification render",

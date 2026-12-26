@@ -216,6 +216,48 @@
       "prompt": "Give me only audio for a cold NPC breathing after a sprint.",
       "expected_output": "Deliver audio work alone. Do not initiate a particle build.",
       "files": []
+    },
+    {
+      "id": 37,
+      "prompt": "Optimize my game. Average 90 FPS but it freezes on the first explosion.",
+      "expected_output": "Compare cold and warm first use. Correlate the long frame with shader, streaming, allocation or simulation events. Preserve the effect and verify a cold retest.",
+      "files": []
+    },
+    {
+      "id": 38,
+      "prompt": "Same city at 720p and 1440p shows the same frame times. Make it faster.",
+      "expected_output": "Check caps and CPU or synchronization stalls with traces before changing art. Resolution alone does not prove the bottleneck.",
+      "files": []
+    },
+    {
+      "id": 39,
+      "prompt": "My multiplayer cars teleport at a steady 120 FPS.",
+      "expected_output": "Measure server tick tails, packet arrival and interpolation separately from local rendering. Preserve authority and collision.",
+      "files": []
+    },
+    {
+      "id": 40,
+      "prompt": "Memory goes up after each garage visit.",
+      "expected_output": "Repeat identical entry and exit cycles. Compare retained allocations after settling and verify that a bounded cache plateaus.",
+      "files": []
+    },
+    {
+      "id": 41,
+      "prompt": "My phone starts at 60 and drops after ten minutes.",
+      "expected_output": "Capture warmed device thermals, power and CPU/GPU pacing. Validate sustained performance and stable quality transitions.",
+      "files": []
+    },
+    {
+      "id": 42,
+      "prompt": "I only have source code. Can you guarantee 144 FPS now?",
+      "expected_output": "Make justified scoped fixes, provide a reproducible capture plan and leave hardware claims pending.",
+      "files": []
+    },
+    {
+      "id": 43,
+      "prompt": "My new build is faster after I turned off shadows and removed half the NPCs.",
+      "expected_output": "Flag non-equivalent workloads. Compare matched settings and crowd counts, reporting optional presets separately.",
+      "files": []
     }
   ]
 }

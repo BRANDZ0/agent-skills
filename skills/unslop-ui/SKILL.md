@@ -1,6 +1,6 @@
 ---
 name: unslop-ui
-description: Design, build, review or debug websites, apps, game UI, 3D characters, animation and game audio. Use for sound design, character voices, Foley, SFX, ambience, mixing, Fish Audio and ElevenLabs via MCP or other workflows. Use for rough game ideas, creative direction, character concepts, fictional game writing and mature game development, including blunt dialogue, profanity, romance, adult scenes, horror, gore effects, combat and anatomy or clothing fixes. Also use for short follow-ups about the same scene, character or asset, even when the user only asks for one line or a small fix. Covers art direction, HUDs, menus, accessibility, Blender, Meshy, Unity, Unreal, reference sheets, likeness, rigging, hand and body physics, cloth, dance, facial acting, cold breath, speech droplets, locomotion, vehicles, weapons, wildlife, cutscenes, lighting, environments and runtime QA. Skip unrelated backend work.
+description: Design, build, review or debug websites, apps, game UI, 3D characters, animation and game audio. Use for sound design, character voices, Foley, SFX, ambience, mixing, Fish Audio and ElevenLabs via MCP or other workflows. Use for rough game ideas, creative direction, character concepts, fictional game writing and mature game development, including blunt dialogue, profanity, romance, adult scenes, horror, gore effects, combat and anatomy or clothing fixes. Also use for short follow-ups about the same scene, character or asset, even when the user only asks for one line or a small fix. Covers art direction, HUDs, menus, accessibility, Blender, Meshy, Unity, Unreal, reference sheets, likeness, rigging, hand and body physics, cloth, dance, facial acting, cold breath, speech droplets, locomotion, vehicles, weapons, wildlife, cutscenes, lighting, environments runtime QA, game optimization, frame pacing, FPS drops, stutter, memory, loading and profiling. Skip unrelated backend work.
 ---
 
 # Unslop UI
@@ -35,6 +35,10 @@ For “continue,” a failed tool call or a misunderstood brief, use [resume int
 For a critique, return prioritized observations with evidence and concrete fixes. For a build or redesign, implement and verify the change. Preserve existing behavior, user content, brand rules, accessibility, and gameplay contracts. For web or app work use relevant guides directly. For game builds and asset edits follow the process below. For a narrow technical fix, preserve the approved design and change only the affected behavior.
 
 For conversation, brainstorming, prompt writing and script-only rewrites answer the actual request directly. Skip build inventories and runtime checks unless the user asks for them. For mature game requests use [direct conversation and dialogue](references/voice.md#direct-conversation-and-mature-dialogue). Keep the requested tone, including strong language when appropriate. Apply scene-specific guidance only to the work actually requested.
+
+## Runtime optimization
+
+For every playable build or runtime change apply [game optimization](references/optimization.md). Add the optimize profile for full builds, benchmarks, stutter reports and performance-sensitive changes. Match the scope to the affected systems. Establish target hardware and frame budget, reproduce a slow path, measure, fix the limiting work and repeat the same capture. Protect visual identity, input response and simulation correctness. Never claim a speedup without comparable evidence. Skip benchmarks for static art, writing and prompt-only work.
 
 ## Automatic game coverage
 

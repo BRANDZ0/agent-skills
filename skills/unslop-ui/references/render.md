@@ -4,6 +4,8 @@ For a requested AAA pass, inventory the entire visible pipeline, including small
 
 ## Baseline
 
+Use [runtime profiling](optimization.md) for before and after captures, bottleneck isolation and frame checks.
+
 Lock a repeatable camera path, hardware, build, resolution, quality preset, and seed. Capture bright and dark frames plus motion. Include the busiest scene and a cold traversal. Derive milliseconds per frame as 1000 divided by target FPS. At 60 FPS the whole frame has about 16.7 ms. Track CPU and GPU separately, frame-time percentiles, hitches, peak resident memory, and streaming pressure.
 
 ## Work in this order
