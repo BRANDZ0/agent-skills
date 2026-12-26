@@ -146,6 +146,10 @@ Send a sheet with the task and the agent can start. It checks prior decisions be
 
 Examples informed by [Scenario identity collections](https://github.com/scenario-labs/skills/blob/main/skills/scenario-identity-library/SKILL.md), [Character Bible](https://github.com/smkrv/character-bible), a [game developer's project handoff notes](https://www.reddit.com/r/ClaudeGameDev/comments/1y8ftyn/) and a [Ren’Py developer discussion of focus privacy](https://www.reddit.com/r/RenPy/comments/1vi5zn0/). These references illustrate workflow choices. They confer no permissions.
 
+## Visible breath and speech droplets
+
+Try “The guard comes in from the snow halfway through a sentence, pulls his scarf down and laughs.” The [breath profile](../skills/unslop-ui/references/world.md#breath-and-droplets) guides exhale timing, local temperature and humidity, wind, fabric, fogged glass and occasional droplets. The [reference planner](../skills/unslop-ui/scripts/breath_events.py) converts authored cues into engine-independent spawn decisions. Rendering still requires a game project and particle system.
+
 ## Game audio
 
 Ask for “a tired motel clerk hiding a laugh, a sticky key drawer and rain outside the office” or “make the starter motor recognizable from inside and outside the car.” The [audio guide](../skills/unslop-ui/references/audio.md) covers casting, sound design, MCP tool selection, physical layers, variants, spatial playback and listening tests. It works with existing tools and adds no accounts, subscriptions or background calls.

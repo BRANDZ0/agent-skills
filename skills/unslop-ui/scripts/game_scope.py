@@ -22,7 +22,7 @@ OWNERS = {
     "settings": "settings display captions",
     "performance": "face emotion crying laughter",
     "devices": "phone power",
-    "world": "weather temperature water ice snow trees",
+    "world": "breath_fx weather temperature water ice snow trees",
     "damage": "damage blood",
     "verification": "motion_review limb_review",
     "movement": "movement impact jump ragdoll animation sprint",
@@ -36,6 +36,7 @@ OWNERS = {
 DANCE_GUIDES = "dance performance characters movement wardrobe gameplay verification"
 DANCE_GROUPS = "movement animation skeleton soft_tissue dance emotion clothing cloth_motion motion_review"
 PROFILES = {
+    "breath": ("world performance gameplay verification render", "breath_fx"),
     "audio": ("audio settings gameplay verification", "audio"),
     "dialogue": ("audio voice performance settings gameplay verification", "audio dialogue"),
     "soundscape": ("audio settings world gameplay verification", "audio soundscape"),

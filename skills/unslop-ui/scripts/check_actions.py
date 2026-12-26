@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 
 GROUPS = {
+    "breath_fx": "align_exhale verify_inhale_gap compare_warm_cold test_breath_wind check_mouth_cover verify_droplet_trigger interrupt_breath inspect_breath_camera",
     "audio": "define_sound_identity compare_audio_takes inspect_audio_export audition_game_mix verify_audio_trigger",
     "dialogue": "lock_voice_identity verify_spoken_words check_line_delivery sync_dialogue_captions test_line_interrupt",
     "soundscape": "verify_sound_variation listen_loop_boundary test_audio_distance check_audio_transition stress_voice_budget",

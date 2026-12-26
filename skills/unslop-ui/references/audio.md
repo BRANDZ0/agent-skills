@@ -30,6 +30,8 @@ Keep display text clean. Maintain separate synthesis text for pronunciations, nu
 
 Record efforts separately by action and recovery. A shove starts with a braced inhale and a short expelled breath at contact. A laugh that turns to crying can break its rhythm before the voice cracks. Leave space for the next line. Avoid stacking a generated breath with an identical animation-triggered one. For exchanges keep separate stems, interruption points and room returns. Stop stale barks when their reason disappears.
 
+When a character is visible, share marked exhalations and forceful releases with [breath effects](world.md#breath-and-droplets). Use the playback clock before mixer volume or spatial attenuation so muting dialogue does not stop animation.
+
 Verify by ear against the script and use transcription as a second check. Align captions, jaw, lips and breath to the final edited take. [Rhubarb](https://github.com/DanielSWolf/rhubarb-lip-sync) offers 2D mouth cues. Map to the actual rig and refine closures and transitions for 3D. Recheck after localization, speed edits, skip, pause and save reload. Follow [acting](performance.md) and [captions](settings.md).
 
 ## Build the event

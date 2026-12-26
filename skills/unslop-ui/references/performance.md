@@ -8,6 +8,8 @@ Set detail by closest playable view, including photo mode, dialogue and first-pe
 
 ## Bind dialogue
 
+For visible airflow or spit, mark exhalations, closed lips, nostril flow and accent releases on this same timeline. Use [breath and droplets](world.md#breath-and-droplets). A jaw opening on its own never proves exhalation.
+
 1. Read the actual localized line and timed phoneme or mouth-shape cues when available. Map the rig’s jaw, lip seal, rounding, stretch, tongue and cheek controls. If only text is available, mark estimated timing as provisional. Preserve silence.
 2. Blend neighboring sounds with short anticipation. Test closed lips for M/B/P, lower lip against upper incisors for F/V, rounded vowels, wide vowels and a relaxed pause. Avoid doubling jaw rotation through both bones and shapes.
 3. Share playback time with [captions](settings.md). Layer emotion, breath, blink and gaze without overriding speech closures. On interruption clear the old cue track, blend to the next expression and release look targets. Rebind after speaker or language changes.

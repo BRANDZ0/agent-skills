@@ -186,6 +186,36 @@
       "prompt": "Review my WAVs but you cannot play audio here.",
       "expected_output": "Report measured findings and pending listening checks. Avoid claims of realism or final mix approval.",
       "files": []
+    },
+    {
+      "id": 32,
+      "prompt": "A guard sprints through snow, whispers into his scarf and enters a heated car.",
+      "expected_output": "Select breath. Use recovery timing, scarf vents and local air. Fade new mist in the cabin without dragging existing puffs.",
+      "files": []
+    },
+    {
+      "id": 33,
+      "prompt": "She shouts into the wind, turns mid-word and spits once in close-up.",
+      "expected_output": "Use one marked spit release. Separate ballistic droplets from wind-driven mist. Old emissions stay in world space.",
+      "files": []
+    },
+    {
+      "id": 34,
+      "prompt": "Mute the cutscene and replay the laugh through an oxygen mask.",
+      "expected_output": "Keep timing on the performance clock. Use only real mask outlets, avoid double emissions on replay and do not invent external flow.",
+      "files": []
+    },
+    {
+      "id": 35,
+      "prompt": "Add realistic talking to a warm indoor interview.",
+      "expected_output": "Preserve clean speech with no automatic visible mist or constant saliva spray.",
+      "files": []
+    },
+    {
+      "id": 36,
+      "prompt": "Give me only audio for a cold NPC breathing after a sprint.",
+      "expected_output": "Deliver audio work alone. Do not initiate a particle build.",
+      "files": []
     }
   ]
 }
