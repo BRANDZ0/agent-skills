@@ -5,6 +5,11 @@ from pathlib import Path
 import sys
 
 GROUPS = {
+    "npc_route": "npc_plan npc_clearance npc_turn npc_yield npc_replan npc_unreachable npc_arrive npc_resume",
+    "death": "death_commit death_stop_tasks death_release_props death_pose_transfer death_settle death_persist death_replay",
+    "object_use": "object_origin object_affordance object_change object_cancel object_persist",
+    "handoff": "gift_reserve gift_retrieve gift_offer gift_accept gift_stow gift_full gift_interrupt gift_replay",
+    "tape": "tape_find_end tape_unwind tape_anchor tape_conform tape_tear tape_remaining tape_restore",
     "canopy": "tree_seed_variants branch_join branch_bend leaf_attach leaf_wind canopy_lod",
     "tree_climb": "climb_approach climb_reach climb_transfer climb_fork climb_rest climb_descend climb_release climb_support_loss",
     "sticks": "stick_detach stick_pickup stick_carry stick_drop stick_persist",

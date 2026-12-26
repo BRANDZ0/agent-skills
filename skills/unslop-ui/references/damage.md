@@ -1,5 +1,7 @@
 # Resolve each hit once
 
+For terminal outcomes use [death and interruption](npc.md#death-and-interruption) before generic recovery logic.
+
 Create a single authoritative result per event and target. Record event ID, cause, time, contact, surface, affected region, incoming direction and severity. Apply project eligibility, armor, immunity and health rules in a documented order. Clamp health, handle incapacity or death once and distribute the same result to animation, HUD, sound, captions and optional effects. Repeated networking or collision callbacks must not repeat a hit.
 
 ## Fall damage

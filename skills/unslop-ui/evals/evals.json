@@ -456,6 +456,60 @@
       "prompt": "Only make a static branch asset for Blender.",
       "expected_output": "Produce a stable branch with bark, twig attachments and sensible pivot. Exclude unsupported runtime climbing and hull systems.",
       "files": []
+    },
+    {
+      "id": 77,
+      "prompt": "Walk to the vendor behind a fence.",
+      "expected_output": "Find a reachable interaction pose via a gate. Reject corner cuts, stop short and face the vendor.",
+      "files": []
+    },
+    {
+      "id": 78,
+      "prompt": "The doorway closes while two NPCs approach each other.",
+      "expected_output": "Yield consistently, release reservations and replan if blocked. No oscillation, phasing or teleports.",
+      "files": []
+    },
+    {
+      "id": 79,
+      "prompt": "The shop is inaccessible today.",
+      "expected_output": "Handle an unreachable goal without walking forever or completing the interaction at a distance.",
+      "files": []
+    },
+    {
+      "id": 80,
+      "prompt": "After the mission the courier gives me a key.",
+      "expected_output": "Infer a believable source, retrieval, offer, contact, transfer and stow. Preserve key identity.",
+      "files": []
+    },
+    {
+      "id": 81,
+      "prompt": "My inventory fills just as I accept.",
+      "expected_output": "Revalidate capacity and reserve or return the same item. Do not duplicate rewards on retry.",
+      "files": []
+    },
+    {
+      "id": 82,
+      "prompt": "Kill the courier mid-handoff and reload.",
+      "expected_output": "Resolve event order, stop navigation, release grips and preserve one correct owner. Verify a recovery path for essential quest items.",
+      "files": []
+    },
+    {
+      "id": 83,
+      "prompt": "Use tape to seal a carton.",
+      "expected_output": "Animate locating the edge, paying out length, adhering to surfaces, tearing and pressing. Save remaining roll and applied strip separately.",
+      "files": []
+    },
+    {
+      "id": 84,
+      "prompt": "It is a cassette tape. Put it in a player.",
+      "expected_output": "Use cassette orientation, insertion, lock, playback and eject. Do not use adhesive tape logic.",
+      "files": []
+    },
+    {
+      "id": 85,
+      "prompt": "Finish the scene without me listing every animation.",
+      "expected_output": "Fill in relevant entry, interaction, failure, interruption and exit behaviors. Run regression checks and report evidence honestly.",
+      "files": []
     }
   ]
 }

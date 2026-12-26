@@ -1,5 +1,7 @@
 # Grounded motion and physical reactions
 
+For autonomous travel apply [NPC navigation](npc.md) before gait selection. Keep path intent, accepted motion and visual pose consistent.
+
 ## Movement set
 
 Use [tree climbing](forest.md#climbing) for moving supports and [swimming](lake.md#swimming) for buoyant movement. On a fall from a branch, release the hold before resolving water entry. Never run the land and swim root controllers together.

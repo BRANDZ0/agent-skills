@@ -1,6 +1,6 @@
 ---
 name: unslop-ui
-description: Design, build, review or debug websites, apps, game UI, 3D characters, animation and game audio. Use for idle motion, gestures, MMA, spray reactions, animal behavior, twisted limbs, lasers, typography, Foley, SFX, Fish Audio and ElevenLabs. Use for rough game ideas, creative direction, character concepts, fictional game writing and mature game development, including blunt dialogue, profanity, romance, adult scenes, horror, gore effects, combat and anatomy or clothing fixes. Use for trees, climbing, lakes, swimming, jet skis, rowing, creative follow-ups, HUDs, menus, backpacks, hotbars, inventory, game icons, walking, handholding, accessibility, Blender, Meshy, Unity, Unreal, reference sheets, likeness, rigging, hand and body physics, cloth, dance, facial acting, cold breath, speech droplets, locomotion, vehicles, weapons, wildlife, cutscenes, lighting, environments, runtime QA, game optimization, frame pacing, FPS drops, stutter, memory, loading and profiling. Skip unrelated backend work.
+description: Design, build, review or debug websites, apps, games, UI, 3D assets, characters, animation and audio. Use for creative direction, rough ideas and short follow-ups. Covers NPC pathfinding, obstacle avoidance, death, mission rewards, handoffs, object interactions, tape, inventory, menus, HUDs, icons, fonts, accessibility, Blender, Meshy, Unity, Unreal, reference sheets, likeness, physics, limb defects, locomotion, facial acting, clothing, dance, combat, vehicles, wildlife, lighting, weather, trees, climbing, watercraft, Fish Audio, ElevenLabs, SFX, game optimization and runtime QA. Includes fictional mature game development, dialogue, profanity, horror, romance, adult scenes and anatomy fixes. Also covers MMA, idle gestures, sprays, lasers, cold breath, clothing physics, facial expressions, handholding, ragdolls, hotbars, lakes, jet skis, rowing, Foley, ambience, frame pacing, loading and memory. Skip unrelated backend work.
 ---
 
 # Unslop UI
@@ -20,6 +20,12 @@ For every game build identify [animation needs](references/acting.md) from playe
 For every interactive action trace what happens to the actor, target, held item and surroundings, including misses, interruptions and recovery. For aerosol, pepper spray, hose or liquid tools use [spray responses](references/spray.md) and spray. For animal encounters use animal and [animal acting](references/wildlife.md#animal-acting). For combat use [style selection](references/brawl.md#fighting-styles). When a character holds anything verify reach, signed joint limits, fingers, planted feet and released poses using [limb integrity](references/characters.md#limb-integrity). Treat unresolved distortion as a failed check.
 
 For forests, tree assets, climbable branches, sticks and leaves use [trees and climbing](references/forest.md). For lakes, shorelines, underwater play, floating props, swimming or boats use [water and watercraft](references/lake.md). Infer the applicable profiles from the action. Connect transitions such as a broken branch falling into a lake or a swimmer boarding a boat. Preserve static asset scope.
+
+## Complete the gameplay loop
+
+For each playable build and follow-up proactively implement missing in-scope behaviors, animations, feedback and recovery needed for the interaction to work naturally. Trace what happens before, during and after each action, including failure, interruption, save and retry. Follow the consequences into adjacent systems. Preserve explicit limits, established mechanics and intentional stillness. Do not wait for the user to report obvious gaps. Run the affected path, fix defects at their cause and rerun it plus nearby regressions. Distinguish tested outcomes from pending checks.
+
+Apply [NPC movement and death](references/npc.md) for autonomous travel, avoidance, arrival and lifecycle changes. For real props, mission gifts and consumables use [object continuity](references/objects.md). Never materialize a physical reward in an empty hand without a source or an established fictional effect. Combine npc, handoff, objects, tape and death as applicable.
 
 ## Sound requests
 
@@ -90,6 +96,8 @@ Return to these checks at blockout, first playable, after changes and before del
 
 ## Guide catalog
 
+- [NPC movement and death](references/npc.md) for route choice, crowds, getting stuck and terminal states.
+- [Object continuity](references/objects.md) for storage, retrieval, handoffs, tape and persistent changes.
 - [Trees and climbing](references/forest.md) for growth, branches, foliage and moving holds.
 - [Water and watercraft](references/lake.md) for lakes, swimming, jet skis and rowing.
 - [Sprays and surface responses](references/spray.md) for fluid tools, character reactions and persistent marks.

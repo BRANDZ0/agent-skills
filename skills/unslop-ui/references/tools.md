@@ -1,5 +1,7 @@
 # Give each tool a physical task
 
+Apply [object continuity](objects.md) for source, storage, use and interrupted work. For adhesive tape track the roll and applied strip separately.
+
 Define the working end, exposed handle length, primary and sliding hand anchors, reach, swing clearance, compatible materials, effort, wear, feedback and cancellation. Match the grip and stance to load. Preview the reachable work surface. Do not reward an animation that misses or passes through an obstruction.
 
 ## Shovel example

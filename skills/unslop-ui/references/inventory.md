@@ -1,5 +1,7 @@
 # Game menus, inventory and icons
 
+For physical quest rewards and visible equipment changes use [object continuity](objects.md#mission-handoff). Check retrieval, contact, capacity and persistence together.
+
 ## Design for the player's next decision
 
 Identify the game, camera, input, reading distance, screen constraints and three most frequent actions. Inspect the actual world, title treatment, item models and existing controls. For open briefs compare two different structures internally. Choose by time to act, legibility and fit with the game. Avoid shipping the same translucent panels, centered card grid, neon outlines or random rarity gradients in unrelated games.

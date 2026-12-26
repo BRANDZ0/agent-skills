@@ -6,9 +6,14 @@ Start with the project’s controls, event definitions, animation graph, skeleto
 
 The agent interprets the prompt and project. The helper inventories every linked guide and action group, suggests a starting set and checks the completed record. Do this internally. Never ask the user to populate forms.
 
-1. For a complete game start with game. Add any combination of forest, tree_climb, sticks, lake, swim, watercraft, jet_ski, rowboat, spray, spray_reaction, spray_surface, animal, fight_style, acting, typography, mma, lighting, laser, inventory, icons, walk, paired_walk, optimize, breath, audio, dialogue, soundscape, character, cloth, carry, sprint, brawl, mature, sheet, emotion, dance, duet, crew, pole, cinematic, fps, closeup, environment, racing, survival, combat, hunting, sim, adventure, strategy or puzzle. For narrower work start with asset, character, ui or custom. These are suggestions. Use custom for unfamiliar mechanics. Inspect the catalog even if a profile fits.
+1. For a complete game start with game. Add any combination of npc, death, objects, handoff, tape, forest, tree_climb, sticks, lake, swim, watercraft, jet_ski, rowboat, spray, spray_reaction, spray_surface, animal, fight_style, acting, typography, mma, lighting, laser, inventory, icons, walk, paired_walk, optimize, breath, audio, dialogue, soundscape, character, cloth, carry, sprint, brawl, mature, sheet, emotion, dance, duet, crew, pole, cinematic, fps, closeup, environment, racing, survival, combat, hunting, sim, adventure, strategy or puzzle. For narrower work start with asset, character, ui or custom. These are suggestions. Use custom for unfamiliar mechanics. Inspect the catalog even if a profile fits.
    | Profile | Add for | Example project-specific test for `extra` |
    | --- | --- | --- |
+   | npc | Autonomous travel and arrival | detour_around_parked_van |
+   | death | Terminal character events | die_while_opening_door |
+   | objects | Interactive props and resources | reload_partly_used_object |
+   | handoff | Mission props and gifts | giver_interrupted_before_commit |
+   | tape | Adhesive rolls and strips | tear_across_moving_seam |
    | forest | Tree families, canopy and seasonal variants | leaf_cluster_survives_lod |
    | tree_climb | Branch contacts and traversal | lose_support_above_water |
    | sticks | Portable wood and debris | drop_stick_in_current |
@@ -50,6 +55,8 @@ The agent interprets the prompt and project. The helper inventories every linked
    | racing | Driving and wheel contact, including non-racing cars | curb_strike_with_driver_regrip |
    | closeup | Visible facial performance or dialogue | dental_alignment_during_laugh |
    | environment | Traversable maps or realistic scenery | reverse_route_lod_and_collision |
+
+   For games with moving NPCs include npc. Include death for actors that can die and handoff for physical mission exchanges. Do not infer a lethal system for every game. For nonphysical grants keep direct feedback. Follow the object through rejected, cancelled and repeated actions. For each supported mode close obvious gaps before delivery.
 
    Combine forest and lake for a wooded shoreline. Add tree_climb for interactive holds and sticks for detached objects. For a rideable jet ski or rowboat use the matching profile, which already includes hull checks. Add swim when riders can enter the water.
 

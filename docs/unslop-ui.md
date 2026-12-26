@@ -170,6 +170,12 @@ Use [forest, tree_climb and sticks](../skills/unslop-ui/references/forest.md) fo
 
 Try “Climb a willow over a lake, drop a stick, swim to a rowboat and row past a jet ski.” Verify the moving holds, stick identity, water entry, grip transfer, oar timing and wake response together.
 
+## NPCs, rewards and everyday objects
+
+Use [npc and death](../skills/unslop-ui/references/npc.md) for routing around obstacles, stopping naturally, recovery and terminal events. Use [objects, handoff and tape](../skills/unslop-ui/references/objects.md) for physical props, storage, consumables and quest transfers. Reconcile older plans against a new template.
+
+Try “A courier walks through a busy station, retrieves a taped envelope from a satchel and hands it over.” Check the approach, a closing door, a full bag, the actual transfer, a cancelled exchange and reload. The [handoff checker](../skills/unslop-ui/scripts/check_handoff.py) reviews exported events for one physical reward.
+
 ## Game optimization
 
 The game profile now includes frame pacing and resource checks. Use `optimize` for a focused performance pass. Try “Keep the city looking the same. Find what causes the hitch when I drive into the crowded market and compare the same route before and after.”

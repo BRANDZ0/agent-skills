@@ -9,6 +9,8 @@ from check_actions import GROUPS, check, filled, unique_keys
 
 ROOT = Path(__file__).resolve().parents[1]
 OWNERS = {
+    "npc": "npc_route death",
+    "objects": "object_use handoff tape",
     "forest": "canopy tree_climb sticks",
     "lake": "lake_surface swim_motion jet_ski rowing hull_motion",
     "spray": "spray spray_reaction spray_surface",
@@ -43,6 +45,11 @@ OWNERS = {
 DANCE_GUIDES = "dance performance characters movement wardrobe gameplay verification"
 DANCE_GROUPS = "movement animation skeleton soft_tissue dance emotion clothing cloth_motion motion_review"
 PROFILES = {
+    "npc": ("npc movement characters acting gameplay verification", "npc_route movement animation skeleton motion_review"),
+    "death": ("npc damage movement characters acting gameplay verification", "death impact animation skeleton motion_review"),
+    "objects": ("objects gameplay verification acting", "object_use motion_plan"),
+    "handoff": ("npc objects inventory characters movement acting gameplay verification", "npc_route object_use handoff movement animation hands carry skeleton motion_review"),
+    "tape": ("objects tools characters movement acting gameplay verification", "object_use tape tool hands carry animation skeleton motion_review"),
     "forest": ("forest world assets render gameplay verification", "trees canopy"),
     "tree_climb": ("forest world characters movement gameplay verification", "trees canopy tree_climb movement animation hands skeleton motion_review"),
     "sticks": ("forest world assets characters movement gameplay verification", "sticks hands carry animation skeleton motion_review"),
@@ -131,6 +138,11 @@ def template(profiles):
         a, b = PROFILES[name]
         use.update(a.split())
         groups.update(b.split())
+    if "game" in profiles or groups.intersection({"carry", "tool", "weapon", "item_ui"}):
+        use.add("objects")
+        groups.add("object_use")
+    if "game" in profiles:
+        use.add("npc")
     if "trees" in groups:
         use.add("forest")
         groups.add("canopy")
