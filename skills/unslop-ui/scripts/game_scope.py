@@ -9,6 +9,8 @@ from check_actions import GROUPS, check, filled, unique_keys
 
 ROOT = Path(__file__).resolve().parents[1]
 OWNERS = {
+    "forest": "canopy tree_climb sticks",
+    "lake": "lake_surface swim_motion jet_ski rowing hull_motion",
     "spray": "spray spray_reaction spray_surface",
     "acting": "motion_plan body_acting",
     "typography": "type_review",
@@ -41,6 +43,14 @@ OWNERS = {
 DANCE_GUIDES = "dance performance characters movement wardrobe gameplay verification"
 DANCE_GROUPS = "movement animation skeleton soft_tissue dance emotion clothing cloth_motion motion_review"
 PROFILES = {
+    "forest": ("forest world assets render gameplay verification", "trees canopy"),
+    "tree_climb": ("forest world characters movement gameplay verification", "trees canopy tree_climb movement animation hands skeleton motion_review"),
+    "sticks": ("forest world assets characters movement gameplay verification", "sticks hands carry animation skeleton motion_review"),
+    "lake": ("lake world render gameplay verification", "lake_surface"),
+    "swim": ("lake world characters movement gameplay verification", "lake_surface water swim_motion movement animation hands skeleton motion_review"),
+    "watercraft": ("lake world vehicles gameplay verification", "lake_surface watercraft hull_motion"),
+    "jet_ski": ("lake world vehicles characters movement gameplay verification", "lake_surface watercraft hull_motion jet_ski rider hands animation skeleton motion_review"),
+    "rowboat": ("lake world vehicles characters movement gameplay verification", "lake_surface watercraft hull_motion rowing hands animation skeleton motion_review"),
     "spray": ("spray tools characters movement gameplay verification world render audio", "spray tool carry hands skeleton movement animation motion_review"),
     "spray_reaction": ("spray performance characters movement gameplay verification audio", "spray_reaction face emotion skeleton animation motion_review"),
     "spray_surface": ("spray world surfaces render gameplay verification", "spray_surface"),
@@ -121,6 +131,12 @@ def template(profiles):
         a, b = PROFILES[name]
         use.update(a.split())
         groups.update(b.split())
+    if "trees" in groups:
+        use.add("forest")
+        groups.add("canopy")
+    if groups.intersection({"water", "watercraft", "aquatic"}):
+        use.add("lake")
+        groups.add("lake_surface")
     if "wildlife" in use:
         use.update({"acting", "verification", "characters"})
         groups.update({"animal_acting", "motion_plan", "limb_review"})

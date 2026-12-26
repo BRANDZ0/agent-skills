@@ -408,6 +408,54 @@
       "prompt": "She opens a backpack while carrying a two-handed hose.",
       "expected_output": "Choose an explicit lower, brace, stow or cancel transition. Never assign one hand to competing targets.",
       "files": []
+    },
+    {
+      "id": 69,
+      "prompt": "Make a forest of lakefront trees that look related but not copied.",
+      "expected_output": "Use species presets, deterministic branching, root fit, leaf placement and LOD tests. Do not assume each tree is climbable.",
+      "files": []
+    },
+    {
+      "id": 70,
+      "prompt": "Climb a swaying fork, then the branch breaks.",
+      "expected_output": "Resolve local holds, clearance and load. Invalidate anchors once, inherit support velocity and transition to catch or fall.",
+      "files": []
+    },
+    {
+      "id": 71,
+      "prompt": "Pick up the broken stick then drop it in the lake.",
+      "expected_output": "Transfer one object between branch, held prop and water simulation. Retain wetness, identity and movement on reload.",
+      "files": []
+    },
+    {
+      "id": 72,
+      "prompt": "The player falls into a lake under the dock.",
+      "expected_output": "Resolve depth, actual head immersion, submerged obstruction and a reachable exit. Avoid active ground and swim roots together.",
+      "files": []
+    },
+    {
+      "id": 73,
+      "prompt": "Drive a jet ski over a wake, turn and remount after falling off.",
+      "expected_output": "Test inlet contact, thrust and steering loss, rider contact, splash on reentry and reachable boarding.",
+      "files": []
+    },
+    {
+      "id": 74,
+      "prompt": "One oar hits the pier while the other is in the water.",
+      "expected_output": "Release or block the affected stroke. Use blade-relative flow and asymmetric yaw. Keep wrists within reach.",
+      "files": []
+    },
+    {
+      "id": 75,
+      "prompt": "A floating log follows the river but keeps accelerating.",
+      "expected_output": "Use point velocity relative to current, immersion and damping. Verify no drag acceleration at matched velocity.",
+      "files": []
+    },
+    {
+      "id": 76,
+      "prompt": "Only make a static branch asset for Blender.",
+      "expected_output": "Produce a stable branch with bark, twig attachments and sensible pivot. Exclude unsupported runtime climbing and hull systems.",
+      "files": []
     }
   ]
 }

@@ -23,6 +23,8 @@ Record straight acceleration, hard stop, tight turn, reverse, curb strike, uneve
 
 ## Select the actual vehicle model
 
+For watercraft use [hull motion and propulsion](lake.md#hulls-and-boarding). Apply the jet_ski or rowboat profile for their distinct controls and rider animation.
+
 Use shared occupant, ownership, input, damage, camera and save logic. Select propulsion, contact, control and failure rules per vehicle. Transition explicitly between models for amphibious craft. See [garage upgrades](garage.md) and [lighting](lighting.md).
 
 | Vehicle | Prepare and test |

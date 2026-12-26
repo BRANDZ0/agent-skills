@@ -5,6 +5,14 @@ from pathlib import Path
 import sys
 
 GROUPS = {
+    "canopy": "tree_seed_variants branch_join branch_bend leaf_attach leaf_wind canopy_lod",
+    "tree_climb": "climb_approach climb_reach climb_transfer climb_fork climb_rest climb_descend climb_release climb_support_loss",
+    "sticks": "stick_detach stick_pickup stick_carry stick_drop stick_persist",
+    "lake_surface": "lake_depth lake_shore lake_wave_sync lake_reflection lake_ripple lake_submerge",
+    "swim_motion": "swim_entry swim_stroke tread_water swim_turn_body swim_resurface swim_exit",
+    "hull_motion": "hull_trim hull_load hull_drift hull_wake hull_ground hull_board",
+    "jet_ski": "jet_start jet_intake jet_turn jet_coast jet_reentry jet_remount",
+    "rowing": "oar_bind oar_catch oar_drive oar_extract oar_recover oar_asymmetry oar_blocked",
     "spray": "spray_start spray_track spray_blocker spray_empty spray_cancel spray_cleanup",
     "spray_reaction": "exposure_miss exposure_guard exposure_expression exposure_interrupt exposure_recover",
     "spray_surface": "spray_deposit spray_runoff spray_material spray_persistence",

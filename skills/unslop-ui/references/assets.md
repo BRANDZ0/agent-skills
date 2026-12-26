@@ -16,6 +16,8 @@ For 2D families, define optical weight, stroke endings, silhouette, negative spa
 
 For interactive assets start the [action record](gameplay.md) at blockout. Fit [hands](characters.md), [wardrobe](wardrobe.md) and [vehicle anchors](vehicles.md) together where relevant. Reuse the same [movement tests](movement.md) and [camera route](realism.md) after export.
 
+For generated trees and sticks use the [branch hierarchy and Blender starter](forest.md). For hulls and floating props check the [waterline and load](lake.md#hulls-and-boarding) before finalizing pivots and collision.
+
 ## Blender production gates
 
 1. **Blockout.** Verify dimensions, axis conventions, pivots, modular grid, attachment points, and screen coverage. Inspect front, side, three-quarter, and gameplay views. Fix intersecting or unsupported parts.

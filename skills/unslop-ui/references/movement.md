@@ -2,6 +2,8 @@
 
 ## Movement set
 
+Use [tree climbing](forest.md#climbing) for moving supports and [swimming](lake.md#swimming) for buoyant movement. On a fall from a branch, release the hold before resolving water entry. Never run the land and swim root controllers together.
+
 Prepare idle and weight shifts, start, walk, run, brake, pivot, reverse, strafe, crouch down, low movement and rise. Include jumps, landing, prone, crawl, vault and climbing where supported. Cover entry, loop, exit and interrupted transitions. Synchronize stride phase to travel speed. Select root motion or controller displacement per state and avoid applying both.
 
 Plant the foot in support-local space until toe-off. Adjust pelvis and leg reach to stairs and slopes. Release a lock when contact breaks. Test uneven ground, moving platforms, ledges, sudden reversal and landing under load. Coordinate crouch capsule, pelvis, eyes and gear clearance. Keep the base grounded and sweep standing space before rising. Stay low if blocked.

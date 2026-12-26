@@ -1,6 +1,6 @@
 ---
 name: unslop-ui
-description: Design, build, review or debug websites, apps, game UI, 3D characters, animation and game audio. Use for idle motion, gestures, MMA, spray reactions, animal behavior, twisted limbs, lasers, typography, Foley, SFX, Fish Audio and ElevenLabs. Use for rough game ideas, creative direction, character concepts, fictional game writing and mature game development, including blunt dialogue, profanity, romance, adult scenes, horror, gore effects, combat and anatomy or clothing fixes. Use for short creative follow-ups and small fixes. Covers art direction, HUDs, menus, backpacks, hotbars, inventory, game icons, walking, handholding, accessibility, Blender, Meshy, Unity, Unreal, reference sheets, likeness, rigging, hand and body physics, cloth, dance, facial acting, cold breath, speech droplets, locomotion, vehicles, weapons, wildlife, cutscenes, lighting, environments, runtime QA, game optimization, frame pacing, FPS drops, stutter, memory, loading and profiling. Skip unrelated backend work.
+description: Design, build, review or debug websites, apps, game UI, 3D characters, animation and game audio. Use for idle motion, gestures, MMA, spray reactions, animal behavior, twisted limbs, lasers, typography, Foley, SFX, Fish Audio and ElevenLabs. Use for rough game ideas, creative direction, character concepts, fictional game writing and mature game development, including blunt dialogue, profanity, romance, adult scenes, horror, gore effects, combat and anatomy or clothing fixes. Use for trees, climbing, lakes, swimming, jet skis, rowing, creative follow-ups, HUDs, menus, backpacks, hotbars, inventory, game icons, walking, handholding, accessibility, Blender, Meshy, Unity, Unreal, reference sheets, likeness, rigging, hand and body physics, cloth, dance, facial acting, cold breath, speech droplets, locomotion, vehicles, weapons, wildlife, cutscenes, lighting, environments, runtime QA, game optimization, frame pacing, FPS drops, stutter, memory, loading and profiling. Skip unrelated backend work.
 ---
 
 # Unslop UI
@@ -18,6 +18,8 @@ For menus, inventories, HUD icons, hotbars or controller prompts use [game menus
 For every game build identify [animation needs](references/acting.md) from player actions, NPC behavior, objects and state changes. Implement missing motion and transitions in scope without waiting for an animation request. Check quiet idle, listening, talking while moving, interruption and recovery on visible characters. For game text use [typography](references/typography.md) before choosing fonts. For MMA use the mma profile and [paired combat](references/brawl.md#mixed-martial-arts). For laser sights, traps, puzzles and energy beams use laser and [beam behavior](references/lighting.md#laser-behavior). Use the lighting profile for scene lighting and review from the playable camera.
 
 For every interactive action trace what happens to the actor, target, held item and surroundings, including misses, interruptions and recovery. For aerosol, pepper spray, hose or liquid tools use [spray responses](references/spray.md) and spray. For animal encounters use animal and [animal acting](references/wildlife.md#animal-acting). For combat use [style selection](references/brawl.md#fighting-styles). When a character holds anything verify reach, signed joint limits, fingers, planted feet and released poses using [limb integrity](references/characters.md#limb-integrity). Treat unresolved distortion as a failed check.
+
+For forests, tree assets, climbable branches, sticks and leaves use [trees and climbing](references/forest.md). For lakes, shorelines, underwater play, floating props, swimming or boats use [water and watercraft](references/lake.md). Infer the applicable profiles from the action. Connect transitions such as a broken branch falling into a lake or a swimmer boarding a boat. Preserve static asset scope.
 
 ## Sound requests
 
@@ -88,6 +90,8 @@ Return to these checks at blockout, first playable, after changes and before del
 
 ## Guide catalog
 
+- [Trees and climbing](references/forest.md) for growth, branches, foliage and moving holds.
+- [Water and watercraft](references/lake.md) for lakes, swimming, jet skis and rowing.
 - [Sprays and surface responses](references/spray.md) for fluid tools, character reactions and persistent marks.
 - [Acting and motion coverage](references/acting.md) for animation decisions, idle and full-body performance.
 - [Game typography](references/typography.md) for titles, HUDs, dialogue, menus and world lettering.

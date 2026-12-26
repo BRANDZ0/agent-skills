@@ -2,6 +2,8 @@
 
 Use a shared simulation clock, seeded weather transitions and local sampling. Expose wind vector, precipitation type and rate, ambient temperature, shade, shelter, wetness, snow depth, ice state and water level as needed. Store state by region or surface. Blend between zones and save long-lived accumulation. Sample at actual contacts. Rendering, footsteps, AI, vehicle tires, clothing and tracks must agree even on low graphics.
 
+Use [lake and hull logic](lake.md) for shorelines, fluid contacts, swimming and watercraft. Use [tree systems](forest.md) for branch structure, leaf motion, climbing and dropped wood.
+
 ## Surface responses
 
 | Surface | Simulation | Test |

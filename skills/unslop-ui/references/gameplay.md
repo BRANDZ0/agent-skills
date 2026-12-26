@@ -6,9 +6,17 @@ Start with the project’s controls, event definitions, animation graph, skeleto
 
 The agent interprets the prompt and project. The helper inventories every linked guide and action group, suggests a starting set and checks the completed record. Do this internally. Never ask the user to populate forms.
 
-1. For a complete game start with game. Add any combination of spray, spray_reaction, spray_surface, animal, fight_style, acting, typography, mma, lighting, laser, inventory, icons, walk, paired_walk, optimize, breath, audio, dialogue, soundscape, character, cloth, carry, sprint, brawl, mature, sheet, emotion, dance, duet, crew, pole, cinematic, fps, closeup, environment, racing, survival, combat, hunting, sim, adventure, strategy or puzzle. For narrower work start with asset, character, ui or custom. These are suggestions. Use custom for unfamiliar mechanics. Inspect the catalog even if a profile fits.
+1. For a complete game start with game. Add any combination of forest, tree_climb, sticks, lake, swim, watercraft, jet_ski, rowboat, spray, spray_reaction, spray_surface, animal, fight_style, acting, typography, mma, lighting, laser, inventory, icons, walk, paired_walk, optimize, breath, audio, dialogue, soundscape, character, cloth, carry, sprint, brawl, mature, sheet, emotion, dance, duet, crew, pole, cinematic, fps, closeup, environment, racing, survival, combat, hunting, sim, adventure, strategy or puzzle. For narrower work start with asset, character, ui or custom. These are suggestions. Use custom for unfamiliar mechanics. Inspect the catalog even if a profile fits.
    | Profile | Add for | Example project-specific test for `extra` |
    | --- | --- | --- |
+   | forest | Tree families, canopy and seasonal variants | leaf_cluster_survives_lod |
+   | tree_climb | Branch contacts and traversal | lose_support_above_water |
+   | sticks | Portable wood and debris | drop_stick_in_current |
+   | lake | Shoreline, water and submerged objects | receding_water_exposes_bank |
+   | swim | Wading and swimming | swim_to_moving_ladder |
+   | watercraft | General hull motion | shift_load_at_dock |
+   | jet_ski | Personal watercraft | intake_leaves_wave |
+   | rowboat | Oars and rower contact | one_blade_hits_pier |
    | spray | Held spray tools | swap_mid_stream |
    | spray_reaction | Character receiving spray | blocked_face_then_recovery |
    | spray_surface | Wet, cleaned or painted surfaces | hose_stops_at_wall |
@@ -42,6 +50,8 @@ The agent interprets the prompt and project. The helper inventories every linked
    | racing | Driving and wheel contact, including non-racing cars | curb_strike_with_driver_regrip |
    | closeup | Visible facial performance or dialogue | dental_alignment_during_laugh |
    | environment | Traversable maps or realistic scenery | reverse_route_lod_and_collision |
+
+   Combine forest and lake for a wooded shoreline. Add tree_climb for interactive holds and sticks for detached objects. For a rideable jet ski or rowboat use the matching profile, which already includes hull checks. Add swim when riders can enter the water.
 
    Combine spray with spray_reaction for character contact and spray_surface for material effects. Add both for mixed scenes. For animals select the relevant species groups and skip attacks for noncombat behavior.
 

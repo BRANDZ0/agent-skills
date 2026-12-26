@@ -164,6 +164,12 @@ Try “A corner coach watches a tired fighter answer a question between rounds. 
 
 Try “A guard with a radio reacts to a spray in the doorway” or “Hose down a dusty truck beside a wooden wall.” Use [spray](../skills/unslop-ui/references/spray.md) with spray_reaction or spray_surface as needed. The animal and fight_style profiles cover [species-specific reactions](../skills/unslop-ui/references/wildlife.md#animal-acting) and [combat choreography](../skills/unslop-ui/references/brawl.md#fighting-styles). The Blender [limb inspector](../skills/unslop-ui/references/verification.md#inspect-animated-limbs) supports optional signed axes calibrated per rig. Refresh saved scope plans after updating.
 
+## Trees, climbing and watercraft
+
+Use [forest, tree_climb and sticks](../skills/unslop-ui/references/forest.md) for asset generation, wind, load transfer and detached objects. Use [lake, swim, watercraft, jet_ski and rowboat](../skills/unslop-ui/references/lake.md) for shorelines, floating objects, boarding and propulsion. The guides include a Blender blockout generator and a small physics reference. Update saved scope templates to include the new groups.
+
+Try “Climb a willow over a lake, drop a stick, swim to a rowboat and row past a jet ski.” Verify the moving holds, stick identity, water entry, grip transfer, oar timing and wake response together.
+
 ## Game optimization
 
 The game profile now includes frame pacing and resource checks. Use `optimize` for a focused performance pass. Try “Keep the city looking the same. Find what causes the hitch when I drive into the crowded market and compare the same route before and after.”
