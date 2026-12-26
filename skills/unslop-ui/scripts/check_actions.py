@@ -5,6 +5,9 @@ from pathlib import Path
 import sys
 
 GROUPS = {
+    "audio": "define_sound_identity compare_audio_takes inspect_audio_export audition_game_mix verify_audio_trigger",
+    "dialogue": "lock_voice_identity verify_spoken_words check_line_delivery sync_dialogue_captions test_line_interrupt",
+    "soundscape": "verify_sound_variation listen_loop_boundary test_audio_distance check_audio_transition stress_voice_budget",
     "sheet_intake": "review_supplied_views record_height_and_age resolve_missing_views",
     "turnaround": "face_front face_left face_right body_front body_left body_right body_back generate_sheet review_sheet_likeness verify_face_across_poses",
     "reference_match": "inspect_sheet compare_silhouette compare_face refine_geometry verify_export_likeness",

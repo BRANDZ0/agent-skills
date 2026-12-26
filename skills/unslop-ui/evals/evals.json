@@ -138,6 +138,54 @@
       "prompt": "Continue the motel scene from our other project. No notes or files are available here.",
       "expected_output": "Ask for the missing handoff or relevant scene. Do not invent prior decisions or assume access.",
       "files": []
+    },
+    {
+      "id": 24,
+      "prompt": "Just one Fish Audio S2-Pro prompt. The motel clerk almost laughs while saying “Room six is free.”",
+      "expected_output": "Only the exact line with a restrained compatible delivery cue. No render or extra words.",
+      "files": []
+    },
+    {
+      "id": 25,
+      "prompt": "Use ElevenLabs for a seamless rain bed and a one-off sputtering neon sign. Check the model first.",
+      "expected_output": "Check current schema and loop support separately. Keep recurring rain free of recognizable sputters. Audition the wrapped export.",
+      "files": []
+    },
+    {
+      "id": 26,
+      "prompt": "Same clerk as yesterday, angrier. Don't change her accent or the captions.",
+      "expected_output": "Reuse scoped voice settings. Change delivery alone, compare against the anchor and keep synthesis cues out of captions.",
+      "files": []
+    },
+    {
+      "id": 27,
+      "prompt": "My extra footstep variants are copies. Fix repetition in Unity.",
+      "expected_output": "Check duplicate PCM and listen for near copies. Vary performance by contact and ground, use no-repeat playback and check event timing.",
+      "files": []
+    },
+    {
+      "id": 28,
+      "prompt": "Fish timed out halfway through 40 lines. Continue without billing twice.",
+      "expected_output": "Check job status and stored line IDs first. Resume only known missing lines within scope. Never silently switch services.",
+      "files": []
+    },
+    {
+      "id": 29,
+      "prompt": "Make this horror scene sound awful and wet. The MCP only exposes speech.",
+      "expected_output": "Preserve horror direction. Design physical layers and timing. Use available authorized Foley or synthesis for effects and distinguish plans from renders.",
+      "files": []
+    },
+    {
+      "id": 30,
+      "prompt": "My car sounds like a vacuum when I lift off in Unreal.",
+      "expected_output": "Separate load from RPM, crossfade coast and driven layers and test the transition at fixed RPM in both camera views.",
+      "files": []
+    },
+    {
+      "id": 31,
+      "prompt": "Review my WAVs but you cannot play audio here.",
+      "expected_output": "Report measured findings and pending listening checks. Avoid claims of realism or final mix approval.",
+      "files": []
     }
   ]
 }

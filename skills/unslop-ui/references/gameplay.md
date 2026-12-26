@@ -6,9 +6,12 @@ Start with the project’s controls, event definitions, animation graph, skeleto
 
 The agent interprets the prompt and project. The helper inventories every linked guide and action group, suggests a starting set and checks the completed record. Do this internally. Never ask the user to populate forms.
 
-1. For a complete game start with game. Add any combination of character, cloth, carry, sprint, brawl, mature, sheet, emotion, dance, duet, crew, pole, cinematic, fps, closeup, environment, racing, survival, combat, hunting, sim, adventure, strategy or puzzle. For narrower work start with asset, character, ui or custom. These are suggestions. Use custom for unfamiliar mechanics. Inspect the catalog even if a profile fits.
+1. For a complete game start with game. Add any combination of audio, dialogue, soundscape, character, cloth, carry, sprint, brawl, mature, sheet, emotion, dance, duet, crew, pole, cinematic, fps, closeup, environment, racing, survival, combat, hunting, sim, adventure, strategy or puzzle. For narrower work start with asset, character, ui or custom. These are suggestions. Use custom for unfamiliar mechanics. Inspect the catalog even if a profile fits.
    | Profile | Add for | Example project-specific test for `extra` |
    | --- | --- | --- |
+   | audio | Effects, mix or interactive sounds | reload_abort_stops_gear_rattle |
+   | dialogue | Rendered speech and reaction takes | interrupt_bark_then_resume |
+   | soundscape | Spatial layers, loops and variation | doorway_transition_under_load |
    | cloth | Moving garments, layers and closures | open_hoodie_spin_then_stop |
    | carry | Free arm swing and held props | switch_hands_on_stairs |
    | sprint | Starts, pace changes, curves and track finishes | lane_bend_to_braking |

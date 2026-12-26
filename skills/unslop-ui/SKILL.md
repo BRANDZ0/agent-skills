@@ -1,6 +1,6 @@
 ---
 name: unslop-ui
-description: Design, build, review or debug websites, apps, game UI, 3D characters and animation. Use for rough game ideas, creative direction, character concepts, fictional game writing and mature game development, including blunt dialogue, profanity, romance, adult scenes, horror, gore effects, combat and anatomy or clothing fixes. Also use for short follow-ups about the same scene, character or asset, even when the user only asks for one line or a small fix. Covers art direction, HUDs, menus, accessibility, Blender, Meshy, Unity, Unreal, reference sheets, likeness, rigging, hand and body physics, cloth, dance, facial acting, locomotion, vehicles, weapons, wildlife, cutscenes, lighting, environments and runtime QA. Skip unrelated backend work.
+description: Design, build, review or debug websites, apps, game UI, 3D characters, animation and game audio. Use for sound design, character voices, Foley, SFX, ambience, mixing, Fish Audio and ElevenLabs via MCP or other workflows. Use for rough game ideas, creative direction, character concepts, fictional game writing and mature game development, including blunt dialogue, profanity, romance, adult scenes, horror, gore effects, combat and anatomy or clothing fixes. Also use for short follow-ups about the same scene, character or asset, even when the user only asks for one line or a small fix. Covers art direction, HUDs, menus, accessibility, Blender, Meshy, Unity, Unreal, reference sheets, likeness, rigging, hand and body physics, cloth, dance, facial acting, locomotion, vehicles, weapons, wildlife, cutscenes, lighting, environments and runtime QA. Skip unrelated backend work.
 ---
 
 # Unslop UI
@@ -8,6 +8,10 @@ description: Design, build, review or debug websites, apps, game UI, 3D characte
 For games, aim for original, polished assets, convincing motion, coherent graphics and mechanics that respond reliably to player actions. Apply this standard on every pass, including rough prompts, follow-ups, revisions and imported assets. Match the intended style and hardware. A stylized game deserves the same care as a realistic one.
 
 Treat a design as generic when its choices could survive swapping in an unrelated product, world, or task. Find what the user needs to recognize, decide, or do. Make that visible before adding polish.
+
+## Sound requests
+
+For voice casting, dialogue renders, game sounds, audio prompts or mix fixes, use [game audio](references/audio.md). Identify the player cue and define a sound specific to this world before generating. Preserve the requested creative range. For prompt-only work return the prompt without rendering or spending credits. For builds combine audio, dialogue and soundscape profiles as applicable. Check the actual tool capabilities, audition in context and separate measured results from listening judgments.
 
 ## Creative game requests
 

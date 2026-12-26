@@ -146,6 +146,12 @@ Send a sheet with the task and the agent can start. It checks prior decisions be
 
 Examples informed by [Scenario identity collections](https://github.com/scenario-labs/skills/blob/main/skills/scenario-identity-library/SKILL.md), [Character Bible](https://github.com/smkrv/character-bible), a [game developer's project handoff notes](https://www.reddit.com/r/ClaudeGameDev/comments/1y8ftyn/) and a [Ren’Py developer discussion of focus privacy](https://www.reddit.com/r/RenPy/comments/1vi5zn0/). These references illustrate workflow choices. They confer no permissions.
 
+## Game audio
+
+Ask for “a tired motel clerk hiding a laugh, a sticky key drawer and rain outside the office” or “make the starter motor recognizable from inside and outside the car.” The [audio guide](../skills/unslop-ui/references/audio.md) covers casting, sound design, MCP tool selection, physical layers, variants, spatial playback and listening tests. It works with existing tools and adds no accounts, subscriptions or background calls.
+
+Use the audio, dialogue or soundscape profiles for builds. Run `python3 skills/unslop-ui/scripts/check_audio.py take1.wav take2.wav` on PCM masters. Add `--loop` for whole-file loops. A clean report still needs listening in the game.
+
 ## Creative direction in Claude
 
 When the skill is active, rough prompts get a short interpretation before the requested work. Clear prompts go straight to execution. The skill preserves decisions from the current project and changes only the part named in a follow-up. It can use an existing Reprompter brief once. It does not intercept messages, automatically install another plugin or change Claude's underlying permissions.
