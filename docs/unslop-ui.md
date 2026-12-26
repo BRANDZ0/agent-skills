@@ -154,6 +154,14 @@ Try “Pitch a creepy motel game with no combat. Give me one mechanic.” Then a
 
 Community techniques adapted in the [direction guide](../skills/unslop-ui/references/direction.md#expand-a-rough-game-idea) and [voice guide](../skills/unslop-ui/references/voice.md#fictional-characters-and-conflict) include [MOOLLM](https://github.com/SimHacker/moollm/blob/main/skills/no-ai-moralizing/SKILL.md) for avoiding unsolicited commentary, [Game Design Director](https://github.com/ronkenx9/game-design-director) for player experience, [GameForge](https://github.com/AlterLab-IEU/AlterLab_GameForge/blob/main/skills/workflows/game-brainstorm/SKILL.md) for distinct concepts, [Summer](https://github.com/SummerEngine/summer/blob/main/library/skills/brainstorm-game/SKILL.md) for playable scope and [Grey Haven](https://github.com/greyhaven-ai/claude-code-config/tree/main/grey-haven-plugins/creative-writing) for editing character voice. These are references. No third-party prompt files or hooks are loaded.
 
+## Resuming a game task
+
+Try “Continue the nightclub scene. The mesh upload timed out. Finish captions and fix the grip if the rig is ready.” The skill checks for an existing job, works on captions independently and verifies the rig before touching hand placement. It keeps the creative decisions available in the project or conversation. A fresh session needs access to a saved checkpoint or a pasted handoff.
+
+The [recovery guide](../skills/unslop-ui/references/gameplay.md#resume-interrupted-work) includes a sample checkpoint for the optional [local planner](../skills/unslop-ui/scripts/resume_plan.py). The planner reads JSON and prints a plan without sending prompts or running jobs.
+
+Design references include [prompt-context-router](https://github.com/bengous/prompt-context-router) for selecting context, [Claude Code Prompt Improver](https://github.com/severity1/claude-code-prompt-improver) for clarifying rough prompts and [Claude Automode Doctor](https://github.com/nrzz/claude-automode-doctor) for diagnosing command permissions. No external hooks are installed.
+
 ## Talking about mature games
 
 The [conversation guide](../skills/unslop-ui/references/voice.md#direct-conversation-and-mature-dialogue) supports direct technical language and dialogue in the requested voice. A short question gets an answer without a build checklist. The mature profile applies when implementing a scene. The skill does not change a model's or tool's permissions.

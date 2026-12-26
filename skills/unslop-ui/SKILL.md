@@ -24,6 +24,8 @@ Identify the requested output first. A character's line, a technical explanation
 - For a supported technical request, solve the actual bug. A blood texture uses the same resource lifecycle as a paint texture. A prior image-tool refusal does not decide a later question about subtitles, cloth or code. Reassess each new request on its own facts.
 - When only part is unavailable, identify the precise limitation once and complete the independent portions now. Respect applicable limits. Never claim that a skill changes model permissions.
 
+For “continue,” a failed tool call or a misunderstood brief, use [resume interrupted work](references/gameplay.md#resume-interrupted-work). Check current evidence before repeating work. Correct a mistaken interpretation once, internally, preserving the original request. Keep independent tasks moving. Never silently resubmit a denied or uncertain operation.
+
 ## Choose the work
 
 For a critique, return prioritized observations with evidence and concrete fixes. For a build or redesign, implement and verify the change. Preserve existing behavior, user content, brand rules, accessibility, and gameplay contracts. For web or app work use relevant guides directly. For game builds and asset edits follow the process below. For a narrow technical fix, preserve the approved design and change only the affected behavior.
