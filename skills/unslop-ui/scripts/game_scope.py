@@ -9,6 +9,7 @@ from check_actions import GROUPS, check, filled, unique_keys
 
 ROOT = Path(__file__).resolve().parents[1]
 OWNERS = {
+    "inventory": "menu_flow item_ui icon_review",
     "optimization": "frame_budget runtime_resources",
     "audio": "audio dialogue soundscape",
     "likeness": "sheet_intake turnaround reference_match meshy",
@@ -26,7 +27,7 @@ OWNERS = {
     "world": "breath_fx weather temperature water ice snow trees",
     "damage": "damage blood",
     "verification": "motion_review limb_review",
-    "movement": "movement impact jump ragdoll animation sprint",
+    "movement": "walk_review paired_walk movement impact jump ragdoll animation sprint",
     "brawl": "shove punch group_fight",
     "pole": "pole_contact pole_spin pole_costume",
     "characters": "hands skeleton soft_tissue carry",
@@ -37,6 +38,10 @@ OWNERS = {
 DANCE_GUIDES = "dance performance characters movement wardrobe gameplay verification"
 DANCE_GROUPS = "movement animation skeleton soft_tissue dance emotion clothing cloth_motion motion_review"
 PROFILES = {
+    "inventory": ("inventory play voice settings gameplay verification", "menu_flow item_ui icon_review"),
+    "icons": ("inventory play assets verification", "icon_review"),
+    "walk": ("movement characters gameplay verification", "movement animation hands skeleton motion_review"),
+    "paired_walk": ("movement characters gameplay verification", "movement animation hands skeleton paired_walk motion_review"),
     "optimize": ("optimization gameplay verification", "frame_budget runtime_resources"),
     "breath": ("world performance gameplay verification render", "breath_fx"),
     "audio": ("audio settings gameplay verification", "audio"),
@@ -47,9 +52,9 @@ PROFILES = {
               "sheet_intake turnaround reference_match meshy skeleton soft_tissue hands face clothing cloth_motion movement impact jump ragdoll motion_review"),
     "cinematic": ("cutscenes gameplay play voice realism lighting render settings performance",
                   "cutscene scene_skip emotion"),
-    "game": ("play voice assets gameplay settings render verification audio optimization", "settings audio frame_budget runtime_resources"),
+    "game": ("inventory play voice assets gameplay settings render verification audio optimization", "settings audio frame_budget runtime_resources menu_flow icon_review"),
     "asset": ("assets realism lighting render verification", "lighting"),
-    "ui": ("play voice verification", ""),
+    "ui": ("inventory play voice verification", "menu_flow icon_review"),
     "cloth": ("wardrobe characters movement gameplay verification render",
               "clothing cloth_motion closures skeleton movement animation motion_review"),
     "carry": ("characters movement gameplay verification devices", "movement animation hands skeleton carry motion_review"),
@@ -103,6 +108,8 @@ def template(profiles):
         a, b = PROFILES[name]
         use.update(a.split())
         groups.update(b.split())
+    if "movement" in groups:
+        groups.add("walk_review")
     if groups.intersection({"skeleton", "movement", "hands", "cutscene", "driving", "tool", "weapon", "rider"}):
         use.add("characters")
         groups.add("limb_review")

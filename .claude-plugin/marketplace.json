@@ -33,7 +33,7 @@
     },
     {
       "name": "unslop-ui",
-      "description": "Design interfaces and games, animate characters, debug 3D assets, and write or edit mature game dialogue in the requested voice.",
+      "description": "Apply creative direction to game and UI work, including menus, hotbars, inventory icons, walking, character contact, 3D assets, performance and mature dialogue.",
       "source": "./skills/unslop-ui",
       "strict": false,
       "skills": [

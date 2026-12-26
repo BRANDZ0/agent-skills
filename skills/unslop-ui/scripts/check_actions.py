@@ -5,6 +5,11 @@ from pathlib import Path
 import sys
 
 GROUPS = {
+    "menu_flow": "menu_entry_focus menu_navigate menu_back_restore menu_input_switch menu_interrupt menu_safe_area",
+    "item_ui": "pack_open pack_move pack_split pack_merge pack_full pack_cancel pack_sort hotbar_assign hotbar_equip hotbar_deplete pack_save_restore pack_reconcile",
+    "icon_review": "icon_family_compare icon_small_size icon_state_contrast icon_binding_fallback",
+    "walk_review": "walk_start_stop walk_steady_stride walk_turn_reverse walk_foot_lock walk_arm_balance walk_surface_change walk_frame_review",
+    "paired_walk": "pair_approach pair_grasp pair_stride pair_corner pair_reach_limit pair_release pair_interrupt",
     "frame_budget": "define_target_device capture_frame_baseline isolate_runtime_bottleneck compare_frame_pacing verify_gameplay_parity",
     "runtime_resources": "profile_cold_load check_streaming_hitches compare_memory_snapshots stress_runtime_peak verify_sustained_play",
     "breath_fx": "align_exhale verify_inhale_gap compare_warm_cold test_breath_wind check_mouth_cover verify_droplet_trigger interrupt_breath inspect_breath_camera",

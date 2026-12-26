@@ -7,6 +7,8 @@ description: Rewrite rough or dictated prompts into precise briefs, or large cre
 
 Turn what the user meant into the prompt that works first time. Spend rewrite tokens only where they prevent retries. Clear requests, even when the skill is named, go straight to the work with no rewrite.
 
+For creative game, interface, asset or animation work, automatically apply Unslop UI when available, including Mega briefs and follow-ups. Use its catalog to select relevant design and verification guidance before finalizing the brief. Carry it through execution in Run. Preserve Draft and Review boundaries. Never call Reprompter again from that handoff. If unavailable, keep the brief self-contained and continue.
+
 ## Modes
 
 - **Run** (default): build the brief, then do the work. For a swarm, cook, giga cook or `show prompt`, show the full brief first, since its agents receive it anyway (for a swarm, map files first so owners are real); otherwise state the interpretation and assumptions in one line. Take the conventional reading, such as a rename covering every reference; ask only when readings differ in risk.

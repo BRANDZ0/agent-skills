@@ -6,6 +6,40 @@ Prepare idle and weight shifts, start, walk, run, brake, pivot, reverse, strafe,
 
 Plant the foot in support-local space until toe-off. Adjust pelvis and leg reach to stairs and slopes. Release a lock when contact breaks. Test uneven ground, moving platforms, ledges, sudden reversal and landing under load. Coordinate crouch capsule, pelvis, eyes and gear clearance. Keep the base grounded and sweep standing space before rising. Stay low if blocked.
 
+## Walking review
+
+Review ordinary walking first. Capture idle, first step, relaxed strides, slow analog movement, acceleration, brake, pivot, reverse and interruption. Include both leading feet, diagonals, tight turns, stairs, slopes, moving supports and doorways. Inspect at game speed from front, side, rear and gameplay cameras, then scrub transitions. Check short and tall rigs after import, compression, IK, physics and network interpolation.
+
+- Match cadence and stride to accepted ground-relative travel. Use shuffle or turn clips near zero and hysteresis around idle. Blocked input must not drive a walk into a wall.
+- Watch weight shift, knee direction, pelvis continuity, heel strike, sole loading and toe roll as appropriate for the gait. Lock the contacting point relative to its support. Switch anchors during roll and release at toe-off. Do not glue a whole foot to the ground.
+- Let each free arm swing forward with the opposite leg. Keep relaxed shoulders, wrists, fingers and intentional asymmetry. Check hands against thighs, pockets, straps and clothing. For a load preserve balance and the free arm. Test left, right, two-hand, handoff, drop and cancel with [held object replay](verification.md#held-object-replay).
+- Locate the first broken frame. Compare source, retarget, root, IK, constraints and physics output. Fix the earliest divergence. Replay adjacent actions at low and high frame rates, including hitches, remote corrections and animation LOD changes. Report missing captures. A still pose cannot verify motion.
+
+### Walking hand in hand
+
+Use paired_walk for two characters. Select free hands and two navigable paths. Slow into contact. Use one shared reachable grip frame with distinct palm offsets and orientation. Solve after body movement with elbow bend, wrist limits and finger clearance. Keep each outside arm free. Never feed each solved hand back into the other.
+
+Match speed while preserving independent foot phases. Let the outside partner travel farther on turns. Adapt spacing to height and stairs. Slow, reposition or release before stretching. On falls, teleports, blocked doors or interruption detach both sides once and restore independent walking. Test swapped sides, a shorter partner, sudden stops, sprint mismatch and reconnect.
+
+### Measured contact checks
+
+Run `python3 scripts/check_walk.py walk.json` from the skill directory on a final-pose capture. Export consecutive frames. Map each planted point to support-local XYZ meters. Give each continuous contact a distinct key including actor, foot, support and occurrence. Remove it at release. Use authored contact windows independent of the solver. For paired walks add max_gap_m and export grip on every frame as two world-space anchors corrected for intended palm offsets, or null outside the hold.
+
+```json
+{
+  "max_slide_m": 0.015,
+  "max_gap_m": 0.02,
+  "frames": [
+    {"frame": 6, "feet": {"A/L/lift/1": [0,0,0]}, "grip": [[1,1,0],[1.01,1,0]]},
+    {"frame": 7, "feet": {"A/L/lift/1": [0.002,0,0]}, "grip": [[1.1,1,0],[1.11,1,0]]}
+  ]
+}
+```
+
+Calibrate example limits to the rig. Exit 0 covers only supplied measurements, 1 reports violations and 2 indicates invalid or insufficient data. Confirm all contact windows against the clip. Use [limb inspection](verification.md#inspect-animated-limbs) for wrist twist, penetration and joint limits.
+
+Study [Motion Matching](https://github.com/orangeduck/Motion-Matching) for trajectory transitions, [ALS Refactored](https://github.com/Sixze/ALS-Refactored) for Unreal locomotion, [AI4Animation](https://github.com/sebastianstarke/AI4Animation) for terrain adaptation and [handholding IK](https://github.com/hai-vr/handholding-shader-ik) for a simple visual contact example. Check code and dataset licenses separately. AI4Animation has research and education restrictions. Shader-only contact cannot resolve gameplay collisions.
+
 ## Animation ownership
 
 Inventory clip entry and exit support, direction, root displacement, duration, hand occupancy and event markers. Author missing anticipation, action, follow-through and interrupted variants. Match contacts and velocity at transitions. For motion matching score predicted trajectory, current pose and joint velocities after filtering impossible stances and occupied-hand conflicts. Keep a transition cost to avoid rapid clip switching. A small clip set can use phase-synced blend trees and explicit start, turn and stop clips.

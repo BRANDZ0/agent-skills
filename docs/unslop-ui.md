@@ -146,6 +146,14 @@ Send a sheet with the task and the agent can start. It checks prior decisions be
 
 Examples informed by [Scenario identity collections](https://github.com/scenario-labs/skills/blob/main/skills/scenario-identity-library/SKILL.md), [Character Bible](https://github.com/smkrv/character-bible), a [game developer's project handoff notes](https://www.reddit.com/r/ClaudeGameDev/comments/1y8ftyn/) and a [Ren’Py developer discussion of focus privacy](https://www.reddit.com/r/RenPy/comments/1vi5zn0/). These references illustrate workflow choices. They confer no permissions.
 
+## Creative requests, inventory and walking
+
+When active, Unslop UI considers the full guide catalog on each creative pass and applies the parts relevant to the request. Reprompter also hands off relevant creative work when both skills are available. For a project that should explicitly request this behavior, put the following line in the agent's project instructions, such as AGENTS.md or CLAUDE.md.
+
+> Use the installed unslop-ui skill for every creative game, interface, asset or animation request and follow-up, from concept through verification. Respect the requested output format.
+
+Try “Design a courier backpack with a hotbar I can navigate with a controller” or “Two characters of different heights walk hand in hand up a ramp.” See [menus and icons](../skills/unslop-ui/references/inventory.md) and [walking review](../skills/unslop-ui/references/movement.md#walking-review). The inventory, icons, walk and paired_walk profiles can be combined with carry or game. Refresh saved scope plans for the new groups.
+
 ## Game optimization
 
 The game profile now includes frame pacing and resource checks. Use `optimize` for a focused performance pass. Try “Keep the city looking the same. Find what causes the hitch when I drive into the crowded market and compare the same route before and after.”

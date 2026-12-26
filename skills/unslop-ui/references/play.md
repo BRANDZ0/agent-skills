@@ -1,5 +1,7 @@
 # Game interfaces and feel
 
+For menu layouts, backpack interactions, quick access and icon families use [game menus and inventory](inventory.md).
+
 ## Design from the decision window
 
 List what the player must know now, what can wait until the next safe moment, and what belongs in a menu. Name the input device, viewing distance, most cluttered background, and region the player must see. Freeze gameplay at peak pressure. An unfamiliar viewer should be able to identify the imminent threat and available response.

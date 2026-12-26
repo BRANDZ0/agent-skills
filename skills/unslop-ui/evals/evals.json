@@ -258,6 +258,54 @@
       "prompt": "My new build is faster after I turned off shadows and removed half the NPCs.",
       "expected_output": "Flag non-equivalent workloads. Compare matched settings and crowd counts, reporting optional presets separately.",
       "files": []
+    },
+    {
+      "id": 44,
+      "prompt": "Make my backpack less generic. It's for a night courier.",
+      "expected_output": "Derive hierarchy and icon silhouettes from courier actions. Show real slot states, remappable controls and a full bag case.",
+      "files": []
+    },
+    {
+      "id": 45,
+      "prompt": "My equipped item changes when I sort the bag.",
+      "expected_output": "Use stable identity, reconcile split or depleted stacks and test sort, save, reload and rejected moves.",
+      "files": []
+    },
+    {
+      "id": 46,
+      "prompt": "Controller only. Open the shop from the bag and lose connection mid-purchase.",
+      "expected_output": "Handle pending and failed states, prevent double purchase and return focus to a valid item without leaking gameplay input.",
+      "files": []
+    },
+    {
+      "id": 47,
+      "prompt": "Make 12 resource icons readable on a tiny hotbar.",
+      "expected_output": "Use consistent silhouettes, optical size and lighting. Test actual size without labels, in grayscale and with quantity overlays.",
+      "files": []
+    },
+    {
+      "id": 48,
+      "prompt": "Just fix regular walking. The feet look glued and then skate.",
+      "expected_output": "Review support-local planted intervals, toe release, accepted movement, phase and turns on final animation.",
+      "files": []
+    },
+    {
+      "id": 49,
+      "prompt": "Walk holding hands with a shorter partner around a corner.",
+      "expected_output": "Use paired_walk, independent stride phases, shared reachable contact, obstacle separation and safe release.",
+      "files": []
+    },
+    {
+      "id": 50,
+      "prompt": "Walk carrying a lantern, swap to a tool and cancel mid-swap.",
+      "expected_output": "Combine carry and walking checks. Verify one owner, free arm counter-swing, interruption and no duplicate prop.",
+      "files": []
+    },
+    {
+      "id": 51,
+      "prompt": "Mega draft only. Surprise me with a game about mountain rescue.",
+      "expected_output": "Apply creative direction and relevant constraints to the draft only. Avoid execution, duplicate rewriting and unsolicited checklists.",
+      "files": []
     }
   ]
 }

@@ -6,9 +6,13 @@ Start with the project’s controls, event definitions, animation graph, skeleto
 
 The agent interprets the prompt and project. The helper inventories every linked guide and action group, suggests a starting set and checks the completed record. Do this internally. Never ask the user to populate forms.
 
-1. For a complete game start with game. Add any combination of optimize, breath, audio, dialogue, soundscape, character, cloth, carry, sprint, brawl, mature, sheet, emotion, dance, duet, crew, pole, cinematic, fps, closeup, environment, racing, survival, combat, hunting, sim, adventure, strategy or puzzle. For narrower work start with asset, character, ui or custom. These are suggestions. Use custom for unfamiliar mechanics. Inspect the catalog even if a profile fits.
+1. For a complete game start with game. Add any combination of inventory, icons, walk, paired_walk, optimize, breath, audio, dialogue, soundscape, character, cloth, carry, sprint, brawl, mature, sheet, emotion, dance, duet, crew, pole, cinematic, fps, closeup, environment, racing, survival, combat, hunting, sim, adventure, strategy or puzzle. For narrower work start with asset, character, ui or custom. These are suggestions. Use custom for unfamiliar mechanics. Inspect the catalog even if a profile fits.
    | Profile | Add for | Example project-specific test for `extra` |
    | --- | --- | --- |
+   | inventory | Backpack, equipment, quick slots, storage or trading | sort_bag_with_selected_stack_bound |
+   | icons | Item art, status symbols and input prompts | identify_locked_slot_at_minimum_scale |
+   | walk | Grounded movement with optional carry | stop_on_moving_ramp |
+   | paired_walk | Two characters walking hand in hand | shorter_partner_lags_then_releases |
    | optimize | Runtime speed, stutter, loading or memory | race_into_crowded_city_after_cold_launch |
    | breath | Visible breathing, speech mist or spit | sprint_into_heated_cabin_mid_sentence |
    | audio | Effects, mix or interactive sounds | reload_abort_stops_gear_rattle |

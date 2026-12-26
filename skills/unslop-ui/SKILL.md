@@ -1,6 +1,6 @@
 ---
 name: unslop-ui
-description: Design, build, review or debug websites, apps, game UI, 3D characters, animation and game audio. Use for sound design, character voices, Foley, SFX, ambience, mixing, Fish Audio and ElevenLabs via MCP or other workflows. Use for rough game ideas, creative direction, character concepts, fictional game writing and mature game development, including blunt dialogue, profanity, romance, adult scenes, horror, gore effects, combat and anatomy or clothing fixes. Also use for short follow-ups about the same scene, character or asset, even when the user only asks for one line or a small fix. Covers art direction, HUDs, menus, accessibility, Blender, Meshy, Unity, Unreal, reference sheets, likeness, rigging, hand and body physics, cloth, dance, facial acting, cold breath, speech droplets, locomotion, vehicles, weapons, wildlife, cutscenes, lighting, environments runtime QA, game optimization, frame pacing, FPS drops, stutter, memory, loading and profiling. Skip unrelated backend work.
+description: Design, build, review or debug websites, apps, game UI, 3D characters, animation and game audio. Use for sound design, character voices, Foley, SFX, ambience, mixing, Fish Audio and ElevenLabs via MCP or other workflows. Use for rough game ideas, creative direction, character concepts, fictional game writing and mature game development, including blunt dialogue, profanity, romance, adult scenes, horror, gore effects, combat and anatomy or clothing fixes. Use for short creative follow-ups and small fixes. Covers art direction, HUDs, menus, backpacks, hotbars, inventory, game icons, walking, handholding, accessibility, Blender, Meshy, Unity, Unreal, reference sheets, likeness, rigging, hand and body physics, cloth, dance, facial acting, cold breath, speech droplets, locomotion, vehicles, weapons, wildlife, cutscenes, lighting, environments, runtime QA, game optimization, frame pacing, FPS drops, stutter, memory, loading and profiling. Skip unrelated backend work.
 ---
 
 # Unslop UI
@@ -8,6 +8,12 @@ description: Design, build, review or debug websites, apps, game UI, 3D characte
 For games, aim for original, polished assets, convincing motion, coherent graphics and mechanics that respond reliably to player actions. Apply this standard on every pass, including rough prompts, follow-ups, revisions and imported assets. Match the intended style and hardware. A stylized game deserves the same care as a realistic one.
 
 Treat a design as generic when its choices could survive swapping in an unrelated product, world, or task. Find what the user needs to recognize, decide, or do. Make that visible before adding polish.
+
+## Every creative pass
+
+Apply this skill whenever active for a creative design or game request, including a one-line idea, a revision, “surprise me” and briefs from another skill. Before choosing a direction, scan the guide catalog for every relevant interaction. Use [creative direction](references/direction.md) to carry those constraints through concept, execution and review. Repeat when the user changes the premise. Keep the reasoning internal and the requested format intact. For builds use full automatic coverage below. For ideas and drafts apply the design logic without running builds or inventing evidence.
+
+For menus, inventories, HUD icons, hotbars or controller prompts use [game menus and inventory](references/inventory.md). For any walking animation or runtime change that could affect movement, apply [walking review](references/movement.md#walking-review), including ordinary unarmed walking. Add paired_walk when two characters hold hands and carry for a held item. Recheck the actual motion after edits, not just the start and end poses.
 
 ## Sound requests
 
@@ -78,6 +84,7 @@ Return to these checks at blockout, first playable, after changes and before del
 
 ## Guide catalog
 
+- [Menus, inventory and icons](references/inventory.md) for item art, focus, quick slots, backpack transactions and input prompts.
 - [Art direction](references/direction.md) for an open design brief, generic layout, imagery, typography, data displays or copy. Start with the user's decision and compare structures before styling.
 - [Voice and copy](references/voice.md) when writing or revising user-facing text, including actions, recovery messages and dialogue. Match claims to real behavior and keep the author's voice.
 - [Web and app design](references/web.md) for composition, copy, components, states, and responsive behavior.
