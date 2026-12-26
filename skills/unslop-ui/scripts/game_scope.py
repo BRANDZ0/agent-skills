@@ -9,6 +9,7 @@ from check_actions import GROUPS, check, filled, unique_keys
 
 ROOT = Path(__file__).resolve().parents[1]
 OWNERS = {
+    "spray": "spray spray_reaction spray_surface",
     "acting": "motion_plan body_acting",
     "typography": "type_review",
     "inventory": "menu_flow item_ui icon_review",
@@ -22,7 +23,7 @@ OWNERS = {
     "tools": "tool shovel repair harvest",
     "lighting": "lighting sun flashlight campfire laser",
     "surfaces": "glass fracture dirt",
-    "wildlife": "wildlife tracking reptile snake bird_flight aquatic amphibian_jump multilegged",
+    "wildlife": "animal_acting animal_encounter wildlife tracking reptile snake bird_flight aquatic amphibian_jump multilegged",
     "settings": "settings display captions",
     "performance": "face emotion crying laughter",
     "devices": "phone power",
@@ -30,7 +31,7 @@ OWNERS = {
     "damage": "damage blood",
     "verification": "motion_review limb_review",
     "movement": "walk_review paired_walk movement impact jump ragdoll animation sprint",
-    "brawl": "shove punch group_fight mma",
+    "brawl": "shove punch group_fight mma fight_style",
     "pole": "pole_contact pole_spin pole_costume",
     "characters": "hands skeleton soft_tissue carry",
     "dance": "dance dance_floor dance_partner dance_group",
@@ -40,6 +41,11 @@ OWNERS = {
 DANCE_GUIDES = "dance performance characters movement wardrobe gameplay verification"
 DANCE_GROUPS = "movement animation skeleton soft_tissue dance emotion clothing cloth_motion motion_review"
 PROFILES = {
+    "spray": ("spray tools characters movement gameplay verification world render audio", "spray tool carry hands skeleton movement animation motion_review"),
+    "spray_reaction": ("spray performance characters movement gameplay verification audio", "spray_reaction face emotion skeleton animation motion_review"),
+    "spray_surface": ("spray world surfaces render gameplay verification", "spray_surface"),
+    "animal": ("wildlife acting gameplay verification", "animal_acting animal_encounter motion_plan"),
+    "fight_style": ("brawl characters movement gameplay verification damage", "fight_style movement animation hands skeleton impact motion_review"),
     "acting": ("acting characters movement performance gameplay verification", "body_acting motion_plan animation skeleton motion_review"),
     "typography": ("typography play voice verification", "type_review"),
     "mma": ("brawl characters movement damage gameplay verification performance", "mma punch movement animation hands skeleton damage impact ragdoll emotion motion_review"),
@@ -115,6 +121,11 @@ def template(profiles):
         a, b = PROFILES[name]
         use.update(a.split())
         groups.update(b.split())
+    if "wildlife" in use:
+        use.update({"acting", "verification", "characters"})
+        groups.update({"animal_acting", "motion_plan", "limb_review"})
+    if groups.intersection({"mma", "punch", "group_fight"}):
+        groups.add("fight_style")
     if "game" in profiles:
         use.add("lighting")
     if "lighting" in use:

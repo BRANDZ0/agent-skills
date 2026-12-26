@@ -360,6 +360,54 @@
       "prompt": "The arena looks washed out and flickers when the camera moves.",
       "expected_output": "Compare ungraded and final frames, exposure, shadow stability and emissives. Retest motion and HUD visibility.",
       "files": []
+    },
+    {
+      "id": 61,
+      "prompt": "Give the character mace spray and have another NPC react.",
+      "expected_output": "Infer spray and spray_reaction. Resolve obstruction and contact, animate eyes, posture and available hands, then recover without replaying per particle.",
+      "files": []
+    },
+    {
+      "id": 62,
+      "prompt": "Hose off a house while walking backward. The door shuts halfway through.",
+      "expected_output": "Combine spray and spray_surface. Respect reach, hose slack and the nearest blocker. Keep existing wet marks on their surfaces.",
+      "files": []
+    },
+    {
+      "id": 63,
+      "prompt": "A guard holding a radio gets splashed on the sleeve.",
+      "expected_output": "Keep grip and route a local clothing response. Do not play an eye reaction for a sleeve hit.",
+      "files": []
+    },
+    {
+      "id": 64,
+      "prompt": "The animal notices a noise behind a fence.",
+      "expected_output": "Use species-specific orientation and investigation or avoidance. Never attack through a barrier or track an unseen source exactly.",
+      "files": []
+    },
+    {
+      "id": 65,
+      "prompt": "The animal starts to attack but the target moves away.",
+      "expected_output": "Validate the contact window against current positions, preserve miss and recovery, then reassess pursuit.",
+      "files": []
+    },
+    {
+      "id": 66,
+      "prompt": "One fighter boxes, one wrestles and one changes style mid-round.",
+      "expected_output": "Differentiate stance, cadence, contact and recovery. Require a compatible transition and preserve scoring and fatigue.",
+      "files": []
+    },
+    {
+      "id": 67,
+      "prompt": "The left arm twists backward holding a tool overhead.",
+      "expected_output": "Check signed rotation against that side’s bind axes, grip offset, reach and elbow pole. Reposition or release, then inspect fingers and legs through the transition.",
+      "files": []
+    },
+    {
+      "id": 68,
+      "prompt": "She opens a backpack while carrying a two-handed hose.",
+      "expected_output": "Choose an explicit lower, brace, stow or cancel transition. Never assign one hand to competing targets.",
+      "files": []
     }
   ]
 }

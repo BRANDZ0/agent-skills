@@ -5,6 +5,12 @@ from pathlib import Path
 import sys
 
 GROUPS = {
+    "spray": "spray_start spray_track spray_blocker spray_empty spray_cancel spray_cleanup",
+    "spray_reaction": "exposure_miss exposure_guard exposure_expression exposure_interrupt exposure_recover",
+    "spray_surface": "spray_deposit spray_runoff spray_material spray_persistence",
+    "animal_acting": "species_pose species_attention species_expression species_settle",
+    "animal_encounter": "animal_warn animal_avoid animal_commit animal_miss animal_disengage",
+    "fight_style": "verify_style_stance verify_style_footwork verify_style_transition verify_style_recovery",
     "motion_plan": "inventory_motion_triggers review_missing_transitions verify_motion_interruptions",
     "body_acting": "review_rest_pose check_weight_transfer inspect_attention test_talk_listen inspect_frozen_channels verify_acting_recovery",
     "type_review": "assign_type_roles compare_font_samples check_glyph_coverage verify_text_scale inspect_hud_digits inspect_localized_layout",
@@ -104,7 +110,7 @@ GROUPS = {
     "punch": "punch_windup punch_contact punch_guard punch_miss punch_cancel punch_recover",
     "group_fight": "faction_filter reserve_slot attack_budget crowd_separation release_slot target_change encounter_end",
     "mature_scene": "verify_scene_brief presentation_choice compare_variant_outcomes clear_scene_effects",
-    "limb_review": "verify_limb_bind inspect_finger_chains check_wrist_twist verify_knee_direction check_ankle_roll inspect_deformed_skin check_pose_transitions replay_exported_limbs",
+    "limb_review": "verify_limb_bind check_signed_bends check_reach_fallback inspect_finger_chains check_wrist_twist verify_knee_direction check_ankle_roll inspect_deformed_skin check_pose_transitions replay_exported_limbs",
     "hands": "reach grip carry use release drop cancel_grip",
     "driving": "enter seated steer_left steer_right regrip brake seated_hit exit blocked_exit",
     "gear": "equip stow swap drop pickup interrupt_equip",

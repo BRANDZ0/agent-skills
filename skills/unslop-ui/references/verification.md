@@ -81,6 +81,7 @@ For Blender clips use [inspect_limbs.py](../scripts/inspect_limbs.py) on a trust
 {
   "rig":"Armature","mesh":"Body","reference":0,"start":1,"end":60,
   "area_ratio":[0.25,3],
+  "signed_deg":{"hand.L":{"Y":[-25,35]},"shin.R":{"X":[-5,140]}},
   "bones":{"hand.L":[75,800,0.03],"index_01.L":[95,900,0.03],"shin.R":[145,950,0.03]}
 }
 ```
@@ -89,6 +90,6 @@ Run `blender -b character.blend --python-exit-code 2 -P path/to/scripts/inspect_
 
 Inspect the log for a completed frame count. Nonzero exit, missing measurements, invalid data or an unexecuted check prevent sign-off. The script samples every integer frame and lists the first 30 violations. For snaps between samples increase sampling density in a retimed copy that preserves duration. Test explicit loop transitions, both directions of blend and cancellation during contact.
 
-A scalar rotation magnitude cannot detect an equal-angle bend in the wrong direction. Export signed flexion and twist in the calibrated local axes, bend-plane deviation while flexed, nonadjacent finger overlap and mesh penetration through [check_trace.py](../scripts/check_trace.py). Compare against the rig's approved ranges. Inspect a normal or tangent-frame overlay for folded or inverted triangles with unchanged area. Compare the deformed mesh after runtime compression, including any reduced bone set. For Unity or Unreal sample the equivalent post-constraint transforms and skinned geometry in the target engine. A clean Blender result does not certify a different runtime rig.
+A scalar rotation magnitude cannot detect an equal-angle bend in the wrong direction. For a moving limb with calibrated axes include the optional signed_deg map. The inspector measures principal swing-twist projections around each selected bind-local axis after removing parent rotation, in degrees from −180 inclusive to 180 exclusive. These are separate projections, not Euler angles. Calibrate a neutral pose, positive bend and reverse bend on each side independently. A perpendicular half-turn makes that projection undefined and stops inspection. Avoid ranges crossing the wrap boundary. For multi-turn motion unwrap sampled angles separately. Unlisted axes receive no directional checks. Export signed flexion and twist in the calibrated local axes, bend-plane deviation while flexed, nonadjacent finger overlap and mesh penetration through [check_trace.py](../scripts/check_trace.py). Compare against the rig's approved ranges. Inspect a normal or tangent-frame overlay for folded or inverted triangles with unchanged area. Compare the deformed mesh after runtime compression, including any reduced bone set. For Unity or Unreal sample the equivalent post-constraint transforms and skinned geometry in the target engine. A clean Blender result does not certify a different runtime rig.
 
 Review uncropped front, side, palm, back-of-hand and full-body clips at speed and around each flagged frame. Use [the repair sequence](characters.md#repair-from-the-first-bad-frame). Record action, side, bone or vertex IDs, frame, detail level and before/after evidence. Leave unsupported tests pending.

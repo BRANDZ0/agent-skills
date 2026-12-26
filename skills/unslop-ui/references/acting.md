@@ -10,6 +10,8 @@ For a build, inspect input bindings, action states, dialogue, camera, props, AI 
 - For clothing, carried gear, hair, cables and liquids decide what lags, collides and settles. Use simulation only when the variation matters. Preserve a fixed attachment and damp residual motion. Reset on teleport and seek. Do not stack baked and simulated motion on the same channel.
 - For UI animate change of focus, ownership or result when it helps tracking. Avoid forced waits, scrolling text for essential labels or motion on every idle element. Support reduced motion. Preserve explicit stills, deliberate holds, static diagrams and reference poses.
 
+For every interaction map the initiator, receiver, witnesses and environment to a shared result. Include miss, partial, blocked, interrupted, repeated and recovered states. Pick only responses the target can perceive or physically receive. Keep a held hand occupied until a release actually happens. Tie expression, posture, sound, props and input changes to the same resolved event. A repeated effect must not restart an entire reaction on every particle or frame. Follow [sprays](spray.md), [animal acting](wildlife.md#animal-acting) and [fighting styles](brawl.md#fighting-styles) when relevant.
+
 ## Give a character a reason to move
 
 Start with the character's objective, current support, occupied limbs, energy and attention target. Block strong poses first. Check silhouette and balance before polishing fingers. Place the important action beat, then adjust spacing, acceleration, arcs, overlap and settling. Adjust stylization to the game. Preserve personality across actions.

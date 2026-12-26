@@ -19,6 +19,17 @@ Apply on every moving rig. Match actual anatomy, including stylized, nonhuman, p
 5. **Transitions.** Sample on both sides of IK weight changes, mirrors, held item switches and ragdoll recovery. Use consistent quaternion signs for shortest-path blends while preserving intentional turns through intermediate keys. Blend the incoming target from the outgoing evaluated pose. Check rig execution order for duplicated constraints, stale targets or additive layers that rotate the same joint twice.
 6. **Surface correction.** If poses look correct in wireframe but the skin pinches, inspect topology and weight transfer first. Distribute bend across loops and use pose-driven correctives for folds at knuckles, elbows, wrists, knees and ankles. Test combined flexion and twist under plain light. Verify the destination deformer supports the chosen solution. Bake or recreate drivers when they do not export.
 
+### Held-object reach and twist
+
+For every held object fit per-side grip sockets with a palm normal, finger direction, thumb side and scale. Transform the socket into the solver's space exactly once. Check axis signs on mirrored imports. Keep a single transform owner per interval. For two hands use a primary grip and constrained support target. Never solve a prop from a hand that is simultaneously solving from that prop.
+
+1. Test reachable space with actual segment lengths, elbow or knee bend direction and shoulder or hip clearance. Before full extension shift the stance, turn the torso, move the prop or change grips. If no pose works, interrupt or release. Preserve segment length.
+2. Use a stable pole in character space. Near a straight limb, project the last valid bend direction onto the new bend plane with a rig-specific fallback. Preserve continuity across the body midline. Blend back into the authored pose without a sudden elbow flip. Distribute forearm roll along calibrated twist bones. Avoid double roll from constraints and baked keys.
+3. Inspect thumb opposition, knuckle clearance, wrist bend, upper-arm volume, shoulder lift and palm contact during pickup, movement, aiming, camera changes, handoff, release and cancel. For a braced load check foot locks, knees over the support path, hips and shoe clearance. Never solve a hand error by stretching the leg.
+4. Run [signed limb checks](verification.md#inspect-animated-limbs) for both sides at rest, across center, overhead, behind cover, while crouching and through interrupted blends. Review the final skinned mesh at each supported detail level. Missing calibration or runtime evidence remains pending. Fix violations before marking the asset ready.
+
+Study [Unity animation jobs](https://github.com/Unity-Technologies/animation-jobs-samples) for two-bone and full-body examples and [Jolt Physics](https://github.com/jrouwe/JoltPhysics) for physical constraints. Match the target rig instead of importing generic limits.
+
 ### Repair from the first bad frame
 
 Compare rest mesh, raw animation, retarget, IK, secondary motion, skinning and runtime compression in order. Disable one stage at a time on a copy. Repair the earliest stage that introduces the error. For an isolated bad key compare its neighbors and tangents. For recurring errors across clips fix the shared rig, mapping or solver. Re-run the same action, neighboring transitions, opposite side, different proportions and reduced detail. Save the failing clip and frame as a regression case. If still broken, retain the last verified asset and report the unresolved interval.

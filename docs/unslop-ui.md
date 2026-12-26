@@ -160,6 +160,10 @@ Game builds now include a [motion inventory](../skills/unslop-ui/references/acti
 
 Try “A corner coach watches a tired fighter answer a question between rounds. Keep one glove on the stool and make the scoreboard readable through the arena lights.” The skill should infer who moves, which contacts stay fixed, and which text needs testing on screen.
 
+## Contact and reactions
+
+Try “A guard with a radio reacts to a spray in the doorway” or “Hose down a dusty truck beside a wooden wall.” Use [spray](../skills/unslop-ui/references/spray.md) with spray_reaction or spray_surface as needed. The animal and fight_style profiles cover [species-specific reactions](../skills/unslop-ui/references/wildlife.md#animal-acting) and [combat choreography](../skills/unslop-ui/references/brawl.md#fighting-styles). The Blender [limb inspector](../skills/unslop-ui/references/verification.md#inspect-animated-limbs) supports optional signed axes calibrated per rig. Refresh saved scope plans after updating.
+
 ## Game optimization
 
 The game profile now includes frame pacing and resource checks. Use `optimize` for a focused performance pass. Try “Keep the city looking the same. Find what causes the hitch when I drive into the crowded market and compare the same route before and after.”

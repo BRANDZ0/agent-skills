@@ -12,6 +12,8 @@ Define the working end, exposed handle length, primary and sliding hand anchors,
 
 ## Other tool families
 
+For nozzles, aerosols, hose lines, paint or extinguishers apply [spray responses](spray.md) and test the receiver as well as the emitter.
+
 | Family | Contact and success check |
 | --- | --- |
 | Axe, pick, hoe, rake | Select wood, ore or soil by actual contact. Accumulate work on that target. Resolve depletion, tree fall or furrow once. |

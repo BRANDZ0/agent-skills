@@ -25,6 +25,15 @@ def angle(a, b):
     return math.degrees(2 * math.atan2(math.hypot(x.x, x.y, x.z), abs(x.w)))
 
 
+def signed_twist(delta, axis):
+    """Principal twist of a bind-relative quaternion about one local axis."""
+    component = getattr(delta, axis.lower())
+    if math.hypot(delta.w, component) < 1e-7:
+        raise ValueError("undefined twist at perpendicular half-turn")
+    angle_deg = math.degrees(2 * math.atan2(component, delta.w))
+    return (angle_deg + 180) % 360 - 180
+
+
 def snapshot(obj, topology=None):
     mesh = obj.to_mesh()
     try:
@@ -68,6 +77,16 @@ def run(cfg, scene):
             raise ValueError(f"missing bone or invalid limits for {name}")
         if not (0 <= bounds[0] <= 180 and bounds[1] >= 0 and bounds[2] >= 0):
             raise ValueError(f"invalid angle, speed or length tolerance for {name}")
+    signed = cfg.get("signed_deg", {})
+    if not isinstance(signed, dict):
+        raise ValueError("signed_deg must be a bone map")
+    for name, axes in signed.items():
+        if name not in limits or not isinstance(axes, dict) or not axes:
+            raise ValueError(f"unknown bone or missing axes for {name}")
+        for axis, bounds in axes.items():
+            if (axis not in ("X", "Y", "Z") or not isinstance(bounds, list)
+                    or len(bounds) != 2 or not finite(bounds) or not -180 <= bounds[0] <= bounds[1] <= 180):
+                raise ValueError(f"invalid signed limit for {name} {axis}")
     low, high = cfg["area_ratio"]
     if not finite([low, high]) or not 0 < low <= 1 <= high:
         raise ValueError("area ratio bounds must include one")
@@ -96,6 +115,17 @@ def run(cfg, scene):
                       abs((b.tail-b.head).length / b.bone.length - 1)]
             if not finite(values):
                 raise ValueError(f"frame {frame} {name}: nonfinite pose")
+            if name in signed:
+                delta = rest.to_quaternion().rotation_difference(q)
+                for axis, (minimum, maximum) in signed[name].items():
+                    try:
+                        value = signed_twist(delta, axis)
+                    except ValueError as exc:
+                        raise ValueError(f"frame {frame} {name} {axis}: {exc}") from exc
+                    if value < minimum - 1e-5 or value > maximum + 1e-5:
+                        count += 1
+                        if count <= 30:
+                            print(f"frame {frame} {name} signed_{axis}={value:.6g} allowed=[{minimum},{maximum}]")
             previous[name] = q
             for label, value, limit in zip(("rest_deg", "deg_per_sec", "length_change"), values, bounds):
                 if value > limit + 1e-5:

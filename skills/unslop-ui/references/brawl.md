@@ -40,3 +40,22 @@ Use the mma profile for an original mixed martial arts game. Define the project'
 - **Test.** Replay an interrupted kick, blocked entry, wall contact, simultaneous hits, a bell during takedown, a ground escape and a rematch at multiple frame rates. Verify server and replay agree on contact IDs, results and score. Check fighter silhouettes from both sides, glove contact, camera collision, cloth and HUD clock under bright lighting. Keep fatigue variation readable without random joint shaking.
 
 References include [NCP simulated boxing](https://github.com/Tencent-RoboticsX/NCP/blob/master/ncp/env/tasks/humanoid_boxing.py), [PHC recovery](https://github.com/ZhengyiLuo/PHC) and [Jolt Physics](https://github.com/jrouwe/JoltPhysics). These inform separate pieces. Verify model, motion and engine rights before reuse.
+
+## Fighting styles
+
+Select a style from character training, rules and the requested tone. Define stance silhouette, travel rhythm, preferred distance, allowed moves, contact regions, defensive choices, recovery, fatigue and interruption windows as data. Keep the resolution rules consistent across styles. These are animation directions for fictional performers. For a new style study an appropriate movement reference and build its own transitions.
+
+| Style family | Distinctive animation decisions | Common defect to check |
+| --- | --- | --- |
+| Boxing | Guarded movement, compact torso shifts, glove returns and weight changes | Both arms snapping to a mirrored pose |
+| Kickboxing and Muay Thai | Differentiate stance rhythm, leg checks, kicks, close contact and recovery according to rules | Unsupported pivot foot or sliding clinch |
+| Karate and taekwondo | Distinguish angular entries, distance changes, chamber and retraction poses | Feet spinning independently of hip travel |
+| Wrestling and judo | Level changes, stable grips, paired balance shifts and authored falls | Pulling a partner into range or clipping through the floor |
+| Ground grappling | Distinct top and bottom roles, contact changes, escapes, release and stand-up | Extra limb ownership, trapped wrists and floating hips |
+| Capoeira and acrobatic styles | Continuous rhythm, controlled weight transfers and supported hand plants | Wrist inversion or rotating through a wall |
+| Fictional brawler | Character-specific hesitation, uneven recovery, environmental awareness | Identical looping attacks for every NPC |
+| Mixed style | Transition through compatible feet, hand availability and range | Changing stance mid-contact with no release |
+
+Choose a legal action based on current state and opponent cues. Respect anticipation, active and recovery windows, resource costs, misses and cancellation. Preserve distinct left and right variants. For a style switch release any incompatible contact, transfer weight and adopt the new guard before accepting the next commitment. Route paired work through [MMA](#mixed-martial-arts). Test fatigue, interruptions, boundaries, multiplayer replay and a rematch. Use [signed limb checks](verification.md#inspect-animated-limbs) on striking and supporting limbs. Check both actors after retargeting.
+
+See [Sakuga Engine](https://github.com/NoisyChain/Sakuga-Engine) for fighting game implementation ideas and [Tencent NCP](https://github.com/Tencent-RoboticsX/NCP) for physics-driven character research. Keep style data, original clips and game-specific scoring separate.

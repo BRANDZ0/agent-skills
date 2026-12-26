@@ -6,9 +6,14 @@ Start with the project’s controls, event definitions, animation graph, skeleto
 
 The agent interprets the prompt and project. The helper inventories every linked guide and action group, suggests a starting set and checks the completed record. Do this internally. Never ask the user to populate forms.
 
-1. For a complete game start with game. Add any combination of acting, typography, mma, lighting, laser, inventory, icons, walk, paired_walk, optimize, breath, audio, dialogue, soundscape, character, cloth, carry, sprint, brawl, mature, sheet, emotion, dance, duet, crew, pole, cinematic, fps, closeup, environment, racing, survival, combat, hunting, sim, adventure, strategy or puzzle. For narrower work start with asset, character, ui or custom. These are suggestions. Use custom for unfamiliar mechanics. Inspect the catalog even if a profile fits.
+1. For a complete game start with game. Add any combination of spray, spray_reaction, spray_surface, animal, fight_style, acting, typography, mma, lighting, laser, inventory, icons, walk, paired_walk, optimize, breath, audio, dialogue, soundscape, character, cloth, carry, sprint, brawl, mature, sheet, emotion, dance, duet, crew, pole, cinematic, fps, closeup, environment, racing, survival, combat, hunting, sim, adventure, strategy or puzzle. For narrower work start with asset, character, ui or custom. These are suggestions. Use custom for unfamiliar mechanics. Inspect the catalog even if a profile fits.
    | Profile | Add for | Example project-specific test for `extra` |
    | --- | --- | --- |
+   | spray | Held spray tools | swap_mid_stream |
+   | spray_reaction | Character receiving spray | blocked_face_then_recovery |
+   | spray_surface | Wet, cleaned or painted surfaces | hose_stops_at_wall |
+   | animal | Animal acting and encounters | abort_charge_when_path_closes |
+   | fight_style | Style-specific combat | interrupted_stance_switch |
    | acting | Idle, listener and whole-body performance | interrupt_mid_gesture_while_carrying |
    | typography | Game lettering, legibility and font selection | localized_scoreboard_at_max_scale |
    | mma | Mixed martial arts encounters | interrupt_clinch_at_round_end |
@@ -37,6 +42,8 @@ The agent interprets the prompt and project. The helper inventories every linked
    | racing | Driving and wheel contact, including non-racing cars | curb_strike_with_driver_regrip |
    | closeup | Visible facial performance or dialogue | dental_alignment_during_laugh |
    | environment | Traversable maps or realistic scenery | reverse_route_lod_and_collision |
+
+   Combine spray with spray_reaction for character contact and spray_surface for material effects. Add both for mixed scenes. For animals select the relevant species groups and skip attacks for noncombat behavior.
 
    For visible performers use emotion with the relevant movement or cinematic profile. Enable crying and laughter groups for the reactions present in the brief or scene. A general acting library should cover both. Select face for speech and detailed facial cues. For older plans reconcile new groups against the current template.
 
