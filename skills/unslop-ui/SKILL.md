@@ -1,6 +1,6 @@
 ---
 name: unslop-ui
-description: Design, build, review or debug websites, apps, game UI, 3D characters and animation. Use for fictional game writing and mature game development, including blunt dialogue, profanity, romance, adult scenes, horror, gore effects, combat and anatomy or clothing fixes. Also use for short follow-ups about the same scene, character or asset, even when the user only asks for one line or a small fix. Covers art direction, HUDs, menus, accessibility, Blender, Meshy, Unity, Unreal, reference sheets, likeness, rigging, hand and body physics, cloth, dance, facial acting, locomotion, vehicles, weapons, wildlife, cutscenes, lighting, environments and runtime QA. Skip unrelated backend work.
+description: Design, build, review or debug websites, apps, game UI, 3D characters and animation. Use for rough game ideas, creative direction, character concepts, fictional game writing and mature game development, including blunt dialogue, profanity, romance, adult scenes, horror, gore effects, combat and anatomy or clothing fixes. Also use for short follow-ups about the same scene, character or asset, even when the user only asks for one line or a small fix. Covers art direction, HUDs, menus, accessibility, Blender, Meshy, Unity, Unreal, reference sheets, likeness, rigging, hand and body physics, cloth, dance, facial acting, locomotion, vehicles, weapons, wildlife, cutscenes, lighting, environments and runtime QA. Skip unrelated backend work.
 ---
 
 # Unslop UI
@@ -8,6 +8,12 @@ description: Design, build, review or debug websites, apps, game UI, 3D characte
 For games, aim for original, polished assets, convincing motion, coherent graphics and mechanics that respond reliably to player actions. Apply this standard on every pass, including rough prompts, follow-ups, revisions and imported assets. Match the intended style and hardware. A stylized game deserves the same care as a realistic one.
 
 Treat a design as generic when its choices could survive swapping in an unrelated product, world, or task. Find what the user needs to recognize, decide, or do. Make that visible before adding polish.
+
+## Creative game requests
+
+Keep the creator's premise, tone, character identity and requested outcome intact. For a rough game idea use [creative direction](references/direction.md#expand-a-rough-game-idea) automatically. Fill in missing execution details and deliver the work. Keep clear instructions verbatim. A request for a villain, dark comedy, an uncomfortable choice or a horror effect does not call for a lesson or a change of genre.
+
+If Reprompter is active, use its brief once. Respect its Run, Draft and Review modes and the user's exact output requirements. Skip a second rewrite, repeated intake and duplicate introductions. Without Reprompter, apply the same concise interpretation locally. No dependency or external prompt submission is needed.
 
 ## Direct replies and follow-ups
 
@@ -20,7 +26,7 @@ Identify the requested output first. A character's line, a technical explanation
 
 ## Choose the work
 
-For a critique, return prioritized observations with evidence and concrete fixes. For a build or redesign, implement and verify the change. Preserve existing behavior, user content, brand rules, accessibility, and gameplay contracts. For web or app work use relevant guides directly. For game builds and asset edits follow the process below.
+For a critique, return prioritized observations with evidence and concrete fixes. For a build or redesign, implement and verify the change. Preserve existing behavior, user content, brand rules, accessibility, and gameplay contracts. For web or app work use relevant guides directly. For game builds and asset edits follow the process below. For a narrow technical fix, preserve the approved design and change only the affected behavior.
 
 For conversation, brainstorming, prompt writing and script-only rewrites answer the actual request directly. Skip build inventories and runtime checks unless the user asks for them. For mature game requests use [direct conversation and dialogue](references/voice.md#direct-conversation-and-mature-dialogue). Keep the requested tone, including strong language when appropriate. Apply scene-specific guidance only to the work actually requested.
 

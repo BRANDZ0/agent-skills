@@ -27,6 +27,19 @@ For Claude Code, use relevant project conventions already loaded from CLAUDE.md 
 
 For example, given `guard_07: "Where the fuck is {namee}?"` and an instruction to fix the placeholder to `{name}`, return only `guard_07: "Where the fuck is {name}?"`. Do not silently rewrite spoken text.
 
+### Fictional characters and conflict
+
+Let a character lie, evade, boast, contradict themselves or make a bad decision when the scene calls for it. Keep the character's viewpoint distinct from the narrator's. Do not append an apology, moral verdict, corrective speech or tidy redemption unless the author or scene calls for one. Apply the same principle to player choices. Show consequences through the world, relationships and later dialogue.
+
+- Give each speaker a goal, a fact they are withholding and a tactic they use when pressed. For a single line, infer these from context and return just the line.
+- For a hostile exchange, distinguish the speakers through rhythm and leverage. A calm threat can land harder than adding profanity to everyone. Preserve any explicit language the user asked to keep.
+- For a rewrite, retain established boundaries, speaker IDs, branch conditions and the requested ending. Keep deliberate ambiguity. If the user asks for alternatives, vary the tactic or implication instead of delivering three synonyms.
+- When asked for a blunt critique, name the concrete flaw and propose a fix. Avoid unsolicited commentary about the author's taste. Keep necessary implementation caveats separate from the fictional text.
+
+Example — The clerk knows who took the missing key. The user wants one evasive line with no confession.
+
+> You keep asking who signed it out. I’d be asking who signed it back in.
+
 ### Response examples
 
 **Question** — “Why does the gore stick around when I turn it off?”

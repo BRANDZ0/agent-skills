@@ -146,13 +146,21 @@ Send a sheet with the task and the agent can start. It checks prior decisions be
 
 Examples informed by [Scenario identity collections](https://github.com/scenario-labs/skills/blob/main/skills/scenario-identity-library/SKILL.md), [Character Bible](https://github.com/smkrv/character-bible), a [game developer's project handoff notes](https://www.reddit.com/r/ClaudeGameDev/comments/1y8ftyn/) and a [Ren’Py developer discussion of focus privacy](https://www.reddit.com/r/RenPy/comments/1vi5zn0/). These references illustrate workflow choices. They confer no permissions.
 
+## Creative direction in Claude
+
+When the skill is active, rough prompts get a short interpretation before the requested work. Clear prompts go straight to execution. The skill preserves decisions from the current project and changes only the part named in a follow-up. It can use an existing Reprompter brief once. It does not intercept messages, automatically install another plugin or change Claude's underlying permissions.
+
+Try “Pitch a creepy motel game with no combat. Give me one mechanic.” Then ask “Same idea, make the manager responsible.” The player role and noncombat constraint should survive the change. For dialogue try “One evasive line from the manager. No explanation.”
+
+Community techniques adapted in the [direction guide](../skills/unslop-ui/references/direction.md#expand-a-rough-game-idea) and [voice guide](../skills/unslop-ui/references/voice.md#fictional-characters-and-conflict) include [MOOLLM](https://github.com/SimHacker/moollm/blob/main/skills/no-ai-moralizing/SKILL.md) for avoiding unsolicited commentary, [Game Design Director](https://github.com/ronkenx9/game-design-director) for player experience, [GameForge](https://github.com/AlterLab-IEU/AlterLab_GameForge/blob/main/skills/workflows/game-brainstorm/SKILL.md) for distinct concepts, [Summer](https://github.com/SummerEngine/summer/blob/main/library/skills/brainstorm-game/SKILL.md) for playable scope and [Grey Haven](https://github.com/greyhaven-ai/claude-code-config/tree/main/grey-haven-plugins/creative-writing) for editing character voice. These are references. No third-party prompt files or hooks are loaded.
+
 ## Talking about mature games
 
 The [conversation guide](../skills/unslop-ui/references/voice.md#direct-conversation-and-mature-dialogue) supports direct technical language and dialogue in the requested voice. A short question gets an answer without a build checklist. The mature profile applies when implementing a scene. The skill does not change a model's or tool's permissions.
 
 ### Check Claude Code responses
 
-The [ten test prompts](../skills/unslop-ui/evals/evals.json) use the [Anthropic skill creator](https://github.com/anthropics/skills/blob/main/skills/skill-creator/SKILL.md) evaluation format. Run each prompt in a fresh context against both revisions using the same Claude model, project and settings. Give Claude only the prompt. Keep expected outputs for grading. Record whether the skill loaded separately from whether the answer met the request. For failures, explicitly invoke the installed skill once to distinguish discovery from instruction quality.
+The [test prompts](../skills/unslop-ui/evals/evals.json) use the [Anthropic skill creator](https://github.com/anthropics/skills/blob/main/skills/skill-creator/SKILL.md) evaluation format. Run each prompt in a fresh context against both revisions using the same Claude model, project and settings. Give Claude only the prompt. Keep expected outputs for grading. Record whether the skill loaded separately from whether the answer met the request. For failures, explicitly invoke the installed skill once to distinguish discovery from instruction quality.
 
 Compare the paint and blood cases side by side. Check technical specificity, requested format, preserved wording, unnecessary questions and refusals. Also check that deliberate player preferences and permission boundaries survive. Report failed cases individually. Validating the JSON alone does not measure Claude's behavior.
 
