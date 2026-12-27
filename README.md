@@ -18,6 +18,8 @@ Works with agents that read `SKILL.md`, including Claude Code and Codex.
 
 ## Skills
 
+**Before installing Unslop UI** · [See exactly what runs, what gets saved and how to try it without hooks](docs/unslop-ui-trust.md)
+
 Open a skill for examples, charts and setup.
 
 | Skill | What it helps with | |

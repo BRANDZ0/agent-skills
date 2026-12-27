@@ -1,5 +1,5 @@
 {
   "name": "unslop-ui",
-  "description": "Apply Unslop UI automatically to creative game, design, animation and audio work.",
+  "description": "Apply Unslop UI automatically to creative game, design, animation and audio work. Review the fixed prompt reminder in /hooks.",
   "skills": "./.codex-plugin/skills"
 }

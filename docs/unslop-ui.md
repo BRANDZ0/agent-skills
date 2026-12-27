@@ -6,6 +6,8 @@ A good test for generic design is to swap the product name. Would the page still
 
 Unslop UI turns those questions into an implementation and review process for agents that support SKILL.md. It works with the project's existing stack. It includes no engine, asset pack, hosted service, or required plugin.
 
+> **Before you install** · [Inspect both commands or try the guides without hooks](unslop-ui-trust.md). The reminder ignores prompt input. The Claude startup tip saves an empty folder. Neither command sends data over the network.
+
 ## Automatic use
 
 The plugin bundles a [UserPromptSubmit hook](../skills/unslop-ui/hooks/hooks.json). When enabled, it prints the same short reminder on every prompt. The agent checks the task and conversation for relevance and applies the applicable parts of the full catalog, including on short follow-ups. The command does not read the prompt, edit project files, send data, invoke a model or authorize tools. It adds a small amount of context per turn.
@@ -24,7 +26,7 @@ The [planning workflow](../skills/unslop-ui/references/gameplay.md#automatic-sco
 
 ## Install
 
-For automatic updates, choose **one** install method below. Updates can change scripts and instructions. Enable them only for a trusted source. Existing installs on other computers keep their own settings.
+[Review permissions and update risks](unslop-ui-trust.md) first. For automatic updates, choose **one** install method below. Updates can change scripts and instructions. Enable them only for a trusted source. Existing installs on other computers keep their own settings.
 
 [Update options](updating.md) | [Follow this skill in an Atom reader](https://github.com/BRANDZ0/agent-skills/commits/main/skills/unslop-ui.atom)
 
