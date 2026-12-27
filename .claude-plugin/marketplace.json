@@ -33,12 +33,27 @@
     },
     {
       "name": "unslop-ui",
-      "description": "Apply Unslop UI to creative, game, UI, 3D, animation and audio tasks and follow-ups. Includes a fixed prompt reminder for compatible plugin hosts.",
+      "description": "Unslop UI for creative, game, UI, 3D, animation and audio work. For auto-updates, open /plugin > Marketplaces > brandz0-skills > Auto-update.",
       "source": "./skills/unslop-ui",
       "strict": false,
       "skills": [
         "./"
-      ]
+      ],
+      "hooks": {
+        "SessionStart": [
+          {
+            "matcher": "startup",
+            "hooks": [
+              {
+                "type": "command",
+                "shell": "bash",
+                "timeout": 5,
+                "command": "if [ -n \"$CLAUDE_PLUGIN_DATA\" ] && mkdir -p \"$CLAUDE_PLUGIN_DATA\" 2>/dev/null && mkdir \"$CLAUDE_PLUGIN_DATA/unslop-update-tip-v1\" 2>/dev/null; then printf '%s\\n' '{\"systemMessage\":\"Unslop UI update tip: Open /plugin > Marketplaces > brandz0-skills > Auto-update. This updates all plugins you installed from that marketplace. It won’t install others.\"}'; fi"
+              }
+            ]
+          }
+        ]
+      }
     }
   ],
   "metadata": {

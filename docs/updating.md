@@ -27,6 +27,8 @@ Register the [marketplace](../.claude-plugin/marketplace.json) once, then instal
 /plugin install token-reducer@brandz0-skills
 ```
 
+In `unslop-ui@brandz0-skills`, `unslop-ui` is the individual plugin and `brandz0-skills` is the shared marketplace. Installing a plugin does not install its siblings. The Unslop UI marketplace entry includes a one-time startup tip for Claude Code. The tip is informational and does not check or change the toggle.
+
 For automatic updates, open `/plugin`, select **Marketplaces**, choose **brandz0-skills**, and enable auto-update. This setting covers every plugin you installed from this marketplace. Only enable it if you trust future changes, including scripts. Leave it off where each revision needs review.
 
 Claude Code checks enabled marketplaces in the background after session startup. Use `/reload-plugins` after an update or start a fresh session. To refresh a plugin manually, use your terminal:

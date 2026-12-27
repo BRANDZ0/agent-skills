@@ -35,6 +35,8 @@ For automatic updates, choose **one** install method below. Updates can change s
 /plugin install unslop-ui@brandz0-skills
 ```
 
+The Claude Code marketplace install includes a one-time **Unslop UI update tip** on the first fresh startup with the hook enabled. `brandz0-skills` is the marketplace name. Installing `unslop-ui` alone installs only Unslop UI. The tip uses a single empty marker directory in Claude’s plugin data so it stays quiet across updates. It does not change settings. If your client blocks hooks or lacks Git Bash on Windows, use the menu directly.
+
 In Claude Code open `/plugin` → **Marketplaces** → **brandz0-skills** and turn on **Auto-update** once. This applies to all installed plugins from this marketplace. Use `/reload-plugins` or start a new session to load a downloaded update.
 
 **Codex CLI** with plugin support can install the same marketplace package. Add the marketplace only once. Use one installation method per scope.
