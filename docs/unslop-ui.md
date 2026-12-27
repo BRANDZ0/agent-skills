@@ -194,6 +194,8 @@ Try “The guard comes in from the snow halfway through a sentence, pulls his sc
 
 ## Game audio
 
+[Automatic voice direction](../skills/unslop-ui/references/audio.md#automatic-performance-cues) chooses emotional delivery, efforts, pauses and room reactions from the scene. The optional [cue planner](../skills/unslop-ui/scripts/voice_cues.py) turns structured beats into model-specific directions, clean dialogue and separate sound events offline. Try “The courier is out of breath, pauses to listen, then whispers that the guard is back.” The character should sound like the same person throughout.
+
 Ask for “a tired motel clerk hiding a laugh, a sticky key drawer and rain outside the office” or “make the starter motor recognizable from inside and outside the car.” The [audio guide](../skills/unslop-ui/references/audio.md) covers casting, sound design, MCP tool selection, physical layers, variants, spatial playback and listening tests. It works with existing tools and adds no accounts, subscriptions or background calls.
 
 Use the audio, dialogue or soundscape profiles for builds. Run `python3 skills/unslop-ui/scripts/check_audio.py take1.wav take2.wav` on PCM masters. Add `--loop` for whole-file loops. A clean report still needs listening in the game.

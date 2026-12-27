@@ -10,6 +10,8 @@ For visible speakers and listeners use [whole-body acting](acting.md) even when 
 
 ## Bind dialogue
 
+For generated voices infer [performance cues](audio.md#automatic-performance-cues) from the action first. Time breath, lids, jaw and gesture to the final audible take. Keep audience reactions off the speaking character’s mouth track.
+
 For visible airflow or spit, mark exhalations, closed lips, nostril flow and accent releases on this same timeline. Use [breath and droplets](world.md#breath-and-droplets). A jaw opening on its own never proves exhalation.
 
 1. Read the actual localized line and timed phoneme or mouth-shape cues when available. Map the rig’s jaw, lip seal, rounding, stretch, tongue and cheek controls. If only text is available, mark estimated timing as provisional. Preserve silence.

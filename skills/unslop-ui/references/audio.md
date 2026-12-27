@@ -20,6 +20,62 @@ Honor the selected provider, model, existing project and output format. Inspect 
 - Use scoped, authorized voice sources. A photo, name or character sheet alone does not grant voice cloning rights. Keep reference recordings, credentials and signed links private. Respect tool limits. If one operation is declined, continue independent editing, integration or testing. Avoid retries disguised as a different request.
 - Keep a private cue record with event and locale, script revision, voice or source ID, model, settings, seed if supported, take ID, job status, local master, usage scope and test evidence. Reuse matching approved assets. Reconcile a timeout against remote job state before resubmitting. Do not silently incur extra credits, install plugins or move material to another provider.
 
+## Automatic performance cues
+
+Apply without waiting for tags whenever creating character audio or a performance prompt. Direct the actual moment. Keep script-only replies in the requested format. Never insert directions into an exact quote, transcript, subtitle or ordinary written dialogue unless the user explicitly requests a tagged version.
+
+1. Identify who is speaking, who can hear them, what just happened, what they want, what they are hiding, current exertion, distance, room and the next action. Keep established voice, accent, pronunciation and energy continuity. Infer from meaning and gameplay events, not keyword matches. “I'm not angry” could be a calm reassurance or a strained denial.
+2. Mark changes of intent and audible physical events in the clean line. Prefer one dominant direction at a time. Put the cue directly before its beat. Leave unmarked words alone. Carry a state only while justified. Reset across speakers, retakes, time jumps and interruptions. Preserve explicit directions and “no tags” requests.
+3. Choose the smallest audible distinction that conveys the moment. A neutral read or silence is valid. Do not add filler words, involuntary sounds on every breath, laugh tracks to ordinary jokes or dramatic pauses that delay urgent feedback. Separate physical events from sustained delivery when they compete.
+4. For repeatable barks, vary the delivery within character, respect cooldowns and stop obsolete reactions. Tie effort intensity to the current animation and allow recovery. A muted mix or missing audio tool does not change the intended acting.
+
+| Intent | Candidate directions | Placement |
+| --- | --- | --- |
+| Emotion | [angry], [sad], [embarrassed], [excited] | On the thought that changes delivery. Anger can be restrained. Avoid treating embarrassment as laughter automatically. |
+| Voice quality | [whispering], [soft], [breathy] | Secrecy, reassurance or audible breath respectively. Preserve intelligibility at game distance. |
+| Stress | [emphasis] | Apply only to the contrast word or phrase. Avoid raising the whole line. |
+| Amusement | [chuckling], [laughing] | Distinguish a suppressed reaction from an open laugh. Leave room to inhale and finish the line. |
+| Distress | [sobbing], [crying loudly] | Use uneven catches and recovery when justified. Preserve essential words or move the reaction into a gap. |
+| Effort and release | [panting], [groaning], [moaning], [sighing], [clear throat] | Match exertion, strain, discomfort, relief or hesitation to the visible action. Place a standalone effort on its own take if needed. |
+| Other people | [crowd laughing], [background laughter], [audience laughing] | Separate emitter. Distinguish a nearby group, distant ambience and a seated audience. Start after the trigger and leave room for the next line. |
+| Timing | [pause], [long pause] | Place at a thought break or reaction beat. For exact time, schedule silence in the timeline. |
+
+Extend the vocabulary when needed. Examples include a startled gasp, cough, sniffle, yawn, shiver, whistle or interrupted inhale. For creatures use species-appropriate calls. Route doors, fabric, engines, weather and impacts through [event design](#build-the-event). Never force every sound through the speaker's TTS voice.
+
+### Render for the actual model
+
+These labels represent creative intent. Verify the connected tool exposes the selected model and supports the controls before sending anything. Preserve the user's exact tag spelling for verbatim prompt requests. Keep a separate render copy when adapting syntax.
+
+- [Fish direction controls](https://docs.fish.audio/developer-guide/core-features/emotions) support bracket directions on S2 and S3 families. Translate soft to [soft tone], pause to [break] and long pause to [long-break]. Treat natural-language cues such as [moaning] or [breathy] as audition candidates. For [S3 Pro](https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro) and compatible Drama 3 tools use scoped controls such as `<emphasis>east</emphasis>` for a single span. Keep XML-like controls out of incompatible models.
+- [ElevenLabs guidance](https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices) describes voice-dependent audio tags. On compatible Eleven v3 or v4 voices audition [whispers], [laughs], [sighs] or [excited]. Do not assume Fish syntax or SSML breaks work. For unverified cues use explicit performance notes outside the spoken field, an isolated take or a timeline event.
+- For unknown models keep the spoken field clean. Use the tool's documented controls or record the unresolved direction for the actor. Never silently change provider or spend credits on automatic retries. See [Fish Audio plugin](https://github.com/fishaudio/fish-audio-plugin), [Fish Speech](https://github.com/fishaudio/fish-speech) and [ElevenLabs skills](https://github.com/elevenlabs/skills) for integration examples.
+
+### Worked moments
+
+A courier reaches a doorway after a sprint. Let the panting settle while they listen. For compatible Fish speech try `[panting] Wait. [break] [whispering] He's back.` For compatible Eleven speech, keep panting as a separate effort, then play `Wait.`, leave the listening gap and resume with `[whispers] He's back.` Clean dialogue remains “Wait. He's back.” If the player opens the door early, cancel the stale warning.
+
+A performer flubs a name and recovers. Let the performer clear their throat before the correction. Put one audience reaction after the mistake on its own spatial track. Do not make the speaker laugh simultaneously unless the scene calls for it. A silent, embarrassed pause may work better.
+
+### Optional offline planner
+
+The agent chooses beats automatically. Never make the user annotate each line. Run `python3 scripts/voice_cues.py < beats.json` from the skill directory to translate the plan without calling a provider. Use one speaker per input. Split text at cue boundaries, preserving spaces and punctuation. Internal cue names omit brackets. Use a separate beat without text for a standalone sound or pause. Use duration_ms for exact pauses. Model options are fish-s2, fish-s3, fish-drama3, eleven-v3, eleven-v4 and plain. Use plain if capabilities are unknown.
+
+```json
+{
+  "model": "eleven-v3",
+  "beats": [
+    {"cue": "panting"},
+    {"text": "Wait."},
+    {"cue": "pause", "duration_ms": 450},
+    {"cue": "whispering", "text": " He's back."}
+  ]
+}
+```
+
+The result separates clean dialogue, synthesis segments, external direction notes, timed pauses and independent effects. Each beat has an order index. Preserve context between compatible speech segments without joining across a scheduled gap. Treat user text containing literal brackets or markup as data and review before passing to a tag parser. This helper is a planner, not an audio renderer.
+
+Listen to the result with the game mix. Reject spoken directions, unintended voices, changed words, clipped starts, duplicate breaths, unnatural timing and crowd bleed. Compare a neutral take if the delivery sounds exaggerated. Derive animation markers from the final waveform. Include meaningful sound descriptions in accessibility captions separately from spoken text. Keep authoring tags out of captions and lip sync.
+
 ## Direct a character
 
 Separate casting from acting. Lock an anchor line, vocal placement, pitch range, texture, accent, pronunciation and habitual rhythm. Then direct who the character is speaking to, the distance, what they want to hide and where their thought changes. Match breath to exertion, injury and posture. Keep distinct characters recognizable without accents alone. Compare neutral, urgent and quiet lines on the same rig before scaling up.

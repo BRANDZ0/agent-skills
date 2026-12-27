@@ -33,7 +33,7 @@ For every visible character in a build, animation, cutscene, expression edit or 
 
 ## Sound requests
 
-For voice casting, dialogue renders, game sounds, audio prompts or mix fixes, use [game audio](references/audio.md). Identify the player cue and define a sound specific to this world before generating. Preserve the requested creative range. For prompt-only work return the prompt without rendering or spending credits. For builds combine audio, dialogue and soundscape profiles as applicable. Check the actual tool capabilities, audition in context and separate measured results from listening judgments.
+For voice casting, dialogue renders, game sounds, audio prompts or mix fixes, use [game audio](references/audio.md). For every spoken or nonverbal character take, automatically infer [performance cues](references/audio.md#automatic-performance-cues) from the scene, speaker, physical action and timing. Keep spoken words and subtitles clean. Adapt directions to the selected model, separate crowd and effects tracks, and allow deliberate silence. Identify the player cue and define a sound specific to this world before generating. Preserve the requested creative range. For prompt-only work return the prompt without rendering or spending credits. For builds combine audio, dialogue and soundscape profiles as applicable. Check the actual tool capabilities, audition in context and separate measured results from listening judgments.
 
 ## Creative game requests
 

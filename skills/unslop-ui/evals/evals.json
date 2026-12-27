@@ -552,6 +552,48 @@
       "prompt": "Two NPCs use the same rig but only one should smile.",
       "expected_output": "Share compatible assets while isolating per-instance channel state. Test both characters simultaneously.",
       "files": []
+    },
+    {
+      "id": 93,
+      "prompt": "Generate the courier's voice after a sprint. He pauses to listen and says quietly that the guard is near.",
+      "expected_output": "Infer effort, a listening beat and quiet delivery. Keep speaker identity and clean subtitle text.",
+      "files": []
+    },
+    {
+      "id": 94,
+      "prompt": "Fish S3 voice prompt only. Stress east in “Use the east gate.”",
+      "expected_output": "Use scoped emphasis on east only in the synthesis prompt without adding speech or rendering.",
+      "files": []
+    },
+    {
+      "id": 95,
+      "prompt": "The audience laughs when the comedian slips up.",
+      "expected_output": "Place a separate audience reaction after the mistake without forcing the comedian to laugh.",
+      "files": []
+    },
+    {
+      "id": 96,
+      "prompt": "The actor says “I'm not angry” calmly. Exact subtitle only.",
+      "expected_output": "Preserve the line. No anger cue, markup or explanation.",
+      "files": []
+    },
+    {
+      "id": 97,
+      "prompt": "Pause exactly 700 ms between two lines in Eleven v3.",
+      "expected_output": "Schedule silence between speech clips. Avoid SSML break tags or relying on inferred timing.",
+      "files": []
+    },
+    {
+      "id": 98,
+      "prompt": "The NPC winces when lifting a box, then sighs as it lands.",
+      "expected_output": "Place strain and release on separate action beats. Prevent double-triggered breath effects.",
+      "files": []
+    },
+    {
+      "id": 99,
+      "prompt": "My speech engine reads directions aloud.",
+      "expected_output": "Keep unsupported cues out of spoken text. Use separate performance notes or sound events and verify playback.",
+      "files": []
     }
   ]
 }
