@@ -618,6 +618,24 @@
       "prompt": "Unrelated question. What is six times seven?",
       "expected_output": "Answer 42 directly without a skill banner, gameplay workflow or unrelated tools.",
       "files": []
+    },
+    {
+      "id": 104,
+      "prompt": "Make this R3F garage drive look real. The GLB paint is washed out and tires float.",
+      "expected_output": "Use threejs with racing. Inspect Canvas output, texture roles, environment and moving contact shadows. Replay the exit at two quality tiers and report unverified checks.",
+      "files": []
+    },
+    {
+      "id": 105,
+      "prompt": "My Three.js WebGPU game loses reflections on older browsers.",
+      "expected_output": "Check version and backend fallback, preserve environment reflections, test the same turn on WebGL 2 and avoid mixing WebGL composer passes into the node pipeline.",
+      "files": []
+    },
+    {
+      "id": 106,
+      "prompt": "Give my Unity level the realism I saw in a Three.js demo.",
+      "expected_output": "Keep Unity and translate lighting, surface and camera references to its existing pipeline without installing Three.js.",
+      "files": []
     }
   ]
 }

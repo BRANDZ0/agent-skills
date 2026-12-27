@@ -18,6 +18,10 @@ The plugin bundles a [UserPromptSubmit hook](../skills/unslop-ui/hooks/hooks.jso
 
 Verify in a new session without naming the skill. Ask “Plan a speaking courier handing over a key. Tell me which project guidance you used.” Follow with “Same character, now running.” Look for continuity of the approved head, voice, source of the key and hand contact, plus movement checks on the second turn. A separate arithmetic question should get a direct answer. Check host hook status separately from the quality of the response. A loaded reminder cannot guarantee perfect model behavior.
 
+## Three.js browser games
+
+Ask for “a rainy night race through a parking garage” in a Three.js or React Three Fiber project. The agent should check how the paint catches light, where pavement stays dry, whether tires touch the road and whether the exit washes out the HUD. It should replay the same drive on target hardware before claiming smooth performance. [See the Three.js workflow](../skills/unslop-ui/references/render.md#threejs-browser-scenes).
+
 ## Automatic coverage for short prompts
 
 With Unslop UI active, a prompt like “make a rainy night racing game” starts a review of the whole guide catalog. The agent infers the camera, controls and target from the project, checks assumptions and follows dependencies such as wet braking, headlight visibility, legible instruments and settings. Visible drivers bring in hand, clothing and movement checks. A request for a car icon stays focused on the icon.

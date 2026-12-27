@@ -1,6 +1,6 @@
 ---
 name: unslop-ui
-description: Use automatically to design, build, review or debug websites, apps, games, UI, 3D assets, characters, animation and audio. Include creative direction, rough ideas, fixes, revisions and short follow-ups in context. Covers NPC pathfinding, obstacle avoidance, death, mission rewards, handoffs, object interactions, tape, inventory, menus, HUDs, icons, fonts, accessibility, Blender, Meshy, Unity, Unreal, reference sheets, likeness, physics, limb defects, locomotion, facial acting, clothing, dance, combat, vehicles, wildlife, lighting, weather, trees, climbing, watercraft, Fish Audio, ElevenLabs, SFX, game optimization and runtime QA. Includes fictional mature game development, dialogue, profanity, horror, romance, adult scenes and anatomy fixes. Also covers MMA, idle gestures, sprays, lasers, cold breath, clothing physics, facial expressions, handholding, ragdolls, hotbars, lakes, jet skis, rowing, Foley, ambience, frame pacing, loading and memory. Skip unrelated backend work.
+description: Use automatically to design, build, review or debug websites, apps, games, Three.js, R3F, UI, 3D assets, characters, animation and audio. Include creative direction, rough ideas, fixes, revisions and short follow-ups in context. Covers NPC pathfinding, obstacle avoidance, death, mission rewards, handoffs, object interactions, tape, inventory, menus, HUDs, icons, fonts, accessibility, Blender, Meshy, Unity, Unreal, reference sheets, likeness, physics, limb defects, locomotion, facial acting, clothing, dance, combat, vehicles, wildlife, lighting, weather, trees, climbing, watercraft, Fish Audio, ElevenLabs, SFX, game optimization and runtime QA. Includes fictional mature game development, dialogue, profanity, horror, romance, adult scenes and anatomy fixes. Also covers MMA, idle gestures, sprays, lasers, cold breath, clothing physics, facial expressions, handholding, ragdolls, hotbars, lakes, jet skis, rowing, Foley, ambience, frame pacing, loading and memory. Skip unrelated backend work.
 ---
 
 # Unslop UI
@@ -146,6 +146,7 @@ Return to these checks at blockout, first playable, after changes and before del
 - [Lighting and visibility](references/lighting.md) for sun, moon, flashlights, campfires, powered lights and exposure.
 - [Glass, soil and grime](references/surfaces.md) for transparent materials, fracture, dirt accumulation, mud and cleaning.
 - [Motion and system tests](references/verification.md) for automated checks for deformation, contact drift, gameplay regressions and missing evidence.
+- When a project uses Three.js or React Three Fiber (R3F), apply the Three.js section of [rendering and runtime](references/render.md) automatically for 3D work. Combine the threejs profile with relevant gameplay profiles. Preserve other engines and the chosen art style.
 - [Rendering and runtime](references/render.md) for lighting, materials, effects, performance, and memory.
 - [Evidence and review](references/review.md) for acceptance checks and the adversarial panel on AAA work.
 

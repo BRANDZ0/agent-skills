@@ -46,6 +46,7 @@ OWNERS = {
 DANCE_GUIDES = "dance performance characters movement wardrobe gameplay verification"
 DANCE_GROUPS = "movement animation skeleton soft_tissue dance emotion clothing cloth_motion motion_review"
 PROFILES = {
+    "threejs": ("assets realism lighting render optimization verification", "lighting frame_budget runtime_resources"),
     "face_identity": ("face performance characters movement acting gameplay verification", "face_identity face animation skeleton motion_review"),
     "npc": ("npc movement characters acting gameplay verification", "npc_route movement animation skeleton motion_review"),
     "death": ("npc damage movement characters acting gameplay verification", "death impact animation skeleton motion_review"),
