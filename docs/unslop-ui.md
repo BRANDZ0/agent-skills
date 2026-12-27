@@ -24,6 +24,8 @@ The [planning workflow](../skills/unslop-ui/references/gameplay.md#automatic-sco
 
 ## Install
 
+For automatic updates, choose **one** install method below. Updates can change scripts and instructions. Enable them only for a trusted source. Existing installs on other computers keep their own settings.
+
 [Update options](updating.md) | [Follow this skill in an Atom reader](https://github.com/BRANDZ0/agent-skills/commits/main/skills/unslop-ui.atom)
 
 **Claude Code** supports [opt-in automatic updates](updating.md#claude-code). Run these commands inside Claude Code, adding the marketplace only once.
@@ -33,6 +35,8 @@ The [planning workflow](../skills/unslop-ui/references/gameplay.md#automatic-sco
 /plugin install unslop-ui@brandz0-skills
 ```
 
+In Claude Code open `/plugin` → **Marketplaces** → **brandz0-skills** and turn on **Auto-update** once. This applies to all installed plugins from this marketplace. Use `/reload-plugins` or start a new session to load a downloaded update.
+
 **Codex CLI** with plugin support can install the same marketplace package. Add the marketplace only once. Use one installation method per scope.
 
 ```sh
@@ -40,9 +44,9 @@ codex plugin marketplace add BRANDZ0/agent-skills
 codex plugin add unslop-ui@brandz0-skills
 ```
 
-Review the hook as described under [automatic use](#automatic-use). If your host only supports standalone skills, use the following method.
+Supported Codex clients refresh [Git marketplace installations](updating.md#codex-git-marketplace) at startup. No background updater script is required. Review the hook as described under [automatic use](#automatic-use). If your host only supports standalone skills, use the following method.
 
-**Other compatible agents** can use the [Skills CLI](updating.md#skills-cli) for tracked project installs.
+**Other compatible agents** can use the [optional automatic launcher](updating.md#standalone-unslop-ui-launcher) for global tracked installs. For manually managed project installs use the [Skills CLI](updating.md#skills-cli).
 
 ```sh
 npx skills add BRANDZ0/agent-skills --skill unslop-ui

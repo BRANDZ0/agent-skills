@@ -5,6 +5,8 @@ Choose one method per skill and scope. Updating a GitHub repository does not cha
 | How you installed | How you get changes |
 | --- | --- |
 | [Claude Code marketplace](#claude-code) | Turn on automatic updates or update one plugin manually |
+| [Codex Git marketplace](#codex-git-marketplace) | Supported clients refresh configured Git plugins on startup |
+| [Unslop UI standalone launcher](#standalone-unslop-ui-launcher) | Check a tracked personal install before each wrapped launch |
 | [Skills CLI](#skills-cli) | Check for changes, inspect the diff, then update a named skill |
 | [Copied folder or one-time prompt](#copied-folders) | Subscribe to changes and refresh the copy after review |
 
@@ -35,6 +37,34 @@ claude plugin update token-reducer@brandz0-skills
 ```
 
 See [Claude Code plugin updates](https://code.claude.com/docs/en/plugins/install). Each plugin points to one skill folder. The marketplace uses Git revisions for versioning. A repository commit may refresh a plugin even if its own files did not change.
+
+## Codex Git marketplace
+
+For automatic startup refresh, install from the Git marketplace once. Skip steps already completed. Do not install over a second copy from the Skills CLI.
+
+```sh
+codex plugin marketplace add BRANDZ0/agent-skills
+codex plugin add unslop-ui@brandz0-skills
+```
+
+Run `codex plugin marketplace list --json` and look for `brandz0-skills` with sourceType `git` and the BRANDZ0 repository URL. A local directory source follows that directory. A pinned revision stays pinned. Restart the client after updates. Check `/hooks` for any changed hook awaiting trust. Updating plugin files and accepting a hook are separate decisions.
+
+We verified a fresh Git revision reached the installed cache on startup in Codex CLI 0.172.0-alpha.2 using an isolated Git fixture. Timing and availability vary by host, network and policy. A running conversation may keep older instructions. If the installed copy stays stale, run `codex plugin marketplace upgrade brandz0-skills` once and reopen Codex. Avoid launching concurrent upgrade jobs.
+
+Maintainers can run [smoke_codex_refresh.py](../tools/smoke_codex_refresh.py) from the repository with Python, Git and a compatible Codex CLI. It creates a disposable local Git source and Codex home, installs the first revision, commits a second and checks the actual installed file after app-server startup. It does not grant hook trust or start a model turn. See [Codex plugin documentation](https://developers.openai.com/plugins/build/plugins).
+
+## Standalone Unslop UI launcher
+
+For another CLI agent using a **global install tracked by Vercel Skills**, use the optional [unslop_launch.py](../tools/unslop_launch.py) launcher. Choose this only if you trust future upstream changes. Keep custom edits outside the managed copy. This method does not update plugins, project-local installs or manually copied folders.
+
+1. Install a reviewed version of the [Skills CLI](https://github.com/vercel-labs/skills) on your PATH as `skills`. Confirm the personal install with `skills check unslop-ui -g --source BRANDZ0/agent-skills`. If installing for the first time, run `skills add BRANDZ0/agent-skills --skill unslop-ui -g` and select the target agent.
+2. Save the launcher outside the managed skill folder. Set your terminal shortcut to run the following, using the actual launcher path and replacing `my-agent` with the agent command. Use `py -3` instead of `python3` on Windows if needed.
+
+```sh
+python3 /path/to/unslop_launch.py -- my-agent
+```
+
+Every launch **through that shortcut** runs `skills update unslop-ui -g --source BRANDZ0/agent-skills -y` from the user's home before opening the agent in the original project. The updater does not receive the agent arguments. It does not use npx, disable audits, add other skills, edit shell profiles or register scheduled tasks. An update failure or 60-second timeout gives a warning and still starts the agent. Check the CLI output for skipped updates or local conflicts. Start the agent normally to stop automatic checks.
 
 ## Skills CLI
 
