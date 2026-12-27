@@ -176,6 +176,12 @@ Use [npc and death](../skills/unslop-ui/references/npc.md) for routing around ob
 
 Try “A courier walks through a busy station, retrieves a taped envelope from a satchel and hands it over.” Check the approach, a closing door, a full bag, the actual transfer, a cancelled exchange and reload. The [handoff checker](../skills/unslop-ui/scripts/check_handoff.py) reviews exported events for one physical reward.
 
+## Keep the same face in animation
+
+The [face_identity profile](../skills/unslop-ui/references/face.md) treats the approved main character as the source for each clip. Import motion onto the existing head. Check the neutral face, single expressions, combinations, transitions and actual engine result. The [Blender inspector](../skills/unslop-ui/scripts/inspect_face.py) compares a stored baseline with evaluated poses in head space. It needs the approved asset and calibrated vertex selections. It cannot certify visual likeness by itself.
+
+Try “Make the existing shopkeeper laugh while turning to the customer, then cut back to idle.” Check the same head at the cut, at the widest smile and when the face settles. Reconcile older scope templates with the new profile.
+
 ## Game optimization
 
 The game profile now includes frame pacing and resource checks. Use `optimize` for a focused performance pass. Try “Keep the city looking the same. Find what causes the hitch when I drive into the crowded market and compare the same route before and after.”

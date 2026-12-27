@@ -98,6 +98,8 @@ Inspect unrigged geometry first. For a compatible humanoid use rig_model as an o
 
 ## Pose and export
 
+Once the main generated character is approved, retain its head and follow [face continuity](face.md) through binding, expression edits, export and reuse. The original sheet remains a review reference. Never send each expression for independent head reconstruction.
+
 Fit pelvis, spine, clavicles, neck, head, arms, twist bones, wrists, finger chains, thighs, knees, ankles and toes to landmarks. Separate controller and deform skeletons. Preserve a valid existing bind where possible. Check IK pole directions, heel and toe pivots, elbow limits, thumb opposition, influence counts, weights and corrective shapes. Test [hand contact](characters.md), individual curls, pinch and release. Add eyeball aims, lids, blinks, brows, jaw, lip seals, cheek shapes and tongue controls where visible. Fix upper teeth to the skull and lower teeth to the jaw. Review [facial motion](performance.md) during running and speech.
 
 Use [movement and ragdoll tests](movement.md) for the full locomotion and recovery sequence. Bake only required animation channels. Export the target skeleton, mesh, materials, clips, morphs and socket definitions. Reimport in a clean scene, compare rest and moving views, then configure and test runtime physics in the destination engine. Deliver editable source, export, reference comparison, mapping, test evidence and outstanding gaps within scope.

@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 
 GROUPS = {
+    "face_identity": "identify_master_head verify_head_binding compare_neutral_face isolate_expression_layers check_face_drift verify_face_return inspect_runtime_face",
     "npc_route": "npc_plan npc_clearance npc_turn npc_yield npc_replan npc_unreachable npc_arrive npc_resume",
     "death": "death_commit death_stop_tasks death_release_props death_pose_transfer death_settle death_persist death_replay",
     "object_use": "object_origin object_affordance object_change object_cancel object_persist",

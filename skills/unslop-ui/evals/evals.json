@@ -510,6 +510,48 @@
       "prompt": "Finish the scene without me listing every animation.",
       "expected_output": "Fill in relevant entry, interaction, failure, interruption and exit behaviors. Run regression checks and report evidence honestly.",
       "files": []
+    },
+    {
+      "id": 86,
+      "prompt": "Animate my generated character laughing. The last attempt looked like a different person.",
+      "expected_output": "Use the approved main asset, bind motion only, isolate jaw plus smile and verify recovery on the original head.",
+      "files": []
+    },
+    {
+      "id": 87,
+      "prompt": "The mocap file includes a better-looking head. Apply its dialogue to our actor.",
+      "expected_output": "Retain the approved target geometry and identity. Import calibrated performance channels only.",
+      "files": []
+    },
+    {
+      "id": 88,
+      "prompt": "The face looks right in Blender but changes in the game when the camera pulls back.",
+      "expected_output": "Inspect runtime mesh bindings, morph mapping, imported skin weights, materials and LOD transitions before remodeling.",
+      "files": []
+    },
+    {
+      "id": 89,
+      "prompt": "Keep the same actor through a wardrobe swap and a cutscene skip.",
+      "expected_output": "Preserve the head revision and instance-specific expression state. Clear stale layers at skip without resetting identity.",
+      "files": []
+    },
+    {
+      "id": 90,
+      "prompt": "My actor turns 90 degrees while speaking and her nose moves in world space.",
+      "expected_output": "Compare in head-local coordinates. Separate rigid travel from facial deformation.",
+      "files": []
+    },
+    {
+      "id": 91,
+      "prompt": "I have only a reference picture. Verify my final facial animation is correct.",
+      "expected_output": "Identify missing master mesh and playback evidence. Do not claim the animation passed.",
+      "files": []
+    },
+    {
+      "id": 92,
+      "prompt": "Two NPCs use the same rig but only one should smile.",
+      "expected_output": "Share compatible assets while isolating per-instance channel state. Test both characters simultaneously.",
+      "files": []
     }
   ]
 }

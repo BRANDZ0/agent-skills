@@ -21,6 +21,8 @@ Use [body and grip checks](characters.md) plus [motion measurements](verificatio
 
 ## Preserve identity through speech
 
+Use [face continuity](face.md) before importing or generating any facial motion. Bind incoming animation to the approved character. Test one channel at a time, then inspect combined layers on the final mesh.
+
 Compare neutral, smile, wide laugh, blink and jaw opening from front, profile and three-quarter views with the same focal length and light. Keep skull, eye spacing and dental arch stable. In Blender pose the jaw at its hinge first, sculpt corrective shapes for jaw plus smile and lip seal, then check the engine import for doubled jaw motion. Separate rigid dental geometry from deforming cheek weights. At maximum opening inspect the inner cheeks from below. Check a closed-lip consonant, lower lip against upper teeth, and tongue behind incisors. Blend overlapping speech shapes around phoneme timing, preserve emotion and gaze, and return to the resting pose on interruption.
 
 Compare a plain material pass with final skin under soft daylight and oblique light. If the silhouette collapses, correct weights or topology first. Keep pore detail at physical scale and vary roughness across forehead, cheeks and lips. Verify eyelid closure, iris occlusion, gums and skin seams after each mesh detail switch. Track lip gap only during intended seals and dental drift in the parent bone's space.

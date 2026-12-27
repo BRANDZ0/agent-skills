@@ -29,6 +29,8 @@ For instance, a cashier hears a bell, looks up, pauses the sorting hand, turns t
 
 ## Own the layers
 
+For an actor with a visible face, check [face continuity](face.md) at the first pose, expression extremes, interruptions and return. Reuse the same approved head when the speaker, camera, clothing or clip changes.
+
 Use [locomotion](movement.md) for root and planted feet, [facial acting](performance.md) for speech and [contact](characters.md) for hands. Start with authored movement. Add masked posture and gestures, solve support and reach in dependency order, then secondary motion. Choose a single owner per channel. Use a consistent reference pose for additive clips. Clamp attention targets, blend on target loss and avoid head snaps. Vary idle timing per actor using stable seeds and cooldowns.
 
 Check transition interruption, layer masks, clip speed, avatar mapping, overwritten IK, compressed curves, offscreen culling, LOD changes and network smoothing. Inspect the final pose at the actual gameplay camera as well as close up. Test quiet idle for several loops, turn during speech, switch speaker mid-gesture and return after a cut. Compare silent playback with the final mix. Fix frozen channels and excess motion at the earliest broken layer.

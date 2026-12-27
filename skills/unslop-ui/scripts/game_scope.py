@@ -9,6 +9,7 @@ from check_actions import GROUPS, check, filled, unique_keys
 
 ROOT = Path(__file__).resolve().parents[1]
 OWNERS = {
+    "face": "face_identity",
     "npc": "npc_route death",
     "objects": "object_use handoff tape",
     "forest": "canopy tree_climb sticks",
@@ -45,6 +46,7 @@ OWNERS = {
 DANCE_GUIDES = "dance performance characters movement wardrobe gameplay verification"
 DANCE_GROUPS = "movement animation skeleton soft_tissue dance emotion clothing cloth_motion motion_review"
 PROFILES = {
+    "face_identity": ("face performance characters movement acting gameplay verification", "face_identity face animation skeleton motion_review"),
     "npc": ("npc movement characters acting gameplay verification", "npc_route movement animation skeleton motion_review"),
     "death": ("npc damage movement characters acting gameplay verification", "death impact animation skeleton motion_review"),
     "objects": ("objects gameplay verification acting", "object_use motion_plan"),
@@ -167,6 +169,9 @@ def template(profiles):
     if groups.intersection({"movement", "animation", "face", "emotion"}):
         use.add("acting")
         groups.add("body_acting")
+    if groups.intersection({"face", "body_acting", "cutscene", "animal_acting", "reference_match"}):
+        use.add("face")
+        groups.add("face_identity")
     if "movement" in groups:
         groups.add("walk_review")
     if groups.intersection({"skeleton", "movement", "hands", "cutscene", "driving", "tool", "weapon", "rider"}):

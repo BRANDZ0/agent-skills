@@ -27,6 +27,10 @@ For each playable build and follow-up proactively implement missing in-scope beh
 
 Apply [NPC movement and death](references/npc.md) for autonomous travel, avoidance, arrival and lifecycle changes. For real props, mission gifts and consumables use [object continuity](references/objects.md). Never materialize a physical reward in an empty hand without a source or an established fictional effect. Combine npc, handoff, objects, tape and death as applicable.
 
+## Keep the approved face
+
+For every visible character in a build, animation, cutscene, expression edit or follow-up, use the main generated character asset as the source of identity. Apply [face continuity](references/face.md) before posing or importing motion. Animate that character's existing head and rig. Never independently regenerate a different head for a clip or expression. Reuse the same approved revision across scenes and review the final moving result. If identity changes, fix the first failing stage before delivery. Missing asset access or playback evidence means verification is pending.
+
 ## Sound requests
 
 For voice casting, dialogue renders, game sounds, audio prompts or mix fixes, use [game audio](references/audio.md). Identify the player cue and define a sound specific to this world before generating. Preserve the requested creative range. For prompt-only work return the prompt without rendering or spending credits. For builds combine audio, dialogue and soundscape profiles as applicable. Check the actual tool capabilities, audition in context and separate measured results from listening judgments.
@@ -96,6 +100,7 @@ Return to these checks at blockout, first playable, after changes and before del
 
 ## Guide catalog
 
+- [Face continuity](references/face.md) for master head binding, expression retargeting and animated identity checks.
 - [NPC movement and death](references/npc.md) for route choice, crowds, getting stuck and terminal states.
 - [Object continuity](references/objects.md) for storage, retrieval, handoffs, tape and persistent changes.
 - [Trees and climbing](references/forest.md) for growth, branches, foliage and moving holds.
