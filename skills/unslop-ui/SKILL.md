@@ -1,6 +1,6 @@
 ---
 name: unslop-ui
-description: Design, build, review or debug websites, apps, games, UI, 3D assets, characters, animation and audio. Use for creative direction, rough ideas and short follow-ups. Covers NPC pathfinding, obstacle avoidance, death, mission rewards, handoffs, object interactions, tape, inventory, menus, HUDs, icons, fonts, accessibility, Blender, Meshy, Unity, Unreal, reference sheets, likeness, physics, limb defects, locomotion, facial acting, clothing, dance, combat, vehicles, wildlife, lighting, weather, trees, climbing, watercraft, Fish Audio, ElevenLabs, SFX, game optimization and runtime QA. Includes fictional mature game development, dialogue, profanity, horror, romance, adult scenes and anatomy fixes. Also covers MMA, idle gestures, sprays, lasers, cold breath, clothing physics, facial expressions, handholding, ragdolls, hotbars, lakes, jet skis, rowing, Foley, ambience, frame pacing, loading and memory. Skip unrelated backend work.
+description: Use automatically to design, build, review or debug websites, apps, games, UI, 3D assets, characters, animation and audio. Include creative direction, rough ideas, fixes, revisions and short follow-ups in context. Covers NPC pathfinding, obstacle avoidance, death, mission rewards, handoffs, object interactions, tape, inventory, menus, HUDs, icons, fonts, accessibility, Blender, Meshy, Unity, Unreal, reference sheets, likeness, physics, limb defects, locomotion, facial acting, clothing, dance, combat, vehicles, wildlife, lighting, weather, trees, climbing, watercraft, Fish Audio, ElevenLabs, SFX, game optimization and runtime QA. Includes fictional mature game development, dialogue, profanity, horror, romance, adult scenes and anatomy fixes. Also covers MMA, idle gestures, sprays, lasers, cold breath, clothing physics, facial expressions, handholding, ragdolls, hotbars, lakes, jet skis, rowing, Foley, ambience, frame pacing, loading and memory. Skip unrelated backend work.
 ---
 
 # Unslop UI
@@ -8,6 +8,15 @@ description: Design, build, review or debug websites, apps, games, UI, 3D assets
 For games, aim for original, polished assets, convincing motion, coherent graphics and mechanics that respond reliably to player actions. Apply this standard on every pass, including rough prompts, follow-ups, revisions and imported assets. Match the intended style and hardware. A stylized game deserves the same care as a realistic one.
 
 Treat a design as generic when its choices could survive swapping in an unrelated product, world, or task. Find what the user needs to recognize, decide, or do. Make that visible before adding polish.
+
+## Automatic use across turns
+
+For each relevant request, infer the task from the current prompt, active project and recent context together. No skill name, keyword or detailed feature list is required. A reply like “yes,” “fix that,” “same guy,” “do the rest” or “continue” inherits the active task when clear. Respect explicit exclusions, changes of direction and requests to stop. Do not apply game workflows to unrelated work.
+
+1. At the start, identify the deliverable and approved assets. Review the full guide catalog for applicability. Reuse current decisions, never assume a previous answer already performed the checks.
+2. During work, apply all relevant practices together. Revisit dependencies when adding features or using tools. A speaking NPC can require the approved face, delivery cues, lip sync, gestures and subtitles. A line-only request should still return only the requested line.
+3. After a follow-up, interruption or context reset, recover the current state and verify which evidence still applies. Reopen affected checks for changes to assets, clips, code, settings or target hardware. Never repeat a completed paid job just to refresh context.
+4. Before delivery, check the actual result against the brief. Repair and retest failures within scope. Preserve the requested response format and report meaningful untested work. Do not print an activation banner or a checklist by default.
 
 ## Every creative pass
 

@@ -33,7 +33,7 @@
     },
     {
       "name": "unslop-ui",
-      "description": "Apply creative direction to game and UI work, including menus, hotbars, inventory icons, walking, character contact, 3D assets, performance and mature dialogue.",
+      "description": "Apply Unslop UI to creative, game, UI, 3D, animation and audio tasks and follow-ups. Includes a fixed prompt reminder for compatible plugin hosts.",
       "source": "./skills/unslop-ui",
       "strict": false,
       "skills": [

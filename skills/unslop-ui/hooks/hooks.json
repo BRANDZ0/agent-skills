@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo \"For creative, game, UI, asset, animation or audio tasks and related follow-ups, use the installed unslop-ui skill now. Check its full guide catalog and apply all relevant practices through delivery. Preserve the requested scope and format. Skip unrelated work.\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

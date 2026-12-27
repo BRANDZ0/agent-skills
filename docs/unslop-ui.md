@@ -6,6 +6,16 @@ A good test for generic design is to swap the product name. Would the page still
 
 Unslop UI turns those questions into an implementation and review process for agents that support SKILL.md. It works with the project's existing stack. It includes no engine, asset pack, hosted service, or required plugin.
 
+## Automatic use
+
+The plugin bundles a [UserPromptSubmit hook](../skills/unslop-ui/hooks/hooks.json). When enabled, it prints the same short reminder on every prompt. The agent checks the task and conversation for relevance and applies the applicable parts of the full catalog, including on short follow-ups. The command does not read the prompt, edit project files, send data, invoke a model or authorize tools. It adds a small amount of context per turn.
+
+- **Claude Code plugin** — Update or install the plugin, start a fresh session and check `/hooks` for the Unslop UI UserPromptSubmit entry. Follow the host's trust prompts. See [Claude Code hooks](https://code.claude.com/docs/en/hooks).
+- **Codex plugin** — Install or refresh the plugin, then open `/hooks` and review the exact command. Codex skips untrusted hooks. Check `/skills` for unslop-ui. The Codex entry points back to the same main guide used by Claude Code. See [Codex hooks](https://developers.openai.com/codex/hooks).
+- **Standalone skill or copied folder** — The host can discover the skill from its description. Copying SKILL.md does not register a plugin hook. For consistent project-level use, include the instruction under [creative requests](#creative-requests-inventory-and-walking) in the project's existing agent instructions. Keep the complete folder including references and scripts.
+
+Verify in a new session without naming the skill. Ask “Plan a speaking courier handing over a key. Tell me which project guidance you used.” Follow with “Same character, now running.” Look for continuity of the approved head, voice, source of the key and hand contact, plus movement checks on the second turn. A separate arithmetic question should get a direct answer. Check host hook status separately from the quality of the response. A loaded reminder cannot guarantee perfect model behavior.
+
 ## Automatic coverage for short prompts
 
 With Unslop UI active, a prompt like “make a rainy night racing game” starts a review of the whole guide catalog. The agent infers the camera, controls and target from the project, checks assumptions and follows dependencies such as wet braking, headlight visibility, legible instruments and settings. Visible drivers bring in hand, clothing and movement checks. A request for a car icon stays focused on the icon.
@@ -22,6 +32,15 @@ The [planning workflow](../skills/unslop-ui/references/gameplay.md#automatic-sco
 /plugin marketplace add BRANDZ0/agent-skills
 /plugin install unslop-ui@brandz0-skills
 ```
+
+**Codex CLI** with plugin support can install the same marketplace package. Add the marketplace only once. Use one installation method per scope.
+
+```sh
+codex plugin marketplace add BRANDZ0/agent-skills
+codex plugin add unslop-ui@brandz0-skills
+```
+
+Review the hook as described under [automatic use](#automatic-use). If your host only supports standalone skills, use the following method.
 
 **Other compatible agents** can use the [Skills CLI](updating.md#skills-cli) for tracked project installs.
 
@@ -150,7 +169,7 @@ Examples informed by [Scenario identity collections](https://github.com/scenario
 
 When active, Unslop UI considers the full guide catalog on each creative pass and applies the parts relevant to the request. Reprompter also hands off relevant creative work when both skills are available. For a project that should explicitly request this behavior, put the following line in the agent's project instructions, such as AGENTS.md or CLAUDE.md.
 
-> Use the installed unslop-ui skill for every creative game, interface, asset or animation request and follow-up, from concept through verification. Respect the requested output format.
+> Use the installed unslop-ui skill for every relevant creative, game, interface, asset, audio or animation task and follow-up. Check its full guide catalog, apply every relevant practice from concept through verification, and respect the requested output format.
 
 Try “Design a courier backpack with a hotbar I can navigate with a controller” or “Two characters of different heights walk hand in hand up a ramp.” See [menus and icons](../skills/unslop-ui/references/inventory.md) and [walking review](../skills/unslop-ui/references/movement.md#walking-review). The inventory, icons, walk and paired_walk profiles can be combined with carry or game. Refresh saved scope plans for the new groups.
 

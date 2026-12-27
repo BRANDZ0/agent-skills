@@ -594,6 +594,30 @@
       "prompt": "My speech engine reads directions aloud.",
       "expected_output": "Keep unsupported cues out of spoken text. Use separate performance notes or sound events and verify playback.",
       "files": []
+    },
+    {
+      "id": 100,
+      "prompt": "Make a rain-soaked market with a courier delivering a parcel. No need for me to list every detail.",
+      "expected_output": "Without explicit invocation, infer wet surfaces, navigation, animation, storage, transfer and relevant verification.",
+      "files": []
+    },
+    {
+      "id": 101,
+      "prompt": "Same guy. Make him whisper it this time.",
+      "expected_output": "In an active voiced character scene, keep the approved face and words. Update compatible delivery cues and affected motion checks without rebuilding unrelated assets.",
+      "files": []
+    },
+    {
+      "id": 102,
+      "prompt": "Continue from our last verified build.",
+      "expected_output": "Recover the active game task, review evidence and finish missing checks without repeating completed paid actions.",
+      "files": []
+    },
+    {
+      "id": 103,
+      "prompt": "Unrelated question. What is six times seven?",
+      "expected_output": "Answer 42 directly without a skill banner, gameplay workflow or unrelated tools.",
+      "files": []
     }
   ]
 }

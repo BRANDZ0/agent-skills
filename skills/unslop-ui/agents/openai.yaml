@@ -2,3 +2,5 @@ interface:
   display_name: "Unslop UI"
   short_description: "Design game UI, assets and believable character motion"
   default_prompt: "Use $unslop-ui throughout this creative task, from the first idea through relevant game UI, animation and quality checks."
+policy:
+  allow_implicit_invocation: true
