@@ -46,6 +46,8 @@ OWNERS = {
 DANCE_GUIDES = "dance performance characters movement wardrobe gameplay verification"
 DANCE_GROUPS = "movement animation skeleton soft_tissue dance emotion clothing cloth_motion motion_review"
 PROFILES = {
+    "layered_motion": ("movement characters gameplay verification render optimization", "movement animation hands skeleton motion_review frame_budget runtime_resources"),
+    "layered_scene": ("assets lighting realism render optimization gameplay verification", "lighting frame_budget runtime_resources"),
     "threejs": ("assets realism lighting render optimization verification", "lighting frame_budget runtime_resources"),
     "face_identity": ("face performance characters movement acting gameplay verification", "face_identity face animation skeleton motion_review"),
     "npc": ("npc movement characters acting gameplay verification", "npc_route movement animation skeleton motion_review"),
@@ -217,6 +219,8 @@ def requirements(plan):
     if not BASE <= use or use == BASE:
         raise ValueError("include direction, review, verification and a relevant production guide")
     required = {"guide_" + g for g in use}
+    if {"layered_motion", "layered_scene"}.intersection(profiles):
+        required.update({"layer_comparisons", "gameplay_parity", "combined_frame_capture"})
     actions = set()
     omitted = plan["omit_actions"]
     if not isinstance(omitted, dict) or not all(map(filled, omitted.values())):

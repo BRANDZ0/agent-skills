@@ -6,9 +6,11 @@ Start with the project’s controls, event definitions, animation graph, skeleto
 
 The agent interprets the prompt and project. The helper inventories every linked guide and action group, suggests a starting set and checks the completed record. Do this internally. Never ask the user to populate forms.
 
-1. For a complete game start with game. Add any combination of face_identity, npc, death, objects, handoff, tape, forest, tree_climb, sticks, lake, swim, watercraft, jet_ski, rowboat, spray, spray_reaction, spray_surface, animal, fight_style, acting, typography, mma, threejs, lighting, laser, inventory, icons, walk, paired_walk, optimize, breath, audio, dialogue, soundscape, character, cloth, carry, sprint, brawl, mature, sheet, emotion, dance, duet, crew, pole, cinematic, fps, closeup, environment, racing, survival, combat, hunting, sim, adventure, strategy or puzzle. For narrower work start with asset, character, ui or custom. These are suggestions. Use custom for unfamiliar mechanics. Inspect the catalog even if a profile fits.
+1. For a complete game start with game. Add any combination of face_identity, npc, death, objects, handoff, tape, forest, tree_climb, sticks, lake, swim, watercraft, jet_ski, rowboat, spray, spray_reaction, spray_surface, animal, fight_style, acting, typography, mma, layered_motion, layered_scene, threejs, lighting, laser, inventory, icons, walk, paired_walk, optimize, breath, audio, dialogue, soundscape, character, cloth, carry, sprint, brawl, mature, sheet, emotion, dance, duet, crew, pole, cinematic, fps, closeup, environment, racing, survival, combat, hunting, sim, adventure, strategy or puzzle. For narrower work start with asset, character, ui or custom. These are suggestions. Use custom for unfamiliar mechanics. Inspect the catalog even if a profile fits.
    | Profile | Add for | Example project-specific test for `extra` |
    | --- | --- | --- |
+   | layered_motion | Character movement build or polish | bow_grip_through_fall |
+   | layered_scene | Rebuild visuals in stages | storm_water_crest_comparison |
    | threejs | Three.js or React Three Fiber scenes, including existing projects | garage_exit_reflections_resize_reload |
    | face_identity | Visible faces and expression edits | laugh_turn_interrupt_then_neutral |
    | npc | Autonomous travel and arrival | detour_around_parked_van |
@@ -75,6 +77,8 @@ The agent interprets the prompt and project. The helper inventories every linked
    For mature scene builds preserve the requested presentation. Omit checks for nonexistent variants with a reason. For a question or dialogue-only rewrite use the [voice guide](voice.md#direct-conversation-and-mature-dialogue) directly without generating a scope file.
 
    For any animated character include characters and limb_review even if the initial suggestion missed them. Update older templates. Omit only absent or genuinely irrelevant anatomy with a reason, such as legs on a standalone hand rig. A missing test environment leaves the affected check pending. Review both sides even when the source action was mirrored.
+
+   For a storm scene with a moving player use `init layered_motion layered_scene` plus relevant world profiles. Attach per-step captures to layer_comparisons, replay outcomes to gameplay_parity and the full-load timing trace to combined_frame_capture. Add each changed layer's own test to extra.
 
    Combine profiles for features that coexist. For a shooter with cars and a speaking driver use `init game fps racing closeup environment`. Add character for full-body locomotion and sheet for reference-based production. Adapt the examples to the actual interaction. Measure shared transitions such as stowing a held item before grabbing the wheel and restoring its state on exit.
 

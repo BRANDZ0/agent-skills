@@ -2,6 +2,20 @@
 
 For autonomous travel apply [NPC navigation](npc.md) before gait selection. Keep path intent, accepted motion and visual pose consistent.
 
+## Layered motion pass
+
+When building or improving movement, use [the comparison protocol](render.md#matched-comparisons) from the first playable baseline. Choose only relevant layers. For each, implement one reversible change, compare, correct defects and then proceed. For a new character use the first playable rig as the baseline. Never invent a previous build.
+
+1. **Rig and silhouette.** Preserve the approved mesh, face, proportions and loadout. Check rest pose, bone axes, mirrored limbs, retarget scale and weights at extreme bends. Compare the same pose before and after import. Fix inverted knees or wrist twists at their source.
+2. **Travel and timing.** Replay idle → first step → walk → sprint → brake → turn. Match stride length and phase to actual velocity. Show anticipation through weight transfer without delaying input. Compare root paths, acceleration, stop positions and event ticks. Keep existing simulation authority.
+3. **Feet and balance.** Mark heel strike, support and toe-off. Plot each planted foot in support space, including moving surfaces. Compare slide distance, penetration and pelvis pops on slopes, stairs and reversals. Let the planted leg carry weight. Release locks on loss of support.
+4. **Torso and attention.** Layer pelvis rotation, spine counter-rotation, shoulder lag, gaze and breathing. Turn eyes then head toward a target within limits. Check front, side and rear views for frozen upper bodies, repetitive sway or aim drift.
+5. **Hands and props.** Let free arms swing opposite the legs. Blend occupied hands to grip targets with continuous elbow direction. Compare wrist angles and hand-to-grip separation through pickup, climb, fall and recovery. For a bow, show the hand and bow moving together until an authored stow or release. Check the first-person look-down view and external replay.
+6. **Secondary motion.** Add restrained cloth, hair, straps and wet fabric response after the body solves. Drive lag from acceleration, wind and contact. Reset on teleport. Check a sudden stop for clipping, oscillation and gear crossing the camera.
+7. **Environment and interruptions.** Bind footsteps, splashes, droplets and sound to actual contacts. A dry sheltered step stays dry. Interrupt a climb mid-reach and compare release, fall and landing against the gameplay trace. Test both leads, low render rates and blended transitions. Preserve collision, hit windows, grip ownership and movement speed unless the requested fix explicitly changes them.
+
+For character-only work keep the existing lighting and weather fixed. For combined scenes replay the finished motion through every [scene layer](render.md#layered-scene-pass). Recheck the same contacts with the final camera, shadows and effects.
+
 ## Movement set
 
 Use [tree climbing](forest.md#climbing) for moving supports and [swimming](lake.md#swimming) for buoyant movement. On a fall from a branch, release the hold before resolving water entry. Never run the land and swim root controllers together.

@@ -89,6 +89,8 @@ For every clothed character, including a short dance prompt or an imported outfi
 
 For every animated character pass, including one-off edits, imports and follow-ups, apply [limb integrity](references/characters.md#limb-integrity) and [frame inspection](references/verification.md#inspect-animated-limbs). Recheck the affected limbs through the full changed action and transitions. Fix visible distortions before approval. Report untested poses or builds explicitly.
 
+For character movement builds and fixes, automatically use the [layered motion pass](references/movement.md#layered-motion-pass) and layered_motion profile. For scene rebuilds use the [visual pass](references/render.md#layered-scene-pass) and layered_scene. Combine when both apply. Show matched before/after evidence per changed layer, preserve gameplay and measure the frame target. Keep small edits focused.
+
 For moving characters follow [animation and locomotion](references/movement.md#animation-ownership) and [hand awareness](references/characters.md#hands-in-motion). Include carry for pickups, sprint for speed or track running and brawl for unarmed encounters. For fictional mature scenes review [scene scope and presentation](references/cutscenes.md#fictional-mature-scenes).
 
 For dance animation, emotes, freestyle, partner work or a crowd routine use [dance direction](references/dance.md) and the dance profile. Match the requested style, era and setting. Validate [physical support and flight](references/dance.md#physical-support-and-flight) alongside timing. Add duet for partner contact, crew for formations or both when relevant. Route an unfamiliar style through the guide's research workflow. Do not activate choreography for an ordinary walk cycle.

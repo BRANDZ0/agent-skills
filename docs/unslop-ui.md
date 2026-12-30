@@ -18,6 +18,10 @@ The plugin bundles a [UserPromptSubmit hook](../skills/unslop-ui/hooks/hooks.jso
 
 Verify in a new session without naming the skill. Ask “Plan a speaking courier handing over a key. Tell me which project guidance you used.” Follow with “Same character, now running.” Look for continuity of the approved head, voice, source of the key and hand contact, plus movement checks on the second turn. A separate arithmetic question should get a direct answer. Check host hook status separately from the quality of the response. A loaded reminder cannot guarantee perfect model behavior.
 
+## Character movement and scene comparisons
+
+Try “Improve how my character climbs and falls while carrying a bow. Keep gameplay unchanged and hold 60 FPS.” The agent should compare [movement layers](../skills/unslop-ui/references/movement.md#layered-motion-pass) with synchronized clips and check the grip from both camera views. For a [storm scene rebuild](../skills/unslop-ui/references/render.md#layered-scene-pass), compare models, materials, sky, water, warm light, rain, mist, bloom and grading individually. Missing captures and performance measurements must be identified.
+
 ## Three.js browser games
 
 Ask for “a rainy night race through a parking garage” in a Three.js or React Three Fiber project. The agent should check how the paint catches light, where pavement stays dry, whether tires touch the road and whether the exit washes out the HUD. It should replay the same drive on target hardware before claiming smooth performance. [See the Three.js workflow](../skills/unslop-ui/references/render.md#threejs-browser-scenes).

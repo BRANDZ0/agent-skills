@@ -1,6 +1,6 @@
 import unittest
 
-from game_scope import template
+from game_scope import requirements, template
 
 
 class CreativeProfiles(unittest.TestCase):
@@ -19,6 +19,23 @@ class CreativeProfiles(unittest.TestCase):
             groups = template([profile])["groups"]
             for name in names.split():
                 self.assertEqual(groups[name], "use", (profile, name))
+
+    def test_layered_evidence(self):
+        gates = {"layer_comparisons", "gameplay_parity", "combined_frame_capture"}
+        for profiles in (["layered_motion"], ["layered_scene"],
+                         ["layered_motion", "layered_scene", "threejs"], ["walk"]):
+            plan = template(profiles)
+            plan.update(brief="replay", assumptions="fixture", extra=["test_turn"])
+            for key in ("guides", "groups"):
+                for name, value in plan[key].items():
+                    if not value:
+                        plan[key][name] = "skip: excluded by fixture"
+            self.assertEqual(gates.intersection(requirements(plan)),
+                             set() if profiles == ["walk"] else gates)
+            if profiles != ["walk"]:
+                self.assertEqual(plan["groups"]["frame_budget"], "use")
+                self.assertEqual(plan["groups"]["movement"] == "use",
+                                 "layered_motion" in profiles)
 
     def test_static_and_audio(self):
         for profile in ("turnaround", "audio", "typography"):

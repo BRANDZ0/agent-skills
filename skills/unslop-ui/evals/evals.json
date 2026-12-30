@@ -636,6 +636,24 @@
       "prompt": "Give my Unity level the realism I saw in a Three.js demo.",
       "expected_output": "Keep Unity and translate lighting, surface and camera references to its existing pipeline without installing Three.js.",
       "files": []
+    },
+    {
+      "id": 107,
+      "prompt": "Fix the bow floating away when I fall from a tree.",
+      "expected_output": "Use layered_motion. Compare first-person and external clips of climbing, interrupted grip, fall and landing. Preserve timing and gameplay. Keep weather unchanged.",
+      "files": []
+    },
+    {
+      "id": 108,
+      "prompt": "Rebuild the storm harbor and running character one layer at a time. Show each before and after. Hold 60 FPS.",
+      "expected_output": "Combine both layered profiles. Show matching clips for movement and separate model, surface, sky, wave, warm spill, rain, mist, bloom and grade comparisons. Verify gameplay parity and final frame times.",
+      "files": []
+    },
+    {
+      "id": 109,
+      "prompt": "No runtime is available. Did the new gait hold 60 FPS?",
+      "expected_output": "Mark timing and captures unverified. Supply the replay and profiling steps without inventing results.",
+      "files": []
     }
   ]
 }
