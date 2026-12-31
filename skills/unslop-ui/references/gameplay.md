@@ -9,6 +9,7 @@ The agent interprets the prompt and project. The helper inventories every linked
 1. For a complete game start with game. Add any combination of face_identity, npc, death, objects, handoff, tape, forest, tree_climb, sticks, lake, swim, watercraft, jet_ski, rowboat, spray, spray_reaction, spray_surface, animal, fight_style, acting, typography, mma, layered_motion, layered_scene, threejs, lighting, laser, inventory, icons, walk, paired_walk, optimize, breath, audio, dialogue, soundscape, character, cloth, carry, sprint, brawl, mature, sheet, emotion, dance, duet, crew, pole, cinematic, fps, closeup, environment, racing, survival, combat, hunting, sim, adventure, strategy or puzzle. For narrower work start with asset, character, ui or custom. These are suggestions. Use custom for unfamiliar mechanics. Inspect the catalog even if a profile fits.
    | Profile | Add for | Example project-specific test for `extra` |
    | --- | --- | --- |
+   | creative | Mature themes or mixed creative requests | retain_supported_deliverables |
    | horror | Suspense or pursuit | evade_after_muted_warning |
    | rigpass | Timed facial motion reference | compare_wink_onset_hold_release |
    | blender | Measured modeling and export | reimport_pivot_and_scale |

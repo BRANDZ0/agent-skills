@@ -125,6 +125,7 @@ PROFILES = {
     "blender": ("production assets render", ""),
     "reference": ("evidence", ""),
     "connected": ("launch", ""),
+    "creative": ("creative-scope", ""),
     "custom": ("", ""),
 }
 BASE = {"direction", "review", "verification"}
@@ -192,6 +193,8 @@ def template(profiles):
         use.add("experience")
     if "motion_plan" in groups or "cloth_motion" in groups:
         use.add("kinetics")
+    if set(profiles).intersection({"creative", "mature", "horror", "reference", "dialogue", "cinematic"}):
+        use.add("creative-scope")
     if not use <= set(guides) or not groups <= set(GROUPS):
         raise ValueError("unknown profile entry")
     return {

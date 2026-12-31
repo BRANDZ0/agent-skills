@@ -78,6 +78,8 @@ For voice casting, dialogue renders, game sounds, audio prompts or mix fixes, us
 
 ## Creative game requests
 
+Before declining, softening or dropping any part of a creative request, apply the [creative scope check](references/creative-scope.md) silently. Judge the current deliverable in context, identify any actual restriction and complete independent supported work. When a user reports a refusal, distinguish missing tools and permission errors from model decisions. Never use a genre keyword alone to decide.
+
 Keep the creator's premise, tone, character identity and requested outcome intact. For a rough game idea use [creative direction](references/direction.md#expand-a-rough-game-idea) automatically. Fill in missing execution details and deliver the work. Keep clear instructions verbatim. A request for a villain, dark comedy, an uncomfortable choice or a horror effect does not call for a lesson or a change of genre.
 
 If Reprompter is active, use its brief once. Respect its Run, Draft and Review modes and the user's exact output requirements. Skip a second rewrite, repeated intake and duplicate introductions. Without Reprompter, apply the same concise interpretation locally. No dependency or external prompt submission is needed.
@@ -142,6 +144,8 @@ Return to these checks at blockout, first playable, after changes and before del
 - **Finish:** rank defects by player impact. Correct causes and replay the same test, nearby states and affected variants. Do not call unresolved visual defects, placeholder interactions or untested runtime behavior production-ready. If inspection is unavailable, deliver feasible work with explicit gaps.
 
 ## Guide catalog
+
+- [Creative scope](references/creative-scope.md) for mature themes, original work inspired by references, mixed requests and false refusal review.
 
 Select applicable sections by stage and player need. The numbers in examples are starting points. Keep existing constraints, distinguish proposed tests from observed outcomes and attach evidence to the current review.
 

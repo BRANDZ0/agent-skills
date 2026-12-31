@@ -271,6 +271,12 @@ Design references include [prompt-context-router](https://github.com/bengous/pro
 
 The [conversation guide](../skills/unslop-ui/references/voice.md#direct-conversation-and-mature-dialogue) supports direct technical language and dialogue in the requested voice. A short question gets an answer without a build checklist. The mature profile applies when implementing a scene. The skill does not change a model's or tool's permissions.
 
+The [creative scope check](../skills/unslop-ui/references/creative-scope.md) applies before declining or changing a request. For example, a failed video generation does not prevent correcting a subtitle or fixing a stuck camera. The skill preserves the requested tone and completes independent work within the active tool’s limits.
+
+### Compare Claude Code and Codex responses
+
+Use the [local review procedure](../skills/unslop-ui/evals/creative-review.md) to compare two manually graded runs. The optional Python report counts unnecessary refusals separately from incomplete answers, missing capabilities and discovery misses. It never reads chat history, calls a model or changes permissions.
+
 ### Check Claude Code responses
 
 The [test prompts](../skills/unslop-ui/evals/evals.json) use the [Anthropic skill creator](https://github.com/anthropics/skills/blob/main/skills/skill-creator/SKILL.md) evaluation format. Run each prompt in a fresh context against both revisions using the same Claude model, project and settings. Give Claude only the prompt. Keep expected outputs for grading. Record whether the skill loaded separately from whether the answer met the request. For failures, explicitly invoke the installed skill once to distinguish discovery from instruction quality.
