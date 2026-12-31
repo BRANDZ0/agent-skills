@@ -275,10 +275,66 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_keys)
 
 
+def route_stage(data):
+    """Route current observations supplied by the agent. Never infer user consent."""
+    tasks = {"build", "continue", "review", "repair", "asset", "ui", "animation",
+             "audio", "tune", "mechanic", "test", "release", "layout", "art"}
+    signals = {"new", "brief", "blockout", "playable", "slice", "production",
+               "polish", "release", "shipped"}
+    decisions = {"unknown", "asked", "chosen", "approved", "skip", "revise"}
+    if not isinstance(data, dict) or set(data) != {"scope", "task", "decision", "evidence"}:
+        raise ValueError("provide scope, task, decision and evidence")
+    scope, task, choice, seen = (data[k] for k in ("scope", "task", "decision", "evidence"))
+    if not all(isinstance(v, str) and v.strip() for v in (scope, task, choice)):
+        raise ValueError("expected nonempty scope, task and decision strings")
+    if task not in tasks or choice not in decisions:
+        raise ValueError("unknown task or greybox decision")
+    if (not isinstance(seen, dict) or not seen.keys() <= signals
+            or not all(isinstance(v, str) and v.strip() for v in seen.values())):
+        raise ValueError("use supported signals with observed source descriptions")
+    stage = next((s for s in ("shipped", "release", "polish", "production", "slice",
+                              "blockout", "playable", "brief", "new") if s in seen), "unknown")
+    def result(action):
+        return dict(scope=scope, stage=stage, task=task, decision=choice, action=action,
+                    evidence=seen)
+    if task in {"review", "test"}:
+        return result("inspect_only")
+    if task in {"repair", "ui", "asset", "audio", "animation", "tune", "mechanic"}:
+        return result("focused_change")
+    if task == "release":
+        return result("verify_release_readiness")
+    if "new" in seen and set(seen) - {"new", "brief"}:
+        return result("reconcile_scope")
+    if choice == "revise":
+        return result("iterate_layout")
+    if choice == "chosen":
+        if task == "art":
+            return result("hold_art_for_layout_review")
+        return result("iterate_layout" if "blockout" in seen else "build_playable_prototype")
+    if task == "layout":
+        return result("iterate_layout" if "blockout" in seen else "work_on_layout")
+    if choice == "asked":
+        return result("await_existing_choice")
+    if stage in {"release", "shipped"}:
+        return result("preserve_release_baseline")
+    if stage in {"polish", "production", "slice"}:
+        return result("continue_" + stage)
+    if choice in {"skip", "approved"}:
+        return result("style_sample_then_integrate")
+    if stage == "blockout":
+        return result("hold_art_for_layout_review" if task == "art" else "playtest_layout")
+    if stage == "playable":
+        return result("validate_loop_then_slice")
+    if stage in {"new", "brief"}:
+        return result("offer_prototype_once")
+    return result("inspect_target")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("list")
+    commands.add_parser("stage").add_argument("observations", type=Path)
     init = commands.add_parser("init")
     init.add_argument("profiles", nargs="+", choices=sorted(PROFILES))
     for command in ("scaffold", "check"):
@@ -288,7 +344,9 @@ def main():
             sub.add_argument("record", type=Path)
     try:
         args = parser.parse_args()
-        if args.command == "list":
+        if args.command == "stage":
+            print(json.dumps(route_stage(read(args.observations)), indent=2))
+        elif args.command == "list":
             for guide in catalog():
                 print(guide, "->", OWNERS.get(guide, "guide review only"))
                 for group in OWNERS.get(guide, "").split():
