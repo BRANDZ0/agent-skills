@@ -22,6 +22,12 @@ Both clients follow the same [guide catalog](../skills/unslop-ui/SKILL.md#guide-
 
 The optional local scripts key an existing compatible face mesh, estimate a constant delay and stack existing clips. They do not generate people, install software or contact video services. No hook launches them.
 
+## Project memory
+
+Tell Claude Code or Codex “Remember my corrections across sessions for this project.” After setup, Unslop UI can reuse relevant lessons when it next loads, record verified fixes and suggest improvements to repeated workflows. Try “Review the lessons for this project” or “Forget the bow-grip lesson.”
+
+The [learning workflow](../skills/unslop-ui/references/learning.md) adapts [Brainmaxxing](https://github.com/poteto/brainmaxxing) to the shared skill. The local helper uses Python 3.9+ and a persistent private home. Both clients need the same project path, home and profile to share it. See [privacy and controls](unslop-ui-trust.md#private-project-memory).
+
 ## Automatic use
 
 The plugin bundles a [UserPromptSubmit hook](../skills/unslop-ui/hooks/hooks.json). When enabled, it prints the same short reminder on every prompt. The agent checks the task and conversation for relevance and applies the applicable parts of the full catalog, including on short follow-ups. The command does not read the prompt, edit project files, send data, invoke a model or authorize tools. It adds a small amount of context per turn.

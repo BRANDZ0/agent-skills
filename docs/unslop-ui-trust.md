@@ -29,6 +29,12 @@ echo "For creative, game, UI, asset, animation or audio tasks and related follow
 if [ -n "$CLAUDE_PLUGIN_DATA" ] && mkdir -p "$CLAUDE_PLUGIN_DATA" 2>/dev/null && mkdir "$CLAUDE_PLUGIN_DATA/unslop-update-tip-v1" 2>/dev/null; then printf '%s\n' '{"systemMessage":"Unslop UI update tip: Auto-update is optional. Review commands in /hooks. Open /plugin > Marketplaces > brandz0-skills > Auto-update. This updates all plugins you installed from that marketplace. It won’t install others."}'; fi
 ```
 
+## Private project memory
+
+On relevant tasks the agent can [check the local lesson index](../skills/unslop-ui/scripts/project_memory.py) without creating storage. Once enabled for a project, the agent can save concise corrections, preferences, decisions and regression checks as plain Markdown under ~/.unslop-ui/lessons/ outside the project. The directory name hashes the project path and profile. Files are not encrypted. The helper makes no network requests and reads no chat history. Notes read by the agent can enter the active model context and host logs. Keep sensitive information out of notes. Use a private account.
+
+Set UNSLOP_UI_MEMORY=off to stop the helper without deleting notes. Ask the agent to forget a topic or clear that project's notes. [Workflow and limits](../skills/unslop-ui/references/learning.md). Neither prompt hook reads or writes these notes.
+
 ## What else can happen?
 
 - **Agent work.** Instructions can influence which tools the agent uses. With your existing permissions it may inspect files, edit a project or run [Python and Blender helpers](../skills/unslop-ui/scripts). For example, [tree_blockout.py](../skills/unslop-ui/scripts/tree_blockout.py) can save a Blender file. Neither hook runs these helpers directly.

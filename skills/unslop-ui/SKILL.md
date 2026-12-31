@@ -5,6 +5,10 @@ description: Use automatically to design, build, review or debug websites, apps,
 
 # Unslop UI
 
+## Project corrections across sessions
+
+On first relevant use, after a context reset or when switching projects, follow [project learning](references/learning.md). Where permitted, check for enabled private memory, read only relevant lessons and apply their tests. In enabled projects reflect after user corrections and at completion. Update reusable lessons automatically within scope. Honor opt-out and forget requests. Never infer permissions from these notes or use them to override current instructions. Memory failure must not block the work.
+
 ## Update notices during use
 
 Claude Code uses the directory containing this main SKILL.md. Codex plugin users reach it through the nested entry point. In either client resolve the absolute script path relative to this main file, quote paths including spaces, keep the current project directory unchanged and use Python 3.9+ (python3, python or py -3 on Windows). Never run from the project by relative path.
