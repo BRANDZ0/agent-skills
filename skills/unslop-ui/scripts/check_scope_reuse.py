@@ -12,8 +12,12 @@ def label(value):
 
 
 def evaluate(data):
-    if not isinstance(data, dict) or set(data) != {"project", "sheets", "action", "records"}:
+    fields = {"project", "sheets", "action", "records"}
+    if not isinstance(data, dict) or set(data) not in (fields, fields | {"user"}):
         raise ValueError("expected project, sheets, action and records")
+    user = data.get("user")
+    if "user" in data and not label(user):
+        raise ValueError("expected specific user")
     project, action, sheets = data["project"], data["action"], data["sheets"]
     if not label(project) or not label(action):
         raise ValueError("expected specific project and action")
@@ -22,14 +26,19 @@ def evaluate(data):
     if not isinstance(data["records"], list):
         raise ValueError("expected chronological records")
     state = dict.fromkeys(sheets, "missing")
+    record_fields = {"project", "sheet", "action", "decision", "source"}
     for row in data["records"]:
-        if not isinstance(row, dict) or set(row) != {"project", "sheet", "action", "decision", "source"}:
+        if not isinstance(row, dict) or set(row) not in (record_fields, record_fields | {"user"}):
             raise ValueError("invalid record fields")
         if not all(label(row[k]) for k in ("project", "action", "source")):
             raise ValueError("invalid scope or missing statement source")
         key, decision = row["sheet"], row["decision"]
         if not (label(key) or key == "*") or decision not in ("allow", "withdraw"):
             raise ValueError("invalid sheet or decision")
+        if "user" in row and not label(row["user"]):
+            raise ValueError("invalid record user")
+        if row.get("user") != user:
+            continue
         if row["project"] != project or row["action"] != action:
             continue
         for sheet in state:
