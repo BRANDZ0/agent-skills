@@ -168,10 +168,42 @@ Run `python3 path/to/check_actions.py path/to/actions.json`. Exit 0 means the de
 
 For a generated record keep its groups and extra as scaffolded. Change scope in the plan first. For a standalone record choose relevant groups from --list. Use extra for narrower or additional cases. For a non-contact action record the observable state or service affected under contact. Include actual implementation or configuration files under assets. Pair records with [motion and system tests](verification.md).
 
+## Stage and task
+
+Run this internally on entry, after major feedback, before bulk asset generation and on resume. The agent gathers evidence. The optional planner makes routing reproducible. No form for the user.
+
+1. Resolve the active project, target scene or feature, branch, deliverable and latest instruction. Read relevant project notes, Game Bible, open tasks, diff and recent playtest results. Check what is actually connected to the launch scene and playable. Inspect engine scenes, scripts, UI routes, placeholders and authored assets. When available, use engine tools or browser playback to check collisions, controls, objective and retry. Record unavailable checks. An engine manifest, screenshot, file count, imported art pack or empty workspace alone cannot establish progress.
+2. Separate the **project** from the **requested target**. Classify each independently. A shipped game can have a brand-new dungeon, a polished cutscene and a prototype inventory. Route each requested part independently. A new mission in an old map may need a mechanics test without any layout work. Resolve shorthand like “greyroom” from context. A literal grey room or a weapon test range may be the requested final deliverable.
+3. Identify the purpose before choosing a phase. Review only when asked to review. Repair the reported behavior and its dependencies. Keep UI, asset, animation, audio and tuning tasks focused. Test a new mechanic with the smallest representative interaction. For layout edits, preserve existing art and test an isolated copy when destructive. A release request means check readiness, never publish automatically. For “continue”, recover the last unfinished action and its original task type before defaulting to broad work.
+4. Read prototype decisions only for this target and layout revision. Latest explicit instruction wins. A request for a prototype counts as chosen. Approval needs an actual user decision. A passing test, attractive screenshot, “continue” or time passing never implies layout approval. Reopen only the changed portion after a material redesign. If notes and live project disagree, inspect first. If a missing choice changes costly work, ask one short question. Continue independent tasks.
+5. Keep a compact entry in existing project notes for ongoing work. Record target, revision, stage evidence, task, decision and its source, last verified outcome, blockers and next action. Refresh after tests and feedback. Never save game details in the shared skill. For substantive work briefly state the inferred stage, relevant evidence and next action. Avoid process narration on trivial changes.
+
+### Stage planner
+
+From the skill directory run `python scripts/game_scope.py stage observations.json` when available, then use the usual scope profiles for the routed work. The input is an agent-made snapshot, not a repository scanner. Example for a single area inside an existing game:
+
+```json
+{"scope":"west wing layout v2","task":"continue","decision":"chosen","evidence":{"blockout":"Active west wing scene has proxy walls and doors","playable":"Walked from entrance to exit in the current build"}}
+```
+
+Use one task from `build continue layout art review repair asset ui animation audio tune mechanic test release`. Decisions are `unknown`, `asked` (pending question), `chosen` (user wants a prototype), `approved` (layout accepted), `skip` or `revise`. Pass current observations only. Keep older observations in history. Use an empty evidence object when genuinely unknown. Inspect the target before assuming a new project. Unknown signals or conflicting scopes require clarification of the evidence. Planner output never grants permission to expand the task.
+
+| Evidence key | What justifies it | Next step for broad work |
+| --- | --- | --- |
+| new / brief | Explicit new game or area / agreed design only | Confirm vision, core loop and target feel from context. If undecided offer a prototype once before substantial investment. |
+| blockout | Layout uses proxies by design | Test size, clearance, paths, sightlines, objectives and recovery. Fix layout, capture views and obtain review before bulk art. |
+| playable | Core mechanic functions without representative production content | Validate the main risk, controls, feedback, failure and retry. Prototype mechanics directly for non-spatial games. |
+| slice | One representative section works end to end with target presentation | Check feel and performance, then reuse validated patterns for requested content. |
+| production | Multiple integrated systems or areas in active expansion | Extend consistent content and test interactions with existing systems. |
+| polish | Scope is complete and work targets quality | Preserve mechanics. Compare animation, readability, audio, accessibility and frame times against baseline. |
+| release / shipped | Candidate build or confirmed live version | Reproduce against that baseline, minimize changes, check saves and regression risk. |
+
+A chosen prototype stays playable and inexpensive until accepted. If a choice is pending, never repeat the question or start dependent bulk art. When skipped, respect the requested route. For approved layouts preserve the tested dimensions and start with one representative art pass before scaling. If the user asks to revisit prototypes in a mature area, isolate the experiment. Never downgrade unrelated assets. A static mockup, menu, abstract puzzle or standalone character does not require a 3D room.
+
 ## Production stages
 
 1. Keep a living Game Bible in the project. Capture vision, core loop, target feel, references and rights, style frames, layout diagrams or cross-sections when helpful, scale units, pivots, camera, traversal, material and lighting targets, pacing, budgets and approval decisions. Version the current references and update downstream tasks when they change.
-2. Ask about greyboxing before heavy new production unless already answered. If accepted, build a playable path with simple geometry, controls, collision, objectives, feedback and retry. Let the user play, revise scale, routes and fun, then wait for confirmation. Save matched screenshots at important locations. If skipped, explain the risk of later layout rework and proceed with the requested workflow.
+2. For new substantial game or level work, apply the stage decision above. If accepted, build a playable path with simple geometry, controls, collision, objectives, feedback and retry. Let the user play, revise scale, routes and fun, then wait for confirmation. Save matched screenshots at important locations. If skipped, explain the risk of later layout rework and proceed with the requested workflow.
 3. Use references and any approved captures for style renders. Prepare clean transparent asset views at matching scale, front, sides and back as needed. Build one representative asset through import before batch generation. Use suitable generators for organic high-resolution masters and Blender for hard surfaces, moving parts, topology, UVs, textures and rig cleanup. Separate articulated parts as needed, keeping continuous skin where joints deform. Validate silhouettes, relative size, clearances and interaction sockets.
 4. Author key poses. When useful use short multi-view reference clips, extract synchronized frames and solve motion with pose tracking, camera calibration and skeletal retargeting. Independent generated views may disagree. Reject incompatible takes. Clean foot contacts, hand keys, facial identity and timing in the destination rig. Compare against hand-keyed results.
 5. Use the project's installed engine and compatible tools. For a new Unreal project prefer the requested 5.9+ environment and MCP integration when actually available. Verify compatibility before depending on it. Assemble lighting, fog, materials and particles around gameplay readability. Use the strongest appropriate available model. When authorized and supported, parallelize independent high-load tasks with separate file ownership, shared scale and one integration owner. Scale up to 12–30 workers only when justified and available. Use approved cloud compute within cost and data limits.
