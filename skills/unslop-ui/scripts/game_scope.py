@@ -172,7 +172,7 @@ def template(profiles):
     if groups.intersection({"movement", "animation", "face", "emotion"}):
         use.add("acting")
         groups.add("body_acting")
-    if groups.intersection({"face", "body_acting", "cutscene", "animal_acting", "reference_match"}):
+    if groups.intersection({"face", "body_acting", "cutscene", "animal_acting", "reference_match", "dialogue", "emotion", "movement", "animation"}):
         use.add("face")
         groups.add("face_identity")
     if "movement" in groups:
@@ -221,6 +221,16 @@ def requirements(plan):
     required = {"guide_" + g for g in use}
     if {"layered_motion", "layered_scene"}.intersection(profiles):
         required.update({"layer_comparisons", "gameplay_parity", "combined_frame_capture"})
+    required.update({"requirement_coverage", "related_regression_replay"})
+    if "game" in profiles:
+        required.update({"game_bible", "prototype_decision"})
+    selected = {k for k, v in plan["groups"].items() if v == "use"}
+    if "face_identity" in selected or "face" in selected:
+        required.update({"approved_reference_comparison", "continuous_face_review"})
+    if selected.intersection({"hands", "handoff", "carry"}) or "fps" in profiles:
+        required.update({"shoulder_wrist_reach", "keyed_finger_contact_release"})
+    if "soft_tissue" in selected:
+        required.update({"gravity_support_review", "deformation_stability_budget"})
     actions = set()
     omitted = plan["omit_actions"]
     if not isinstance(omitted, dict) or not all(map(filled, omitted.values())):
