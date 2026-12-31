@@ -2,9 +2,11 @@
 
 ## Unslop UI notices on use
 
+Claude Code and Codex share one checker. It remembers previously matched revisions separately per installation and reports a confirmed host refresh once with change highlights. A first run, missing history or cleared cache may have no prior revision for comparison. Run the checker by absolute path using Python 3.9+ and `-I` (Windows supports `py -3 -I`).
+
 Once this revision is installed, the agent is instructed to check for updates during relevant work where Python 3.9+, network access and local cache writes are available. This is separate from automatic installation. Leave host auto-update off if you want to review each change. Existing copies without the helper need a one-time refresh. A copied prompt alone cannot check. No background service runs between sessions.
 
-From the installed Unslop UI directory, `python -I scripts/check_updates.py --now` requests a fresh check. Set `UNSLOP_UI_UPDATE_CHECK=off` to disable it. See [privacy and cache details](unslop-ui-trust.md#on-use-notices). The check never installs anything. For a Claude marketplace installation, after accepting a notice use `claude plugin marketplace update brandz0-skills` then `claude plugin update unslop-ui@brandz0-skills` and reload. Use the matching install scope. For other methods see below.
+From the installed Unslop UI directory, `python -I scripts/check_updates.py --now` requests a fresh check. Set `UNSLOP_UI_UPDATE_CHECK=off` to disable it. See [privacy and cache details](unslop-ui-trust.md#on-use-notices). The check never installs anything. For a Claude marketplace installation, after accepting a notice use `claude plugin update unslop-ui@brandz0-skills` and reload. Use the matching install scope. For other methods see below.
 
 Maintainers should use descriptive commit subjects when pushing skill changes to main. No version bump is needed. The checker compares packaged guide, configuration and script text against GitHub snapshots for the skill directory. It checks the latest snapshot and up to four previous ones, or a previously matched revision in the last 30 skill commits. It ignores unrelated repository changes. Unmatched copies are reported as different, including some customized, older, pinned or repackaged installs. Recent commit titles are highlights, not a complete changelog. No signature or file integrity guarantee is implied.
 
@@ -42,7 +44,6 @@ For automatic updates, open `/plugin`, select **Marketplaces**, choose **brandz0
 Claude Code checks enabled marketplaces in the background after session startup. Use `/reload-plugins` after an update or start a fresh session. To refresh a plugin manually, use your terminal:
 
 ```sh
-claude plugin marketplace update brandz0-skills
 claude plugin update token-reducer@brandz0-skills
 ```
 
@@ -59,7 +60,7 @@ codex plugin add unslop-ui@brandz0-skills
 
 Run `codex plugin marketplace list --json` and look for `brandz0-skills` with sourceType `git` and the BRANDZ0 repository URL. A local directory source follows that directory. A pinned revision stays pinned. Restart the client after updates. Check `/hooks` for any changed hook awaiting trust. Updating plugin files and accepting a hook are separate decisions.
 
-We verified a fresh Git revision reached the installed cache on startup in Codex CLI 0.172.0-alpha.2 using an isolated Git fixture. Timing and availability vary by host, network and policy. A running conversation may keep older instructions. If the installed copy stays stale, run `codex plugin marketplace upgrade brandz0-skills` once and reopen Codex. Avoid launching concurrent upgrade jobs.
+We verified a fresh Git revision reached the installed cache on startup in Codex CLI 0.172.0-alpha.2 using an isolated Git fixture. Timing and availability vary by host, network and policy. A running conversation may keep older instructions. If the copy stays stale and you approve a marketplace-wide refresh, run `codex plugin marketplace upgrade brandz0-skills` once and reopen Codex. Avoid launching concurrent upgrade jobs.
 
 Maintainers can run [smoke_codex_refresh.py](../tools/smoke_codex_refresh.py) from the repository with Python, Git and a compatible Codex CLI. It creates a disposable local Git source and Codex home, installs the first revision, commits a second and checks the actual installed file after app-server startup. It does not grant hook trust or start a model turn. See [Codex plugin documentation](https://developers.openai.com/plugins/build/plugins).
 
