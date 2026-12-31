@@ -71,7 +71,14 @@ def remote_tree(sha, get, historical=False):
     return result
 
 
-def inspect(local, get, previous=None):
+def cache_key(root):
+    # Claude may rotate version directories. Separate host profiles and loose copies.
+    if root.parent.parts[-4:] == ("plugins", "cache", "brandz0-skills", "unslop-ui"):
+        root = root.parent
+    return hashlib.sha256(str(root).encode()).hexdigest()[:20]
+
+
+def inspect(local, get, previous=None, prior_install=None):
     commits = get("commits?sha=main&path=skills%2Funslop-ui&per_page=30")
     if not isinstance(commits, list) or not commits:
         raise ValueError("missing history")
@@ -83,8 +90,11 @@ def inspect(local, get, previous=None):
     if previous == head:
         return {"status": "current", "latest": head}
     current = remote_tree(head, get)
-    if current == local:
-        return {"status": "current", "latest": head}
+    refreshed = current == local
+    if refreshed:
+        if prior_install not in ids or prior_install == head:
+            return {"status": "current", "latest": head}
+        previous = prior_install
     index = ids.index(previous) if previous in ids else None
     if index is None:
         for i in range(1, min(5, len(ids))):
@@ -104,6 +114,9 @@ def inspect(local, get, previous=None):
         if len(titles) == 4:
             break
     result["untrusted_commit_summaries"] = titles
+    if refreshed:
+        result = dict(status="refreshed", latest=head, previous=previous,
+                      review=result["review"], untrusted_commit_summaries=titles)
     return result
 
 
@@ -126,12 +139,21 @@ def run(root, path, get, now, force=False):
     local = snapshot(root)
     fingerprint = hashlib.sha256(json.dumps(local, sort_keys=True).encode()).hexdigest()
     if state.get("fingerprint") != fingerprint:
-        state = {"fingerprint": fingerprint}
+        prior = state.get("matched") or state.get("prior")
+        state = {"fingerprint": fingerprint, "prior": prior}
+    else:
+        prior = state.get("prior")
     state["checked"] = now
     save(path, state)
-    result = inspect(local, get, state.get("matched"))
-    if result["status"] == "current":
+    result = inspect(local, get, state.get("matched"), prior)
+    if result["status"] in {"current", "refreshed"}:
+        state.pop("prior", None)
         state["matched"] = result["latest"]
+    elif result["status"] == "available":
+        state["matched"] = result["installed"]
+        if state.get("notified") == result["latest"] and not force:
+            return {"status": "already_notified"}
+        state["notified"] = result["latest"]
     elif state.get("notified") == result["latest"] and not force:
         return {"status": "already_notified"}
     else:
@@ -148,7 +170,7 @@ if __name__ == "__main__":
         if os.environ.get("UNSLOP_UI_UPDATE_CHECK", "").lower() in {"off", "0", "false"}:
             result = {"status": "disabled"}
         else:
-            key = hashlib.sha256(str(ROOT).encode()).hexdigest()[:20]
+            key = cache_key(ROOT)
             cache = Path.home() / ".cache" / "unslop-ui" / (key + ".json")
             result = run(ROOT, cache, fetch, time.time(), args.now)
     except (HTTPException, OSError, ValueError, TypeError, KeyError, RuntimeError, AttributeError, IndexError):
