@@ -4,6 +4,8 @@
 
 ## What runs automatically?
 
+**Separate from the hooks**, the agent can run an on-use update check during relevant tasks. See [what leaves the machine](#on-use-notices) and how to disable it.
+
 | When enabled | What the command does | What it saves |
 | --- | --- | --- |
 | Claude Code and Codex plugin, every prompt including unrelated ones | Prints the same reminder for the agent to decide relevance. Adds a little context each turn. | Nothing |
@@ -39,3 +41,9 @@ if [ -n "$CLAUDE_PLUGIN_DATA" ] && mkdir -p "$CLAUDE_PLUGIN_DATA" 2>/dev/null &&
 After reviewing [the test](../tools/test_unslop_trust.py), run `python -I tools/test_unslop_trust.py` from a repository checkout. It compares the documented commands with the two hook definitions without executing them. This checks consistency only. It cannot certify future versions, third-party tools or agent behavior.
 
 [Claude Code hooks](https://code.claude.com/docs/en/hooks) · [Codex hooks](https://developers.openai.com/codex/hooks) · [Installation guide](unslop-ui.md#install)
+
+## On-use notices
+
+[Inspect the Python checker](../skills/unslop-ui/scripts/check_updates.py). During relevant work the agent can run it once per session. It contacts the public GitHub API at most once per day per install for an automatic check, with up to six requests for commit and tree metadata. An explicit recheck bypasses the daily limit. GitHub sees ordinary request metadata including IP address, the fixed repository, skill path, public revisions and a fixed user agent. The helper never sends local fingerprints, prompts, project content or credentials. It reads selected installed skill files, compares normalized text locally and never executes fetched content.
+
+The helper stores a timestamp, local payload fingerprint and matched or notified commit IDs under `~/.cache/unslop-ui/`, keyed by a hash of the installation path. Delete the cache to reset reminders. Set `UNSLOP_UI_UPDATE_CHECK=off` in the agent environment to disable these checks. This does not change the host's independent plugin update settings. No installed file is modified by the checker.
