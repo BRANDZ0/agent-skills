@@ -143,6 +143,17 @@ Return to these checks at blockout, first playable, after changes and before del
 
 ## Guide catalog
 
+Select applicable sections by stage and player need. The numbers in examples are starting points. Keep existing constraints, distinguish proposed tests from observed outcomes and attach evidence to the current review.
+
+- [Reference analysis and team review](references/evidence.md) for “like this”, screenshots, recordings, unusual behavior, competing explanations or split responsibilities.
+- [50 development checks](references/fieldchecks.md) for scope, iteration, communication, technical tests and release. For playable projects always suggest a development-only live tuning menu if absent. Keep suggestions outside strict output formats and avoid repeating them in the same session.
+- [Game feel and art direction](references/experience.md) for interactions, rewards, loops, interfaces and material or lighting passes.
+- [Horror encounters](references/fear.md) for suspense, stealth, player warnings, pursuit and decompression. Use only where the intended mood calls for tension.
+- [Motion research and rig corrections](references/kinetics.md) before animating. Study the specific action, record sources, then show actual character pose stills for alignment before full motion work.
+- [Blender production and tool selection](references/production.md) for measured parts, character imports, procedural sets, shots and export checks.
+- [Timed facial performances](references/rigpass.md) for expression timelines, hand contact, AI motion reference and panel synchronization.
+- [Connected feature safety](references/launch.md) when a screen or game touches accounts, uploads, paid actions, AI calls or shared data.
+
 - [Face continuity](references/face.md) for master head binding, expression retargeting and animated identity checks.
 - [NPC movement and death](references/npc.md) for route choice, crowds, getting stuck and terminal states.
 - [Object continuity](references/objects.md) for storage, retrieval, handoffs, tape and persistent changes.

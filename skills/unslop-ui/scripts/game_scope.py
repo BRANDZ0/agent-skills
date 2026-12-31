@@ -120,6 +120,11 @@ PROFILES = {
     "adventure": ("world gameplay movement lighting", "movement lighting"),
     "strategy": ("play voice gameplay verification", ""),
     "puzzle": ("play voice verification", ""),
+    "horror": ("fear gameplay experience", ""),
+    "rigpass": ("rigpass production performance characters movement", "face emotion skeleton motion_review"),
+    "blender": ("production assets render", ""),
+    "reference": ("evidence", ""),
+    "connected": ("launch", ""),
     "custom": ("", ""),
 }
 BASE = {"direction", "review", "verification"}
@@ -180,6 +185,13 @@ def template(profiles):
     if groups.intersection({"skeleton", "movement", "hands", "cutscene", "driving", "tool", "weapon", "rider"}):
         use.add("characters")
         groups.add("limb_review")
+    # Review guides add evidence to the plan without inventing new game actions.
+    if "game" in profiles or "gameplay" in use:
+        use.add("fieldchecks")
+    if use.intersection({"play", "inventory", "lighting", "render", "damage"}):
+        use.add("experience")
+    if "motion_plan" in groups or "cloth_motion" in groups:
+        use.add("kinetics")
     if not use <= set(guides) or not groups <= set(GROUPS):
         raise ValueError("unknown profile entry")
     return {

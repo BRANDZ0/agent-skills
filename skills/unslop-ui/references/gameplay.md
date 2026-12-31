@@ -9,6 +9,11 @@ The agent interprets the prompt and project. The helper inventories every linked
 1. For a complete game start with game. Add any combination of face_identity, npc, death, objects, handoff, tape, forest, tree_climb, sticks, lake, swim, watercraft, jet_ski, rowboat, spray, spray_reaction, spray_surface, animal, fight_style, acting, typography, mma, layered_motion, layered_scene, threejs, lighting, laser, inventory, icons, walk, paired_walk, optimize, breath, audio, dialogue, soundscape, character, cloth, carry, sprint, brawl, mature, sheet, emotion, dance, duet, crew, pole, cinematic, fps, closeup, environment, racing, survival, combat, hunting, sim, adventure, strategy or puzzle. For narrower work start with asset, character, ui or custom. These are suggestions. Use custom for unfamiliar mechanics. Inspect the catalog even if a profile fits.
    | Profile | Add for | Example project-specific test for `extra` |
    | --- | --- | --- |
+   | horror | Suspense or pursuit | evade_after_muted_warning |
+   | rigpass | Timed facial motion reference | compare_wink_onset_hold_release |
+   | blender | Measured modeling and export | reimport_pivot_and_scale |
+   | reference | Learn from a clip or behavior | predict_unseen_interruption |
+   | connected | Shared, private or paid actions | deny_other_owner_fixture |
    | layered_motion | Character movement build or polish | bow_grip_through_fall |
    | layered_scene | Rebuild visuals in stages | storm_water_crest_comparison |
    | threejs | Three.js or React Three Fiber scenes, including existing projects | garage_exit_reflections_resize_reload |

@@ -1,0 +1,14 @@
+{
+  "head_object": "Head", "duration": 15, "fps": 24,
+  "beats": [
+    {"t": 0, "hold": 0.5, "pose": {}},
+    {"t": 1, "hold": 0.7, "pose": {"eyeSquintLeft": 0.9, "eyeSquintRight": 0.9, "noseSneerLeft": 0.5, "noseSneerRight": 0.5}},
+    {"t": 2.3, "hold": 1, "pose": {"cheekPuff": 0.95, "mouthClose": 0.7}},
+    {"t": 4, "hold": 0.6, "pose": {"jawOpen": 1, "eyeWideLeft": 0.8, "eyeWideRight": 0.8}},
+    {"t": 5.3, "hold": 1, "pose": {"jawOpen": 0.7, "tongueOut": 0.9}},
+    {"t": 7, "hold": 0.8, "pose": {"mouthFrownLeft": 0.8, "mouthFrownRight": 0.8, "browInnerUp": 0.9}},
+    {"t": 8.5, "hold": 1, "pose": {"mouthSmileLeft": 0.9, "mouthSmileRight": 0.9, "cheekSquintLeft": 0.4, "cheekSquintRight": 0.4}},
+    {"t": 10.1, "hold": 0.5, "pose": {"eyeBlinkLeft": 1, "mouthSmileLeft": 0.7, "mouthSmileRight": 0.3}},
+    {"t": 11.2, "hold": 3.8, "pose": {}}
+  ]
+}

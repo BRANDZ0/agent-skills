@@ -8,6 +8,20 @@ Unslop UI turns those questions into an implementation and review process for ag
 
 > **Before you install** · [Inspect both commands or try the guides without hooks](unslop-ui-trust.md). The reminder ignores prompt input. The Claude startup tip saves an empty folder. Neither command sends data over the network.
 
+## From reference to playtest
+
+Both clients follow the same [guide catalog](../skills/unslop-ui/SKILL.md#guide-catalog). Existing plans may need to be reconciled with a fresh template. Preserve prior evidence and review new entries individually.
+
+| Try asking | Relevant review |
+| --- | --- |
+| “Why do players miss this cue?” | [Reference analysis](../skills/unslop-ui/references/evidence.md) and [12 horror experiments](../skills/unslop-ui/references/fear.md) |
+| “Make the controls feel responsive and keep the scene readable.” | [Game feel and art direction](../skills/unslop-ui/references/experience.md) |
+| “Check this build before launch.” | [50 development checks](../skills/unslop-ui/references/fieldchecks.md) and [connected features](../skills/unslop-ui/references/launch.md) |
+| “Fix the wrist and eyelids before rendering.” | [Motion research](../skills/unslop-ui/references/kinetics.md) and [Blender workflow](../skills/unslop-ui/references/production.md) |
+| “Time the face from my rig and compare it with my generated take.” | [Example timeline, Blender helper and FFmpeg comparison](../skills/unslop-ui/references/rigpass.md) |
+
+The optional local scripts key an existing compatible face mesh, estimate a constant delay and stack existing clips. They do not generate people, install software or contact video services. No hook launches them.
+
 ## Automatic use
 
 The plugin bundles a [UserPromptSubmit hook](../skills/unslop-ui/hooks/hooks.json). When enabled, it prints the same short reminder on every prompt. The agent checks the task and conversation for relevance and applies the applicable parts of the full catalog, including on short follow-ups. The command does not read the prompt, edit project files, send data, invoke a model or authorize tools. It adds a small amount of context per turn.
