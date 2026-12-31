@@ -9,6 +9,14 @@ For games, aim for original, polished assets, convincing motion, coherent graphi
 
 Treat a design as generic when its choices could survive swapping in an unrelated product, world, or task. Find what the user needs to recognize, decide, or do. Make that visible before adding polish.
 
+## Project direction and transferable checks
+
+Use examples as evidence about failure patterns. Never import names, plot, item limits, body sizes or tuning from another game. Infer each project's intended behavior from its design and assets. For every task, including UI-only, animation-only, tools and unfamiliar genres, list the requested behaviors, trace their dependencies, and test normal use, boundaries, interruption, retry, state restoration and final output. Find other callers with the same failure mechanism. Check missing behavior as well as broken behavior. Reuse existing project tests and reports where available.
+
+Before heavy new game production confirm the vision, core loop and target feel. If the user hasn't already chosen, ask once whether to start with a playable greybox to test layout, flow and fun before detailed assets. Respect a skip. When chosen, wait for layout approval before bulk final art. Follow the [Game Bible and production stages](references/gameplay.md#production-stages). Do not interrupt isolated repairs or ask again on unrelated follow-ups.
+
+For visible characters use the approved sheet as the visual authority throughout. For grips apply [shoulder-assisted wrist IK](references/characters.md#shoulder-assisted-wrist-ik-and-finger-posing). For deformable volumes evaluate [gravity and finite elements](references/characters.md#gravity-and-finite-elements-for-secondary-motion). Include relevant systems even when the brief omits their technical names.
+
 ## Regression checks on every change
 
 For games, UI and animation work, including short follow-ups, open the project's regression list before editing. When bugs are supplied or discovered, keep a project-local baseline CSV and a separate working copy for results. Keep private project data outside this skill. Use the existing test runner for actual assertions and preserve prior cases and evidence. Never silently delete or weaken cases to get a pass.
@@ -48,7 +56,7 @@ Apply [NPC movement and death](references/npc.md) for autonomous travel, avoidan
 
 ## Keep the approved face
 
-For every visible character in a build, animation, cutscene, expression edit or follow-up, use the main generated character asset as the source of identity. Apply [face continuity](references/face.md) before posing or importing motion. Animate that character's existing head and rig. Never independently regenerate a different head for a clip or expression. Reuse the same approved revision across scenes and review the final moving result. If identity changes, fix the first failing stage before delivery. Missing asset access or playback evidence means verification is pending.
+For every visible character in a build, animation, cutscene, expression edit or follow-up, match the approved character sheet first. Use the master head only after checking it against that sheet. When no sheet exists, use the approved character asset or design reference. Apply [face continuity](references/face.md) before posing or importing motion. Animate that character's existing head and rig. Never independently regenerate a different head for a clip or expression. Reuse the same approved revision across scenes and review the final moving result. If identity changes, fix the first failing stage before delivery. Missing asset access or playback evidence means verification is pending.
 
 ## Sound requests
 
