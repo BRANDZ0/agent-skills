@@ -1,7 +1,7 @@
 from pathlib import Path
 import tempfile
 import unittest
-from check_updates import DAY, PREFIX, inspect, run, snapshot
+from check_updates import cache_key, DAY, PREFIX, inspect, run, snapshot
 
 
 class UpdateTests(unittest.TestCase):
@@ -87,3 +87,33 @@ class UpdateTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             inspect(self.local, self.get)
         self.assertEqual(len(self.calls), 1)
+
+    def test_managed_profiles(self):
+        def key(host, version):
+            return cache_key(self.root / host / "plugins/cache/brandz0-skills/unslop-ui" / version)
+        self.assertEqual(key(".claude", "old"), key(".claude", "new"))
+        self.assertNotEqual(key(".claude", "local"), key(".codex", "local"))
+        self.assertNotEqual(cache_key(self.root / "a"), cache_key(self.root / "b"))
+
+    def test_host_refresh_after_prompt(self):
+        self.assertEqual(self.check()["status"], "available")
+        (self.root / "SKILL.md").write_text("new")
+        self.trees[self.ids[0]] = snapshot(self.root)
+        result = self.check(1, True)
+        self.assertEqual(result["status"], "refreshed")
+        self.assertEqual(result["previous"], self.ids[1])
+        self.assertEqual(self.check(2, True)["status"], "current")
+
+    def test_host_refresh_before_prompt(self):
+        old = self.ids.pop(0)
+        self.assertEqual(self.check()["status"], "current")
+        self.ids.insert(0, old)
+        (self.root / "SKILL.md").write_text("new")
+        self.trees[old] = snapshot(self.root)
+        self.assertEqual(self.check(DAY)["status"], "refreshed")
+        self.assertEqual(self.check(2 * DAY)["status"], "current")
+
+    def test_local_edit_is_not_refresh(self):
+        self.assertEqual(self.check()["status"], "available")
+        (self.root / "SKILL.md").write_text("edited")
+        self.assertEqual(self.check(DAY)["status"], "different")
