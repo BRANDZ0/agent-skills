@@ -23,6 +23,8 @@ Treat a design as generic when its choices could survive swapping in an unrelate
 
 ## Project direction and transferable checks
 
+Follow the user’s chosen engine and version. Otherwise preserve the active project’s stack. [Identify the target runtime](references/gameplay.md#target-runtime) before choosing tools, generating assets or running tests. No engine, version, plugin or MCP server is required by default. Treat engine-specific examples as guidance for matching projects only.
+
 Use examples as evidence about failure patterns. Never import names, plot, item limits, body sizes or tuning from another game. Infer each project's intended behavior from its design and assets. For every task, including UI-only, animation-only, tools and unfamiliar genres, list the requested behaviors, trace their dependencies, and test normal use, boundaries, interruption, retry, state restoration and final output. Find other callers with the same failure mechanism. Check missing behavior as well as broken behavior. Reuse existing project tests and reports where available.
 
 For every game request, including “continue”, first [identify the current stage and task](references/gameplay.md#stage-and-task). Inspect current project evidence and assess the specific scene, feature or asset separately from the whole game. Distinguish a layout blockout (greybox or graybox), a mechanics prototype, a playable slice and production work. Execute only the requested scope. Carry forward matching decisions. Ask about prototyping once for genuinely new substantial work when undecided. Never restart a mature game or require a greybox for focused fixes. Follow the [Game Bible and production stages](references/gameplay.md#production-stages) as applicable.
