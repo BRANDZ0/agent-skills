@@ -119,3 +119,23 @@ Exit 0 means the supplied samples meet bounds, 1 indicates a violation and 2 mea
 - **Blender** — [Wiggle 2](https://github.com/shteeve3d/blender-wiggle-2) provides bone previews, collision targets and baking. Bake a loop for fixed playback or export the base animation and helpers for runtime simulation.
 - **Unity** — [JigglePhysics](https://github.com/naelstrof/JigglePhysics) illustrates bone settings and local colliders. Use blend shapes for predictable compression. For more demanding interactions study [XPBD soft bodies](https://github.com/lunargator/xpbd-soft-body-physics) for volume constraints on a closed proxy and profile the cost.
 - **Unreal** — [KawaiiPhysics](https://github.com/pafuhana1213/KawaiiPhysics) illustrates constrained secondary bones and sphere, capsule and plane limits. Use pose-driven morph targets for compression and validate the final Animation Blueprint order.
+
+### Shoulder-assisted wrist IK and finger posing
+
+For first-person arms and all grips, author approach, first touch, finger closure, load, opening and final separation by hand. Store a local palm socket, wrist offset and finger pose per hand and object. Make one transform authoritative per phase. When the prop drives both arms, solve each wrist from its own socket and never drive the prop back from the solved wrist. For a hand-driven prop solve the other arm against the resulting prop pose.
+
+Apply authored torso motion first. When reach approaches full extension, smoothly recruit the clavicle and shoulder within calibrated limits before solving upper arm, forearm and hand. Keep elbow flexion reserve and a torso-local pole target with continuity near straight poses. Distribute twist across forearm helpers. Preserve palm orientation independently of elbow bend. If unreachable, adjust stance or prop placement, or fail the reach naturally. Never stretch bones to force contact.
+
+In Unity use ordered rig constraints with a Two Bone IK target, elbow hint and separately keyed position and rotation weights. In other engines use equivalent constraints. Blend into contact and key release before free motion. Pose thumb opposition and each finger joint against the actual handle, preserving intended trigger and lever travel. Test both hands, different body sizes, camera FOVs, quick turns, interrupted grabs, swaps and falling. Measure palm drift, wrist twist, elbow flips, fingertip penetration and release timing in both gameplay and external views.
+
+### Gravity and finite elements for secondary motion
+
+For an adult character with deformable breast tissue, evaluate gravity relative to the current torso orientation and garment support. Use the same principles for other supported soft volumes. For high fidelity, fit a coarse tetrahedral simulation cage to the volume, constrain the attachment to the moving chest wall, taper boundary weights and embed the render skin by barycentric weights. Model elasticity with shear and volume resistance, damping and collision against torso, arms and garments. Apply gravity once in consistent coordinates. If upright sag is baked in, calibrate a gravity-free rest state or equivalent prestress before enabling gravity. Do not simulate over a baked secondary track.
+
+Use fixed steps and convergence tests. Monitor signed element volumes, inversion, excessive strain, contact leakage, settling and frame cost. Compare standing, leaning, lying on back and side, acceleration, sudden stops, landing, outfit changes and reset after teleport. Gravity should still point down in world space. Compare the same action at multiple render rates. Reject unstable or perpetual oscillation. For constrained budgets use a validated coarse XPBD proxy, baked corrective shapes or supported helpers and compare them to reference motion. Record the actual method and costs. Avoid calling a spring rig FEM.
+
+Implementation references only. Check versions, performance and licensing before integrating dependencies.
+
+- [SOFA framework](https://github.com/sofa-framework/sofa) for tetrahedral FEM and offline reference scenes.
+- [PositionBasedDynamics](https://github.com/InteractiveComputerGraphics/PositionBasedDynamics) for XPBD tetrahedral constraints.
+- [Unity two-bone IK](https://docs.unity3d.com/Packages/com.unity.animation.rigging@1.2/manual/constraints/TwoBoneIKConstraint.html) for wrist targets and hints.
