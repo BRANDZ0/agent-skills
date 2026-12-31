@@ -34,6 +34,8 @@ The [planning workflow](../skills/unslop-ui/references/gameplay.md#automatic-sco
 
 ## Install
 
+**Want to approve updates individually?** With this version installed, the agent can check for Unslop UI changes during use and summarize them before asking to update. The checker contacts GitHub and caches notice state locally. [See limitations and opt out](updating.md#unslop-ui-notices-on-use). Host-managed auto-updates are separate.
+
 [Review permissions and update risks](unslop-ui-trust.md) first. For automatic updates, choose **one** install method below. Updates can change scripts and instructions. Enable them only for a trusted source. Existing installs on other computers keep their own settings.
 
 [Update options](updating.md) | [Follow this skill in an Atom reader](https://github.com/BRANDZ0/agent-skills/commits/main/skills/unslop-ui.atom)
