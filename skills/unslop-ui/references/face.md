@@ -1,8 +1,26 @@
 # Animate the approved character
 
+## Sheet approval and frame checks
+
+The user's approved sheet defines likeness. Before accepting a production head, compare neutral front, both available profiles and three-quarter renders side by side at matched perspective, scale, lighting and expression. Check silhouette, eyes, nose bridge, jaw, skin details, age, asymmetry and hairline. Resolve conflicting views against the designated hero portrait. Correct the base model when wrong. Never certify it just because its file ID stayed constant. Keep the approved rig as the animation source. Recheck every derivative, alternate outfit, cinematic double, lower detail mesh and reimport. Only change identity by explicit design.
+
+For every visible frame, including blends, rapid gestures, speech, eye closures, exertion, impacts, death and return to idle, check the evaluated actor and head binding. Capture the final rendered clip. Compare expression extremes, occlusion exits, cuts and every suspect frame with the sheet. Separate facial performance from identity. Preserve lips, jaw and eyelid movement. Inspect camera distortion, skin shading and texture changes separately. For generated video or sprites without a rig, condition each shot on the approved sheet, compare the complete sequence against it and regenerate from the last approved source if it drifts. Mark occluded or unavailable evidence as such.
+
+For rigged work export a JSON array per actor and contiguous range after skinning and constraints. Use the project's capture schedule for the inclusive bounds, independent of the exported rows. Run `python scripts/check_face_trace.py approved.json frames.json START END` from the skill folder. Example structure only, replace every measurement with calibrated data.
+
+```json
+{"sheet":"hero-v3","actor":"hero","heads":["head-v5-lod0","head-v5-lod1"],"anchors":{"leftRim":{"xyz":[-32,0,0],"limit":1},"rightRim":{"xyz":[32,0,0],"limit":1},"bridge":{"xyz":[0,-8,10],"limit":1}}}
+```
+
+```json
+[{"frame":0,"actor":"hero","head":"head-v5-lod0","anchors":{"leftRim":[-32,0,0],"rightRim":[32,0,0],"bridge":[0,-8,10]}}]
+```
+
+Use the same rigid head-local frame and units throughout. Sample deformed surface points over stable bony landmarks with per-LOD correspondence, never static bind vertices or freely moving lips. Fit tolerances from accepted motion before testing. Keep the baseline independent of the clip under test. A pass only covers those points and IDs. Human visual comparison and in-engine playback remain necessary.
+
 ## One source of identity
 
-Use the main generated character already chosen for the project. A reference sheet describes the design. The approved rigged head is the production source for all clips. Locate the actual scene instance, prefab or blueprint and follow the face renderer to its source asset. Record its stable ID, revision, head mesh, rig and bind pose, identity morph values, material set, teeth, eyes, hair and approved detail levels. If several revisions disagree, use project evidence or ask which is approved. Never silently choose a similar head or use a distorted clip as the new reference.
+Use the main generated character already chosen for the project. The approved sheet controls likeness throughout production. The approved rigged head is the production source for all clips. Locate the actual scene instance, prefab or blueprint and follow the face renderer to its source asset. Record its stable ID, revision, head mesh, rig and bind pose, identity morph values, material set, teeth, eyes, hair and approved detail levels. If several revisions disagree, use project evidence or ask which is approved. Never silently choose a similar head or use a distorted clip as the new reference.
 
 - Keep the original safe. Animate an instance or a linked working copy of the approved asset. A cutscene, wardrobe swap, camera change or new take must not trigger another head generation. Bind the existing character to the shot. Suppress imported proxy heads in both render and runtime. Keep per-actor expression controls independent when multiple instances share data.
 - For a new generated character, approve the neutral asset once before building the full library. If the mesh lacks facial controls, rig that face and make expression shapes relative to its neutral basis. Preserve distinctive asymmetry, age, eyelid contours, hairline and dental proportions. If retopology is necessary, transfer the neutral form and appearance to a versioned derivative, compare it to the original and approve the new topology before using it. Never join unrelated head geometry to an existing set of vertex deltas.
