@@ -1,6 +1,6 @@
 # Unslop UI
 
-[Visual examples](#visual-examples) · [Read the skill](../skills/unslop-ui/SKILL.md) · [Copy the install prompt](#install) · [Research notes](#research-notes)
+[Unslop UI Bible · illustrated PDF, 18 pages](Unslop-UI-Bible.pdf) · [Visual examples](#visual-examples) · [Read the skill](../skills/unslop-ui/SKILL.md) · [Copy the install prompt](#install) · [Research notes](#research-notes)
 
 A good test for generic design is to swap the product name. Would the page still work for a dozen unrelated businesses? Try the same with a game prop. Could you move it into another world without changing its shape, materials, or history?
 
