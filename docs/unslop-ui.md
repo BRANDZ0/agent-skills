@@ -112,6 +112,12 @@ Tell me whether it is active or needs a new session.
 | Codex | `.agents/skills/unslop-ui/SKILL.md` |
 | Claude Code | `.claude/skills/unslop-ui/SKILL.md` |
 
+## Automatic engineering checks
+
+Describe the change normally. On relevant tasks the [workflow](../skills/unslop-ui/references/engineering.md) guides the agent through goal checks, prototypes, regression tests, visual evidence and measured comparisons. It uses available tooling. It installs no services, schedules no jobs and changes no GitHub branch protections. Multiple reviewers and cross-platform runs require host support and authorization.
+
+[Trading interface examples](../skills/unslop-ui/references/trading.md) include ten offline calculations for testing displays and simulations.
+
 ## Visual examples
 
 These three generated concept images illustrate the design brief. They show the intended look before implementation. The website, game, and 3D model have not been built or tested.

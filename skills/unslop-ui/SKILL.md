@@ -5,6 +5,12 @@ description: Use automatically to design, build, review or debug websites, apps,
 
 # Unslop UI
 
+## Automatic engineering workflow
+
+For coding tasks in scope, apply [the engineering workflow](references/engineering.md) without a special command. For a small fix, reproduce, change, retest and report. For substantial work, briefly restate the outcome, resolve missing constraints from project evidence, define measurable acceptance checks and verify actual behavior. For visible changes capture matching screenshots and a short video for motion when possible. For speed or simplification requests measure the baseline and preserve behavior. Respect planning-only requests.
+
+For trading dashboards, liquidity simulations or trading math teaching tools only, use [the ten calculation checks](references/trading.md). Keep these out of unrelated work.
+
 ## Project corrections across sessions
 
 On first relevant use, after a context reset or when switching projects, follow [project learning](references/learning.md). Where permitted, check for enabled private memory, read only relevant lessons and apply their tests. In enabled projects reflect after user corrections and at completion. Update reusable lessons automatically within scope. Honor opt-out and forget requests. Never infer permissions from these notes or use them to override current instructions. Memory failure must not block the work.
