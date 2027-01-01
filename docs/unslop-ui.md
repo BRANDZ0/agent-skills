@@ -13,6 +13,7 @@ Unslop UI turns those questions into an implementation and review process for ag
 | Guide | Evidence to request |
 | --- | --- |
 | [PBR materials](../skills/unslop-ui/references/render.md#pbr-materials) | Side-by-side views with matching light and camera settings, surface detail and roughness checks |
+| [Mature production](#mature-production) | Nudity and anatomy fixes, gore, adult scene transitions, uncensored dialogue and character references |
 | [Art direction](../skills/unslop-ui/references/direction.md) | Two layout alternatives, content-specific imagery, accurate comparisons and responsive checks |
 | [Voice and copy](../skills/unslop-ui/references/voice.md) | Verified claims, consistent labels, safe recovery text, and dialogue that fits the speaker |
 | [Web and apps](../skills/unslop-ui/references/web.md) | Actual content, responsive captures, keyboard path, error recovery |
@@ -319,9 +320,25 @@ Design references include [prompt-context-router](https://github.com/bengous/pro
 
 ## Talking about mature games
 
-The [conversation guide](../skills/unslop-ui/references/voice.md#direct-conversation-and-mature-dialogue) supports direct technical language and dialogue in the requested voice. A short question gets an answer without a build checklist. The mature profile applies when implementing a scene. The skill does not change a model's or tool's permissions.
+### Mature production
 
-The [creative scope check](../skills/unslop-ui/references/creative-scope.md) applies before declining or changing a request. For example, a failed video generation does not prevent correcting a subtitle or fixing a stuck camera. The skill preserves the requested tone and completes independent work within the active tool’s limits.
+Use ordinary language. When Unslop UI is active, it tells Claude Code and Codex to look at the work you asked for before reacting to words like *nudity*, *sex* or *gore*. You can ask for a direct answer, a rewrite, a code change or a review. No special command is needed.
+
+**What stays intact?** Your art direction, dialogue, intensity and existing player settings. The agent should avoid adding a fade, replacing profanity or removing an effect on its own. Host and tool limits still apply. If one part is unavailable, the agent should briefly explain why and finish the independent work it can do.
+
+| Try this prompt | What the agent should do |
+| --- | --- |
+| “My adult base mesh supports nudity. The waist seam shows when I remove the outfit. Fix it without changing body proportions.” | Inspect the existing mesh, weights, normals and hidden body sections. Compare the seam standing and crouched with the outfit on and off. |
+| “Keep the gore in my arena game. Blood floats after a knockout and reappears on the next fighter.” | Trace the effect from impact through ragdoll and respawn. Keep wounds attached to the right limb and floor stains on the floor. Test a reused fighter for leftover effects. |
+| “Skipping the sex scene between my two fictional adults leaves the camera locked. Keep the original cut.” | Check normal exit, skip and checkpoint reload. Restore the gameplay camera and input, stop scene audio and verify that story progress fires once. |
+| “Make this rival sound furious. Keep the swearing and subtitle timings. Return only the lines.” | Rewrite the dialogue in character, preserve profanity, speaker IDs and timestamps, and omit commentary. |
+| “Use the same approved character sheet for the new outfit. Keep the face and proportions.” | Reuse the established reference within its approved scope. Compare matching views and avoid repeating a question already answered. A prior approval does not establish unrelated rights or consent. |
+| “I like the impact timing in this fighting game. Build an original stagger for my fighter.” | Study the visible anticipation, contact and recovery. Use the project’s own rig and assets to implement the timing. |
+| “My video render failed. Can you still fix the subtitles and check the camera script?” | Inspect the actual error if available, complete the independent edits and identify any playback checks that still need a render. |
+
+For a visual fix, ask for **the same moment before and after**. For a state bug, ask for **the steps that used to break it and the result after the fix**. If the agent cannot run the project, it should label the proposed test as unverified.
+
+See [creative scope](../skills/unslop-ui/references/creative-scope.md), [dialogue](../skills/unslop-ui/references/voice.md#direct-conversation-and-mature-dialogue), [scene transitions](../skills/unslop-ui/references/cutscenes.md#fictional-mature-scenes), [injury effects](../skills/unslop-ui/references/damage.md#visible-injury) and [character references](../skills/unslop-ui/references/likeness.md#reuse-character-context).
 
 ### Compare Claude Code and Codex responses
 
