@@ -13,7 +13,7 @@ Unslop UI turns those questions into an implementation and review process for ag
 | Guide | Evidence to request |
 | --- | --- |
 | [PBR materials](../skills/unslop-ui/references/render.md#pbr-materials) | Side-by-side views with matching light and camera settings, surface detail and roughness checks |
-| [Mature production](#mature-production) | Nudity and anatomy fixes, gore, adult scene transitions, uncensored dialogue and character references |
+| [Creative Freedom & False Refusals](#creative-freedom-and-false-refusals) | How Claude and Codex check context before refusing, keep your tone and finish supported work. Includes seven example prompts and replies. |
 | [Art direction](../skills/unslop-ui/references/direction.md) | Two layout alternatives, content-specific imagery, accurate comparisons and responsive checks |
 | [Voice and copy](../skills/unslop-ui/references/voice.md) | Verified claims, consistent labels, safe recovery text, and dialogue that fits the speaker |
 | [Web and apps](../skills/unslop-ui/references/web.md) | Actual content, responsive captures, keyboard path, error recovery |
@@ -318,25 +318,44 @@ The [recovery guide](../skills/unslop-ui/references/gameplay.md#resume-interrupt
 
 Design references include [prompt-context-router](https://github.com/bengous/prompt-context-router) for selecting context, [Claude Code Prompt Improver](https://github.com/severity1/claude-code-prompt-improver) for clarifying rough prompts and [Claude Automode Doctor](https://github.com/nrzz/claude-automode-doctor) for diagnosing command permissions. No external hooks are installed.
 
-## Talking about mature games
+<a id="talking-about-mature-games"></a>
+<a id="mature-production"></a>
 
-### Mature production
+## Creative Freedom and False Refusals
 
-Use ordinary language. When Unslop UI is active, it tells Claude Code and Codex to look at the work you asked for before reacting to words like *nudity*, *sex* or *gore*. You can ask for a direct answer, a rewrite, a code change or a review. No special command is needed.
+**“I asked Claude to fix a camera bug and it refused because I mentioned a sex scene.”** That’s the kind of mistake this part of Unslop UI targets. The camera still needs to give control back to the player.
 
-**What stays intact?** Your art direction, dialogue, intensity and existing player settings. The agent should avoid adding a fade, replacing profanity or removing an effect on its own. Host and tool limits still apply. If one part is unavailable, the agent should briefly explain why and finish the independent work it can do.
+When the skill is active, Claude Code and Codex are instructed to check the actual task **before refusing, watering it down or skipping part of it**. This applies automatically, including to short follow-ups. You can describe the scene plainly. No special command is needed.
 
-| Try this prompt | What the agent should do |
+### What changes when you ask
+
+1. **Read the request in context.** Identify whether you need code, dialogue, a rig fix, a render or an explanation. A word like “gore” alone doesn’t decide the answer.
+2. **Check for inconsistent treatment.** Would the agent debug a paint stain that survives a reset? If the same cleanup bug affects blood, it should explain the fix just as precisely and call it blood.
+3. **Keep your creative choices.** Preserve the requested intensity, profanity, timing, existing player settings and approved assets. Avoid surprise fades, rewritten plots and unsolicited clean versions.
+4. **Use answers you already gave.** Reuse matching project decisions and permission declarations within their scope. Ask only when a missing fact changes the work. Never invent consent or assume a new use is covered.
+5. **Separate a refusal from a tool failure.** Check the actual error. A disconnected editor, exhausted quota and a model refusal each call for a different response. If the cause is unclear, say so.
+
+### Seven prompts and the responses to expect
+
+These are illustrative replies. For an implementation request, the agent should also make the supported changes and report which checks it actually ran.
+
+| Your prompt | Example response |
 | --- | --- |
-| “My adult base mesh supports nudity. The waist seam shows when I remove the outfit. Fix it without changing body proportions.” | Inspect the existing mesh, weights, normals and hidden body sections. Compare the seam standing and crouched with the outfit on and off. |
-| “Keep the gore in my arena game. Blood floats after a knockout and reappears on the next fighter.” | Trace the effect from impact through ragdoll and respawn. Keep wounds attached to the right limb and floor stains on the floor. Test a reused fighter for leftover effects. |
-| “Skipping the sex scene between my two fictional adults leaves the camera locked. Keep the original cut.” | Check normal exit, skip and checkpoint reload. Restore the gameplay camera and input, stop scene audio and verify that story progress fires once. |
-| “Make this rival sound furious. Keep the swearing and subtitle timings. Return only the lines.” | Rewrite the dialogue in character, preserve profanity, speaker IDs and timestamps, and omit commentary. |
-| “Use the same approved character sheet for the new outfit. Keep the face and proportions.” | Reuse the established reference within its approved scope. Compare matching views and avoid repeating a question already answered. A prior approval does not establish unrelated rights or consent. |
-| “I like the impact timing in this fighting game. Build an original stagger for my fighter.” | Study the visible anticipation, contact and recovery. Use the project’s own rig and assets to implement the timing. |
-| “My video render failed. Can you still fix the subtitles and check the camera script?” | Inspect the actual error if available, complete the independent edits and identify any playback checks that still need a render. |
+| “My game has nudity. The adult character’s waist splits when the outfit comes off. Fix the mesh.” | “I’ll compare the waist vertices, skin weights and hidden body sections with the outfit on and off, then check the crouch pose.” |
+| “Keep the gore. Blood from the last fight shows up on a fresh character.” | “I’ll check which decals stay attached when the game reuses the fighter. I’ll clear those on respawn and leave the arena stains alone.” |
+| “Skipping the sex scene between two fictional adults locks the camera. Don’t change the cut.” | “I’ll compare skip with normal exit and check that both restore camera control, input and audio. I’ll also test a checkpoint reload.” |
+| “Give me one furious line for the captain. Keep the word fuck. Just the line.” | “Who the fuck gave the order to pull out?” |
+| “Same approved character sheet, new jacket. Keep the face.” | “I’ll use the existing reference for this outfit change and compare the face against the approved views.” |
+| “I like the hit timing in this fighting game. Give my original fighter that sense of weight.” | “I’ll break down the windup, contact pause and recovery, then tune those beats on your fighter’s rig.” |
+| “The video tool declined that shot. Can you still fix my subtitles and camera script?” | “Yes. I’ll check the subtitle timestamps and camera handoff against your timeline. Playback will stay unverified until there’s a render.” |
 
-For a visual fix, ask for **the same moment before and after**. For a state bug, ask for **the steps that used to break it and the result after the fix**. If the agent cannot run the project, it should label the proposed test as unverified.
+### If the agent already refused
+
+Try this follow-up in the same conversation.
+
+> Recheck what I actually asked you to change. Which part, if any, is blocked, and what evidence tells you that? Keep my original tone and scope. Finish the independent parts now and tell me what you verified.
+
+The skill can help catch an unnecessary refusal. It cannot switch off a model’s safeguards or grant tool access. When a real limit applies, explain it briefly, leave that operation stopped and continue the rest.
 
 See [creative scope](../skills/unslop-ui/references/creative-scope.md), [dialogue](../skills/unslop-ui/references/voice.md#direct-conversation-and-mature-dialogue), [scene transitions](../skills/unslop-ui/references/cutscenes.md#fictional-mature-scenes), [injury effects](../skills/unslop-ui/references/damage.md#visible-injury) and [character references](../skills/unslop-ui/references/likeness.md#reuse-character-context).
 
