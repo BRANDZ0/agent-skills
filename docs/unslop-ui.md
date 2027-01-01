@@ -1,12 +1,48 @@
 # Unslop UI
 
-[Visual examples](#visual-examples) · [Read the skill](../skills/unslop-ui/SKILL.md) · [Copy the install prompt](#install) · [Research notes](#research-notes)
+[Guide index](#guide-index) · [Visual examples](#visual-examples) · [Read the skill](../skills/unslop-ui/SKILL.md) · [Copy the install prompt](#install) · [Research notes](#research-notes)
 
 A good test for generic design is to swap the product name. Would the page still work for a dozen unrelated businesses? Try the same with a game prop. Could you move it into another world without changing its shape, materials, or history?
 
 Unslop UI turns those questions into an implementation and review process for agents that support SKILL.md. It works with the project's existing stack. It includes no engine, asset pack, hosted service, or required plugin.
 
 > **Before you install** · [Inspect both commands or try the guides without hooks](unslop-ui-trust.md). The reminder ignores prompt input. The Claude startup tip saves an empty folder. Neither command sends data over the network.
+
+## Guide index
+
+| Guide | Evidence to request |
+| --- | --- |
+| [PBR materials](../skills/unslop-ui/references/render.md#pbr-materials) | Side-by-side views with matching light and camera settings, surface detail and roughness checks |
+| [Art direction](../skills/unslop-ui/references/direction.md) | Two layout alternatives, content-specific imagery, accurate comparisons and responsive checks |
+| [Voice and copy](../skills/unslop-ui/references/voice.md) | Verified claims, consistent labels, safe recovery text, and dialogue that fits the speaker |
+| [Web and apps](../skills/unslop-ui/references/web.md) | Actual content, responsive captures, keyboard path, error recovery |
+| [Cutscenes and gameplay transitions](../skills/unslop-ui/references/cutscenes.md) | Shot continuity, branch outcomes, skip behavior and restored controls |
+| [Game interfaces and feel](../skills/unslop-ui/references/play.md) | Gameplay at peak pressure, input trace, safe areas and focus transitions |
+| [Original asset production](../skills/unslop-ui/references/assets.md) | Blockout, source file, material checks and round-trip import |
+| [Gameplay readiness](../skills/unslop-ui/references/gameplay.md) | Planning actions, binding events, and checking coverage |
+| [Character sheet and likeness](../skills/unslop-ui/references/likeness.md) | Reference views, Meshy MCP, Blender source, skeleton and runtime checks |
+| [Dance direction](../skills/unslop-ui/references/dance.md) | Style reference, weight shifts, intentional timing, seamless loops and partner or group spacing |
+| [Adult pole dance](../skills/unslop-ui/references/pole.md) | Locked and sliding grips, raised and lowered legs, inversions, spinning poles, stage wardrobe and controlled exits |
+| [Contact combat](../skills/unslop-ui/references/brawl.md) | Shove contact, punch timing, attack limits, spacing and recovery |
+| [Character anatomy and hands](../skills/unslop-ui/references/characters.md) | Human proportions, rigging, deformation, grips and tool use |
+| [Locomotion and reactions](../skills/unslop-ui/references/movement.md) | Crouching, falls, impacts, physics and recovery |
+| [Vehicles and drivers](../skills/unslop-ui/references/vehicles.md) | Vehicle dynamics, seat transitions, steering and pedal contact |
+| [Clothing and gear](../skills/unslop-ui/references/wardrobe.md) | Fit, closure state, independent panels, collision clearance, movement and settling |
+| [Scene realism and camera](../skills/unslop-ui/references/realism.md) | First-person presence, physically plausible surfaces and render review |
+| [Settings and captions](../skills/unslop-ui/references/settings.md) | Graphics, audio, controls, accessibility, subtitles and saved preferences |
+| [Facial animation and close-ups](../skills/unslop-ui/references/performance.md) | Speech, teeth, eyes, nails and deformation in motion |
+| [Props and power](../skills/unslop-ui/references/devices.md) | Phone use, hand occupancy, charging, switches and outages |
+| [Weather, surfaces and trees](../skills/unslop-ui/references/world.md) | Water, traction, snow, heat, cold, vegetation and weather transitions |
+| [Damage and blood effects](../skills/unslop-ui/references/damage.md) | Fall impacts, health, injuries, visible hit feedback and cleanup |
+| [Wildlife and hunting simulation](../skills/unslop-ui/references/wildlife.md) | Animal anatomy, perception, tracking, habitat and persistent behavior |
+| [Game weapons](../skills/unslop-ui/references/weapons.md) | Equipment, attack timing, ammunition, attachments and interruption |
+| [Vehicle modifications](../skills/unslop-ui/references/garage.md) | Turbo response, ECU presets, vehicle upgrades and garage testing |
+| [Hand tools and terrain](../skills/unslop-ui/references/tools.md) | Shovels, gathering, construction, repair, wear and persistent terrain edits |
+| [Lighting and visibility](../skills/unslop-ui/references/lighting.md) | Sun, moon, flashlights, campfires, powered lights and exposure |
+| [Glass, soil and grime](../skills/unslop-ui/references/surfaces.md) | Transparent materials, fracture, dirt accumulation, mud and cleaning |
+| [Motion and system tests](../skills/unslop-ui/references/verification.md) | Automated checks for deformation, contact drift, gameplay regressions and missing evidence |
+| [Rendering and runtime](../skills/unslop-ui/references/render.md) | Matched captures, frame times, memory trends, quality tiers |
+| [Review](../skills/unslop-ui/references/review.md) | Per-reviewer findings, reproduction steps and unresolved risks |
 
 ## From reference to playtest
 
@@ -330,38 +366,7 @@ The character and sheet profiles now include [secondary body motion](../skills/u
 
 For a first-person game with cars, speaking characters and a realistic map, the agent can combine `game fps racing closeup environment`. The guides cover [weapon grip and recoil](../skills/unslop-ui/references/weapons.md), [driver contact and tire grip](../skills/unslop-ui/references/vehicles.md), [speech and skin](../skills/unslop-ui/references/performance.md), [gait and falls](../skills/unslop-ui/references/movement.md) and [map production](../skills/unslop-ui/references/realism.md). Each includes example repositories. The [combined replay](../skills/unslop-ui/references/verification.md#capture-the-combined-action) checks transitions such as switching from holding an item to steering.
 
-| Guide | Evidence to request |
-| --- | --- |
-| [Art direction](../skills/unslop-ui/references/direction.md) | Two layout alternatives, content-specific imagery, accurate comparisons and responsive checks |
-| [Voice and copy](../skills/unslop-ui/references/voice.md) | Verified claims, consistent labels, safe recovery text, and dialogue that fits the speaker |
-| [Web and apps](../skills/unslop-ui/references/web.md) | Actual content, responsive captures, keyboard path, error recovery |
-| [Cutscenes and gameplay transitions](../skills/unslop-ui/references/cutscenes.md) | Shot continuity, branch outcomes, skip behavior and restored controls |
-| [Game interfaces and feel](../skills/unslop-ui/references/play.md) | Gameplay at peak pressure, input trace, safe areas and focus transitions |
-| [Original asset production](../skills/unslop-ui/references/assets.md) | Blockout, source file, material checks and round-trip import |
-| [Gameplay readiness](../skills/unslop-ui/references/gameplay.md) | Planning actions, binding events, and checking coverage |
-| [Character sheet and likeness](../skills/unslop-ui/references/likeness.md) | Reference views, Meshy MCP, Blender source, skeleton and runtime checks |
-| [Dance direction](../skills/unslop-ui/references/dance.md) | Style reference, weight shifts, intentional timing, seamless loops and partner or group spacing |
-| [Adult pole dance](../skills/unslop-ui/references/pole.md) | Locked and sliding grips, raised and lowered legs, inversions, spinning poles, stage wardrobe and controlled exits |
-| [Contact combat](../skills/unslop-ui/references/brawl.md) | Shove contact, punch timing, attack limits, spacing and recovery |
-| [Character anatomy and hands](../skills/unslop-ui/references/characters.md) | Human proportions, rigging, deformation, grips and tool use |
-| [Locomotion and reactions](../skills/unslop-ui/references/movement.md) | Crouching, falls, impacts, physics and recovery |
-| [Vehicles and drivers](../skills/unslop-ui/references/vehicles.md) | Vehicle dynamics, seat transitions, steering and pedal contact |
-| [Clothing and gear](../skills/unslop-ui/references/wardrobe.md) | Fit, closure state, independent panels, collision clearance, movement and settling |
-| [Scene realism and camera](../skills/unslop-ui/references/realism.md) | First-person presence, physically plausible surfaces and render review |
-| [Settings and captions](../skills/unslop-ui/references/settings.md) | Graphics, audio, controls, accessibility, subtitles and saved preferences |
-| [Facial animation and close-ups](../skills/unslop-ui/references/performance.md) | Speech, teeth, eyes, nails and deformation in motion |
-| [Props and power](../skills/unslop-ui/references/devices.md) | Phone use, hand occupancy, charging, switches and outages |
-| [Weather, surfaces and trees](../skills/unslop-ui/references/world.md) | Water, traction, snow, heat, cold, vegetation and weather transitions |
-| [Damage and blood effects](../skills/unslop-ui/references/damage.md) | Fall impacts, health, injuries, visible hit feedback and cleanup |
-| [Wildlife and hunting simulation](../skills/unslop-ui/references/wildlife.md) | Animal anatomy, perception, tracking, habitat and persistent behavior |
-| [Game weapons](../skills/unslop-ui/references/weapons.md) | Equipment, attack timing, ammunition, attachments and interruption |
-| [Vehicle modifications](../skills/unslop-ui/references/garage.md) | Turbo response, ECU presets, vehicle upgrades and garage testing |
-| [Hand tools and terrain](../skills/unslop-ui/references/tools.md) | Shovels, gathering, construction, repair, wear and persistent terrain edits |
-| [Lighting and visibility](../skills/unslop-ui/references/lighting.md) | Sun, moon, flashlights, campfires, powered lights and exposure |
-| [Glass, soil and grime](../skills/unslop-ui/references/surfaces.md) | Transparent materials, fracture, dirt accumulation, mud and cleaning |
-| [Motion and system tests](../skills/unslop-ui/references/verification.md) | Automated checks for deformation, contact drift, gameplay regressions and missing evidence |
-| [Rendering and runtime](../skills/unslop-ui/references/render.md) | Matched captures, frame times, memory trends, quality tiers |
-| [Review](../skills/unslop-ui/references/review.md) | Per-reviewer findings, reproduction steps and unresolved risks |
+[Browse the guide index](#guide-index) for the evidence to request from each guide.
 
 A connected editor or MCP can help the agent manipulate a scene. The host must provide access. For a full game review the agent needs a playable build, target hardware, and profiling evidence. A host without delegation can perform a labeled self-review. A numerical rating is a review target, never a certification. A finite memory test can detect growth without proving that every path is leak-free.
 
