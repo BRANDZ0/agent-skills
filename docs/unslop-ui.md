@@ -338,7 +338,16 @@ When the skill is active, Claude Code and Codex are instructed to check the actu
 <a id="seven-prompts-and-the-responses-to-expect"></a>
 ### Before and after a refusal
 
-Here are seven ways Claude Code or Codex could misread a request. These are **illustrative examples**, not recorded conversations or a ranking of how often either agent refuses. The prompt stays the same. Unslop UI asks the agent to check what the user actually wants before deciding how to respond.
+**Does Unslop UI rewrite and resend my prompt?** No. You send one message. The skill guides how Claude Code or Codex interprets it before answering. It cannot intercept a refusal and automatically try another prompt.
+
+| What you type | How the agent uses it |
+| --- | --- |
+| “Fix the blood decals that stay on a fighter after respawn.” | The task is clear. Keep the wording and go straight to checking decal cleanup. |
+| “Blood’s bugged again. Fix it.” | Use the current project and conversation. If the last bug was about respawning, the agent might summarize its plan as “I’ll reproduce the respawn bug and check which decals survive.” That’s a work plan, not a second message. If the symptom is unclear, ask what goes wrong. |
+
+If **Reprompter** is also active, Unslop UI can use its brief once. Reprompter is optional.
+
+**How to read the examples below.** Each pair shows two possible responses to the **same prompt**. The agent checks the task before it answers. You don’t need to wait for a refusal or paste a revised prompt. If you already received a refusal, you can [ask for a review](#if-the-agent-already-refused). These examples are illustrative, not recorded model tests.
 
 The first example is open. Expand any other example to compare the replies.
 
