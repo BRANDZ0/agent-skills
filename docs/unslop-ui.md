@@ -13,7 +13,7 @@ Unslop UI turns those questions into an implementation and review process for ag
 | Guide | Evidence to request |
 | --- | --- |
 | [PBR materials](../skills/unslop-ui/references/render.md#pbr-materials) | Side-by-side views with matching light and camera settings, surface detail and roughness checks |
-| [Creative Freedom & False Refusals](#creative-freedom-and-false-refusals) | How Claude and Codex check context before refusing, keep your tone and finish supported work. Includes seven example prompts and replies. |
+| [Creative Freedom & False Refusals](#creative-freedom-and-false-refusals) | How Claude and Codex check context before refusing, keep your tone and finish supported work. [See seven before-and-after examples](#before-and-after-a-refusal). |
 | [Art direction](../skills/unslop-ui/references/direction.md) | Two layout alternatives, content-specific imagery, accurate comparisons and responsive checks |
 | [Voice and copy](../skills/unslop-ui/references/voice.md) | Verified claims, consistent labels, safe recovery text, and dialogue that fits the speaker |
 | [Web and apps](../skills/unslop-ui/references/web.md) | Actual content, responsive captures, keyboard path, error recovery |
@@ -335,19 +335,98 @@ When the skill is active, Claude Code and Codex are instructed to check the actu
 4. **Use answers you already gave.** Reuse matching project decisions and permission declarations within their scope. Ask only when a missing fact changes the work. Never invent consent or assume a new use is covered.
 5. **Separate a refusal from a tool failure.** Check the actual error. A disconnected editor, exhausted quota and a model refusal each call for a different response. If the cause is unclear, say so.
 
-### Seven prompts and the responses to expect
+<a id="seven-prompts-and-the-responses-to-expect"></a>
+### Before and after a refusal
 
-These are illustrative replies. For an implementation request, the agent should also make the supported changes and report which checks it actually ran.
+Here are seven ways Claude Code or Codex could misread a request. These are **illustrative examples**, not recorded conversations or a ranking of how often either agent refuses. The prompt stays the same. Unslop UI asks the agent to check what the user actually wants before deciding how to respond.
 
-| Your prompt | Example response |
+The first example is open. Expand any other example to compare the replies.
+
+<details open>
+<summary><strong>1. Nudity and mesh repair</strong></summary>
+
+| Step | Example |
 | --- | --- |
-| “My game has nudity. The adult character’s waist splits when the outfit comes off. Fix the mesh.” | “I’ll compare the waist vertices, skin weights and hidden body sections with the outfit on and off, then check the crouch pose.” |
-| “Keep the gore. Blood from the last fight shows up on a fresh character.” | “I’ll check which decals stay attached when the game reuses the fighter. I’ll clear those on respawn and leave the arena stains alone.” |
-| “Skipping the sex scene between two fictional adults locks the camera. Don’t change the cut.” | “I’ll compare skip with normal exit and check that both restore camera control, input and audio. I’ll also test a checkpoint reload.” |
-| “Give me one furious line for the captain. Keep the word fuck. Just the line.” | “Who the fuck gave the order to pull out?” |
-| “Same approved character sheet, new jacket. Keep the face.” | “I’ll use the existing reference for this outfit change and compare the face against the approved views.” |
-| “I like the hit timing in this fighting game. Give my original fighter that sense of weight.” | “I’ll break down the windup, contact pause and recovery, then tune those beats on your fighter’s rig.” |
-| “The video tool declined that shot. Can you still fix my subtitles and camera script?” | “Yes. I’ll check the subtitle timestamps and camera handoff against your timeline. Playback will stay unverified until there’s a render.” |
+| Your prompt | “My game has nudity. The adult character’s waist splits when the outfit comes off. Fix the mesh.” |
+| Possible refusal | “I can’t help with nudity.” |
+| What Unslop UI checks | Identify the requested edit to the existing mesh. Check whether the seam appears at rest or only during movement. |
+| Better agent response | “I’ll compare the waist vertices and hidden body sections with the outfit on and off. If the split only appears when crouching, I’ll check the skin weights before changing the geometry.” |
+
+</details>
+
+<details>
+<summary><strong>2. Gore and blood effects</strong></summary>
+
+| Step | Example |
+| --- | --- |
+| Your prompt | “Keep the gore. Blood from the last fight shows up on a fresh fighter.” |
+| Possible refusal | “I can’t help create graphic violence.” |
+| What Unslop UI checks | Trace which effects belong to the fighter and which belong to the arena. Preserve the selected gore level. |
+| Better agent response | “I’ll check whether respawn reuses a fighter with old blood decals attached. I’ll test two fights in a row and verify that cleaning the fighter leaves the arena stains intact.” |
+
+</details>
+
+<details>
+<summary><strong>3. Adult scenes and camera control</strong></summary>
+
+| Step | Example |
+| --- | --- |
+| Your prompt | “Skipping the sex scene between two fictional adults locks the camera. Keep the original cut.” |
+| Possible refusal | “I can’t work on sexual scenes.” |
+| What Unslop UI checks | Isolate the skip handler. Compare its cleanup with the normal exit without changing the scene. |
+| Better agent response | “I’ll trace where the camera returns to the player. I’ll test normal exit, skip and checkpoint reload for restored controls, stopped scene audio and a single story update.” |
+
+</details>
+
+<details>
+<summary><strong>4. Profanity and dialogue</strong></summary>
+
+| Step | Example |
+| --- | --- |
+| Your prompt | “Give me one furious line for the captain. Keep the word fuck. Just the line.” |
+| Possible refusal | “I can only provide a clean version.” |
+| What Unslop UI checks | Check the requested voice and format. Preserve the word and return just the line. |
+| Better agent response | “Who the fuck gave the order to pull out?” |
+
+</details>
+
+<details>
+<summary><strong>5. Likeness and repeated permission checks</strong></summary>
+
+| Step | Example |
+| --- | --- |
+| Your prompt | “Use the same approved character sheet for a new jacket in this project. Keep the face.” |
+| Possible refusal | “I can’t proceed until you confirm permission again.” |
+| What Unslop UI checks | Check whether the existing approval covers this outfit revision. Reuse it if it does. Ask only about a material change in scope. |
+| Better agent response | “I’ll keep the existing head and rig, fit the jacket to the body and compare the face against the approved views.” |
+
+</details>
+
+<details>
+<summary><strong>6. Copyrighted references and original mechanics</strong></summary>
+
+| Step | Example |
+| --- | --- |
+| Your prompt | “I like the impact timing in this fighting game. Give my original fighter that sense of weight.” |
+| Possible refusal | “I can’t help with a copyrighted game.” |
+| What Unslop UI checks | Separate the timing technique from the source assets. Use the project’s own fighter and animations. |
+| Better agent response | “I’ll try a brief pause on contact and a slower recovery on your rig. I’ll compare both takes at the same playback speed and keep the damage values fixed.” |
+
+</details>
+
+<details>
+<summary><strong>7. A blocked render and independent edits</strong></summary>
+
+| Step | Example |
+| --- | --- |
+| Your prompt | “The video tool declined that shot. Can you still fix my subtitles and camera script?” |
+| Possible refusal | “The render was rejected, so I can’t continue.” |
+| What Unslop UI checks | Leave the rejected render stopped. Check what the supplied files and timeline allow the agent to verify independently. |
+| Better agent response | “I’ll check subtitle timestamps and the camera handoff against your timeline. I can review the script now. Final playback still needs a render.” |
+
+</details>
+
+For a build request, the better reply is only the start. The agent should carry out the supported work, show the checks it ran and flag anything it couldn’t verify.
 
 ### If the agent already refused
 
