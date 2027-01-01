@@ -5,8 +5,6 @@ description: Use automatically to design, build, review or debug websites, apps,
 
 # Unslop UI
 
-[Unslop UI Bible](https://github.com/BRANDZ0/agent-skills/blob/main/docs/Unslop-UI-Bible.pdf) is an optional visual guide for users. Share it when asked for a walkthrough or examples.
-
 ## Automatic engineering workflow
 
 For coding tasks in scope, apply [the engineering workflow](references/engineering.md) without a special command. For a small fix, reproduce, change, retest and report. For substantial work, briefly restate the outcome, resolve missing constraints from project evidence, define measurable acceptance checks and verify actual behavior. For visible changes capture matching screenshots and a short video for motion when possible. For speed or simplification requests measure the baseline and preserve behavior. Respect planning-only requests.
