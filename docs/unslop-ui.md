@@ -40,6 +40,8 @@ Verify in a new session without naming the skill. Ask “Plan a speaking courier
 
 ## Character movement and scene comparisons
 
+Try “Use PBR materials on the wood, brick and fabric. Show me the same scene before and after, side by side.” The [material pass](../skills/unslop-ui/references/render.md#pbr-materials) also applies automatically to relevant lit 3D work across game genres. The agent keeps the camera, lighting and exposure fixed so you can see what the materials changed.
+
 Try “Improve how my character climbs and falls while carrying a bow. Keep gameplay unchanged and hold 60 FPS.” The agent should compare [movement layers](../skills/unslop-ui/references/movement.md#layered-motion-pass) with synchronized clips and check the grip from both camera views. For a [storm scene rebuild](../skills/unslop-ui/references/render.md#layered-scene-pass), compare models, materials, sky, water, warm light, rain, mist, bloom and grading individually. Missing captures and performance measurements must be identified.
 
 ## Three.js browser games

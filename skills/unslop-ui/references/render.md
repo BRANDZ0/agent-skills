@@ -2,6 +2,17 @@
 
 For a requested AAA pass, inventory the entire visible pipeline, including small props, terrain, characters, VFX, water, HUD, and transitions. Build one representative slice, then cover every relevant scene and object family. Record exceptions for stylized, emissive, or deliberately unlit surfaces. Keep controls, collision, visibility, and simulation behavior stable. A UI-only patch should stay UI-only.
 
+## PBR materials
+
+Adapt this prompt to the objects actually visible in the shot.
+
+> Use PBR materials (physically based rendering). Make each surface recognizable by how it catches light. Match base color, roughness, metallic response and normal detail to its construction and real-world scale. Keep the art direction, geometry, camera, lighting and gameplay unchanged for this pass. Show the original and the material upgrade side by side from the same view.
+
+- **Wood, brick and fabric.** Follow board grain, recess mortar and align weave with garment panels. Use subtle normal detail and vary roughness at handled areas. Keep these surfaces nonmetallic. Check that fine patterns stay stable at gameplay distance.
+- **Painted metal.** Treat ordinary opaque paint as nonmetallic and exposed steel as metallic. Match chips to edges and use. Keep paint intact on a new object. Use roughness to control highlight spread.
+- **Import and inspect.** Reuse the engine’s material workflow and existing maps. Check color versus data texture settings, channel packing, normal orientation and whether the shader expects smoothness or roughness. Avoid baked lighting in base color. Use constants where a texture adds no visible benefit.
+- **Compare.** Lock exposure, framing, light, weather and animation time for both captures. Check at play distance and close up. Then sweep a light across both versions to catch inverted detail, seams and plastic shine. Check frame time and texture memory against the project budget. Keep deliberate stylization. For a new asset, label any plain-material baseline as a preview. If rendering is unavailable, report what remains unverified.
+
 ## Layered scene pass
 
 For a full visual rebuild use the following sequence. Match the brief and existing world. Use the complete storm treatment for a requested storm scene. Skip irrelevant layers with a reason, including water in a dry interior. Follow [character movement](movement.md#layered-motion-pass) for moving actors.

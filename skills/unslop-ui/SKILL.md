@@ -72,6 +72,10 @@ For every interactive action trace what happens to the actor, target, held item 
 
 For forests, tree assets, climbable branches, sticks and leaves use [trees and climbing](references/forest.md). For lakes, shorelines, underwater play, floating props, swimming or boats use [water and watercraft](references/lake.md). Infer the applicable profiles from the action. Connect transitions such as a broken branch falling into a lake or a swimmer boarding a boat. Preserve static asset scope.
 
+## PBR materials
+
+For new lit 3D assets, game art and visual upgrades, automatically apply the [PBR materials prompt](references/render.md#pbr-materials) to the relevant surfaces, including short requests like “make it look real.” Include it in downstream art briefs where supported and implement the material settings in the project when building. Preserve the chosen style and scope. Skip unrelated UI, gameplay fixes, greybox work and intentionally unlit art. For upgrades, show a matched side-by-side comparison when capture is available.
+
 ## Complete the gameplay loop
 
 For each playable build and follow-up proactively implement missing in-scope behaviors, animations, feedback and recovery needed for the interaction to work naturally. Trace what happens before, during and after each action, including failure, interruption, save and retry. Follow the consequences into adjacent systems. Preserve explicit limits, established mechanics and intentional stillness. Do not wait for the user to report obvious gaps. Run the affected path, fix defects at their cause and rerun it plus nearby regressions. Distinguish tested outcomes from pending checks.
